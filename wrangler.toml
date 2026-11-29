@@ -13,3 +13,18 @@ pages_build_output_dir = "dist"
 # 바인딩이 없으면 프롬프트는 시각 사전 폴백, 이미지는 Pollinations/Canvas 폴백으로 동작한다.
 [ai]
 binding = "AI"
+
+# KV 작업 보관함 — functions/api/auth/* 가 회원 프로필(USER:<provider>:<id>)을 저장하고
+# /api/mirror · /api/feed · /api/build-prompts 가 캐시로 쓴다 (바인딩 이름 ARCHIVE).
+# 이 블록이 없으면 wrangler 배포 때 대시보드의 KV 바인딩이 지워진다(2026-11-29 실측).
+[[kv_namespaces]]
+binding = "ARCHIVE"
+id = "78bcf6a50fd84538bb2d2cc2b3a50930"
+
+# 프리뷰(*.agent-collab-studio.pages.dev) 배포도 같은 KV 를 쓴다.
+[env.preview]
+compatibility_date = "2026-11-22"
+
+[[env.preview.kv_namespaces]]
+binding = "ARCHIVE"
+id = "78bcf6a50fd84538bb2d2cc2b3a50930"

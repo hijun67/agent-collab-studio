@@ -216,3 +216,32 @@ npx wrangler pages deploy dist --project-name agent-collab-studio --branch main
 ```
 
 Cloudflare Pages 프로젝트 `agent-collab-studio`에 정적 자산과 `functions/`를 함께 업로드합니다. Workers AI 바인딩(`AI`)은 `wrangler.toml`의 `[ai]`로 선언하며, 대시보드 **Settings → Functions → AI bindings**에도 `AI`가 있어야 `/api/build-prompts`·`/api/generate-image`가 Workers AI를 씁니다(없으면 폴백).
+
+## 🔐 로그인 · KV 작업 보관함
+
+`functions/api/auth/*` 가 회원 세션과 프로필을 다룹니다. 세션 쿠키는 `ns_session`(7일, HMAC 서명), CSRF state 는 `ns_oauth_state`(10분)입니다.
+
+**KV 바인딩** — 프로필은 `USER:<provider>:<id>` 키로 KV 에 저장하고, `/api/mirror`·`/api/feed`·`/api/build-prompts` 도 같은 KV 를 캐시로 씁니다. 바인딩 이름은 `ARCHIVE`(네임스페이스 `agent-collab-studio-kv`)이고 **`wrangler.toml` 에 `[[kv_namespaces]]`·`[[env.preview.kv_namespaces]]` 로 선언돼 있어야 합니다.** 선언이 없으면 `wrangler pages deploy` 가 대시보드에 걸어 둔 KV 바인딩을 지우고 올라가 `/api/auth/me` 가 `storage:"none"` 이 됩니다(2026-11-29 실측).
+
+**Pages 변수·비밀** (Production·Preview 둘 다)
+
+| 이름 | 용도 |
+| --- | --- |
+| `SESSION_SECRET` | 세션 서명 키(32바이트 hex). 없으면 게스트 세션을 만들지 못해 localStorage 로 폴백 |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | 구글 로그인 |
+| `NAVER_CLIENT_ID` / `NAVER_CLIENT_SECRET` | 네이버 로그인 |
+| `KAKAO_CLIENT_ID` / `KAKAO_CLIENT_SECRET` | 카카오 로그인(REST API 키 + 클라이언트 시크릿) |
+| `NAVER_REDIRECT_URI` / `KAKAO_REDIRECT_URI` | (선택) 콜백 주소를 요청 origin 대신 고정값으로 |
+
+**등록된 OAuth 앱과 콜백**
+
+- 네이버: 개발자센터 `Agent Collab Studio`(개발 중 — 등록한 네이버 계정만 로그인 가능), 콜백 `https://agent-collab-studio.pages.dev/api/auth/callback/naver`
+- 카카오: 디벨로퍼스 `뉴스픽 스튜디오`(앱 ID 1663416)의 REST API 키를 함께 쓰며, 리다이렉트 URI 에 `…/api/auth/callback/kakao` 를 추가 등록했습니다.
+- 구글: **남은 일** — `moneycube-cones` 프로젝트의 OAuth 클라이언트에 `https://agent-collab-studio.pages.dev/api/auth/callback/google` 를 추가한 뒤 `GOOGLE_CLIENT_ID/SECRET` 를 넣으면 버튼이 살아납니다. (키가 없어도 앱은 `/?login=oauth_pending` 안내 + 게스트로 정상 동작)
+
+**확인**
+
+```bash
+curl -s https://agent-collab-studio.pages.dev/api/health | grep -o '"kv":[a-z]*'   # kv:true
+curl -s https://agent-collab-studio.pages.dev/api/auth/me                            # storage:"kv", providers
+```
