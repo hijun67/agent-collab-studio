@@ -862,7 +862,7 @@ window.ACS_CATALOG = {
       "name": "KittyBrowser (kb)",
       "en": "KittyBrowser · MIT",
       "free": "free",
-      "badge": "오픈소스 MIT · 터미널 브라우저",
+      "badge": "오픈소스 MIT · 터미널",
       "one": "터미널 팬 안에 진짜 크롬 화면을 kitty 그래픽 프로토콜 픽셀로 그리는 Rust 브라우저. 사람과 코딩 에이전트가 같은 화면을 보면서 `kb ctl`로 클릭·스크린샷·콘솔 디버깅을 함께 한다.",
       "scope": "MIT 오픈소스 무료(2026-11-13 공개, v0.2 초기 버전) · Rust 단일 kb 바이너리가 headless Chrome을 kitty graphics protocol 픽셀로 터미널 팬에 직접 렌더링(Ghostty·kitty·WezTerm·Rex — Terminal.app·iTerm2와 tmux·screen·Zellij 안에서는 불가, kitty 그래픽이 없으면 ASCII 모드로 폴백) · 텍스트 근사가 아니라 실제 레이아웃·폰트·이미지가 보이고 클릭·드래그·스크롤·입력·찾기·확대·복사가 그대로 동작 · kb ctl CLI: open(로드 대기·오류 보고)·check(콘솔 오류·실패 요청·오류 페이지면 exit 1)·click/type/press/scroll·screenshot·viewport(375x800 같은 폰 폭)·outline/text/find/links/tables·console/network/eval/style/storage·pick(사용자가 화면에서 요소를 클릭하면 셀렉터를 받음) · 선택적 MCP 서버 kb mcp on/off/status(Claude Code 등록 방법 출력, --read-only·--tools로 노출 도구 제한, kb mcp serve -i NAME으로 이름 붙인 kb만 제어) · 에이전트 스킬 kb skill install(~/.claude/skills/kb) · kb --headless로 팬 없이 백그라운드 실행(10분 무명령 자동 종료), --name 프로필로 로그인 유지 — 쿠키·기록은 ~/.kittybrowser에 따로 보관해 일상 Chrome과 섞이지 않음 · Homebrew·install.sh·cargo 설치, macOS·Linux(둘 다 빌드되고 macOS에서 상시 사용, Linux는 미검증), Windows는 WSL 2 + 리눅스 쪽 Chrome 필요",
       "mission": {
@@ -885,7 +885,7 @@ window.ACS_CATALOG = {
       "name": "Cloudflare Kitesurf",
       "en": "Cloudflare Kitesurf · Apache-2.0",
       "free": "partial",
-      "badge": "오픈소스 Apache-2.0 · Workers 브라우저",
+      "badge": "Apache-2.0 · Workers",
       "one": "Chromium 컨테이너 없이 Cloudflare Workers 위에서 HTML·CSS·JS를 직접 처리하는 AI 에이전트 전용 무상태 브라우저 엔진. CDP로 Puppeteer·chrome-devtools-mcp가 그대로 붙는다.",
       "scope": "Apache-2.0 오픈소스(2026-11-13 공개, 실험 단계) · Chromium 프로세스·컨테이너 없이 Workers에서 HTML 파싱·CSS 적용·페이지 JS 실행·스크린샷 렌더, 요청마다 새로 뜨는 무상태 세션 · Blitz(DOM·레이아웃·페인팅)·Stylo(CSS)·Boa(JS)·Linebender·Krilla(PDF) Rust를 WASM으로 컴파일한 스택, Engine(세션·클라이언트)·PageScript(페이지 JS)·PageRenderer(그리기) 3부 구조, kitesurf CLI 포함 · Chrome DevTools Protocol 서버라 Puppeteer(puppeteer-core로 ws 연결)·chrome-devtools-mcp·에이전트 하네스가 그대로 연결되고 DevTools에서 DOM·콘솔·네트워크를 바로 봄 · WebMCP 지원, kitesurf.dev 플레이그라운드에서 계정 없이 체험 · 관리형 Browser Run Kitesurf는 베타 기간 무료(계정별 한도), 직접 배포는 pnpm run dev(wrangler 로컬) 후 pnpm run deploy인데 페이지 격리용 Dynamic Workers 때문에 Workers 유료 플랜 필요 · 스크린샷 CPU 3.1배·메모리 4.7배, HTML 추출 CPU 3.8배·메모리 7.0배를 Chromium보다 적게 쓰는 대신 1.7~1.8배 느림 · 인증 기능이 없어 Workers URL을 Cloudflare Access 등으로 반드시 감싸야 하고, 로컬 실행 JS는 workerd라 신뢰할 수 없는 사이트를 열면 안 됨 · 아직 영상·WebGL·봇 챌린지·장기 로그인 세션은 불가",
       "mission": {
