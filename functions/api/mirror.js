@@ -6,7 +6,7 @@
  *  GET    ?q=&id=                       목록(검색) 또는 1건
  *  DELETE ?id=                          아카이브에서 삭제
  *
- * KV 바인딩(ARCHIVE = newspic-studio-kv)이 없으면 storage:"none" 을 돌려주고
+ * KV 바인딩(ARCHIVE = agent-collab-studio-kv)이 없으면 storage:"none" 을 돌려주고
  * 화면이 브라우저(localStorage) 아카이브로 자동 폴백한다.
  */
 import {

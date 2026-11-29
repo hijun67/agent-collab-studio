@@ -260,7 +260,7 @@ function setStoragePill() {
   if (state.storage === "kv") {
     pill.textContent = "아카이브 · KV";
     pill.className = "pill";
-    pill.title = "Cloudflare KV(newspic-studio-kv)에 저장됩니다.";
+    pill.title = "Cloudflare KV 작업 보관함에 저장됩니다.";
   } else if (state.storage === "local") {
     pill.textContent = "아카이브 · 브라우저";
     pill.className = "pill local";
