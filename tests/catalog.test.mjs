@@ -1,12 +1,12 @@
-/* Agent Collab Studio v2.7.0 — 무료 에이전트 카탈로그 검증 (의존성 없음)
+/* Agent Collab Studio v2.8.0 — 무료 에이전트 카탈로그 검증 (의존성 없음)
  *
  *   실행: node --test tests/
  *
  *  검증 범위
- *   1) 버전·갱신일·도구 수(31)와 팀 투입 가능 수(27)
+ *   1) 버전·갱신일·도구 수(33)와 팀 투입 가능 수(29)
  *   2) id 중복·필수 필드·유형(cat)·역할(role) 정합성
- *   3) 11-28 신규 1종(Loors)과 갱신 1건(Browser Use 1.0)
- *   4) 이전 반영분(11-27 신규 4·갱신 2, 11-26 신규 6·Antigravity, Jules 종료)
+ *   3) 11-29 신규 2종(KittyBrowser·Cloudflare Kitesurf)
+ *   4) 이전 반영분(11-28 Loors·Browser Use 1.0, 11-27 신규 4·갱신 2, 11-26 신규 6·Antigravity, Jules 종료)
  *   5) agents-catalog.json → agents-catalog.js 사본 동기화
  */
 import { test } from "node:test";
@@ -22,23 +22,23 @@ const byId = Object.fromEntries(catalog.tools.map((t) => [t.id, t]));
 const CATS = ["assistant", "coding", "browser", "local"];
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
 
-test("카탈로그 — v2.7.0 · 2026-11-28 · 31종(팀 투입 27종)", () => {
-  assert.equal(catalog.version, "2.7.0");
-  assert.equal(catalog.updated, "2026-11-28");
-  assert.equal(catalog.tools.length, 31);
-  assert.equal(catalog.tools.filter((t) => t.injectable).length, 27);
+test("카탈로그 — v2.8.0 · 2026-11-29 · 33종(팀 투입 29종)", () => {
+  assert.equal(catalog.version, "2.8.0");
+  assert.equal(catalog.updated, "2026-11-29");
+  assert.equal(catalog.tools.length, 33);
+  assert.equal(catalog.tools.filter((t) => t.injectable).length, 29);
   assert.equal(catalog.tools.filter((t) => !t.injectable).length, 4);
-  assert.match(catalog.note, /31개/);
+  assert.match(catalog.note, /33개/);
 });
 
-test("카탈로그 — 유형 분포 개인비서 6 · 코딩 11 · 브라우저 7 · 로컬·멀티 7", () => {
+test("카탈로그 — 유형 분포 개인비서 6 · 코딩 11 · 브라우저 9 · 로컬·멀티 7", () => {
   const count = (cat) => catalog.tools.filter((t) => t.cat === cat).length;
   assert.deepEqual({
     assistant: count("assistant"),
     coding: count("coding"),
     browser: count("browser"),
     local: count("local"),
-  }, { assistant: 6, coding: 11, browser: 7, local: 7 });
+  }, { assistant: 6, coding: 11, browser: 9, local: 7 });
 });
 
 test("카탈로그 — id 중복 없고 필수 필드·유형·역할이 맞는다", () => {
@@ -59,11 +59,55 @@ test("카탈로그 — id 중복 없고 필수 필드·유형·역할이 맞는�
     if (t.source) assert.match(t.source, /^https:\/\//, t.id + ": source");
     if (t.status) assert.ok(t.status.tone && t.status.label, t.id + ": status");
   }
-  const newIds = ["loors"];
+  const newIds = ["kittybrowser", "kitesurf"];
   const newInitials = newIds.map((id) => byId[id].initial);
   assert.equal(new Set(newInitials).size, newInitials.length, "신규 종의 initial 은 서로 달라야 한다");
   const oldInitials = catalog.tools.filter((t) => !newIds.includes(t.id)).map((t) => t.initial);
   for (const init of newInitials) assert.ok(!oldInitials.includes(init), "신규 initial " + init + " 이 기존 카드와 겹친다");
+});
+
+test("카탈로그 — 11-29 신규 KittyBrowser(kb)가 브라우저형 MIT로 들어갔다", () => {
+  const t = byId.kittybrowser;
+  assert.ok(t, "kittybrowser 항목이 없다");
+  assert.equal(t.cat, "browser", "kittybrowser: cat");
+  assert.equal(t.role, "browser", "kittybrowser: role");
+  assert.equal(t.free, "free", "kittybrowser: free");
+  assert.equal(t.injectable, true, "kittybrowser: 팀 투입 가능");
+  assert.match(t.name, /KittyBrowser/);
+  assert.match(t.name, /\(kb\)/, "kittybrowser: CLI 이름 kb");
+  assert.match(t.scope, /MIT/, "kittybrowser: 라이선스");
+  assert.match(t.scope, /Rust/, "kittybrowser: Rust 구현");
+  assert.match(t.scope, /headless Chrome/, "kittybrowser: headless Chrome");
+  assert.match(t.scope, /kitty graphics protocol/, "kittybrowser: 렌더링 방식");
+  assert.match(t.scope, /Ghostty·kitty·WezTerm·Rex/, "kittybrowser: 지원 터미널");
+  assert.match(t.scope, /kb ctl/, "kittybrowser: ctl CLI");
+  assert.match(t.scope, /screenshot/, "kittybrowser: 스크린샷");
+  assert.match(t.scope, /console\/network\/eval/, "kittybrowser: 콘솔·네트워크 디버깅");
+  assert.match(t.scope, /kb mcp on/, "kittybrowser: 선택적 MCP 서버");
+  assert.match(t.scope, /--read-only/, "kittybrowser: MCP 읽기 전용 모드");
+  assert.match(t.scope, /kb skill install/, "kittybrowser: 에이전트 스킬");
+  assert.match(t.scope, /kb --headless/, "kittybrowser: 헤드리스 실행");
+  assert.equal(t.source, "https://github.com/graiz/kittybrowser", "kittybrowser: 공식 출처");
+});
+
+test("카탈로그 — 11-29 신규 Cloudflare Kitesurf가 Apache-2.0 브라우저 엔진으로 들어갔다", () => {
+  const t = byId.kitesurf;
+  assert.ok(t, "kitesurf 항목이 없다");
+  assert.equal(t.cat, "browser", "kitesurf: cat");
+  assert.equal(t.role, "browser", "kitesurf: role");
+  assert.equal(t.free, "partial", "kitesurf: 자체 배포는 Workers 유료라 부분 무료");
+  assert.equal(t.injectable, true, "kitesurf: 팀 투입 가능");
+  assert.match(t.name, /Cloudflare Kitesurf/);
+  assert.match(t.scope, /Apache-2\.0/, "kitesurf: 라이선스");
+  assert.match(t.scope, /Workers/, "kitesurf: Workers 위 실행");
+  assert.match(t.scope, /무상태/, "kitesurf: 무상태 세션");
+  assert.match(t.scope, /Chrome DevTools Protocol/, "kitesurf: CDP");
+  assert.match(t.scope, /Puppeteer/, "kitesurf: Puppeteer 연결");
+  assert.match(t.scope, /Blitz/, "kitesurf: Blitz 엔진");
+  assert.match(t.scope, /Dynamic Workers/, "kitesurf: 유료 플랜 조건");
+  assert.match(t.scope, /Workers 유료 플랜 필요/, "kitesurf: 유료 조건 명시");
+  assert.match(t.scope, /베타 기간 무료/, "kitesurf: 관리형 베타 무료");
+  assert.equal(t.source, "https://github.com/cloudflare/kitesurf", "kitesurf: 공식 출처");
 });
 
 test("카탈로그 — 11-28 신규 Loors가 유형·역할·라이선스와 함께 들어갔다", () => {
@@ -164,7 +208,7 @@ test("카탈로그 — Google Jules 종료 표시는 그대로 유지된다", ()
 
 test("카탈로그 — agents-catalog.js 사본이 JSON 과 같다", () => {
   const out = execFileSync(process.execPath, [join(root, "scripts", "catalog.mjs"), "--check"], { encoding: "utf8" });
-  assert.match(out, /catalog in sync: 31 tools \/ 11 roles/);
+  assert.match(out, /catalog in sync: 33 tools \/ 11 roles/);
 });
 
 test("카탈로그 — 갱신일은 ISO 날짜다", () => {
