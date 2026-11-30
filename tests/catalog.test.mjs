@@ -1,12 +1,12 @@
-/* Agent Collab Studio v2.8.0 — 무료 에이전트 카탈로그 검증 (의존성 없음)
+/* Agent Collab Studio v2.9.0 — 무료 에이전트 카탈로그 검증 (의존성 없음)
  *
  *   실행: node --test tests/
  *
  *  검증 범위
- *   1) 버전·갱신일·도구 수(33)와 팀 투입 가능 수(29)
+ *   1) 버전·갱신일·도구 수(40)와 팀 투입 가능 수(36)
  *   2) id 중복·필수 필드·유형(cat)·역할(role) 정합성
- *   3) 11-29 신규 2종(KittyBrowser·Cloudflare Kitesurf)
- *   4) 이전 반영분(11-28 Loors·Browser Use 1.0, 11-27 신규 4·갱신 2, 11-26 신규 6·Antigravity, Jules 종료)
+ *   3) 11-30 신규 7종(Junie Lite·Omi CLI·Aira·QM·AMD GAIA·WebBrain·AgentiLoop Agent!)과 갱신 4건
+ *   4) 이전 반영분(11-29 KittyBrowser·Kitesurf, 11-28 Loors·Browser Use 1.0, 11-27, 11-26, Jules 종료)
  *   5) agents-catalog.json → agents-catalog.js 사본 동기화
  */
 import { test } from "node:test";
@@ -22,23 +22,24 @@ const byId = Object.fromEntries(catalog.tools.map((t) => [t.id, t]));
 const CATS = ["assistant", "coding", "browser", "local"];
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
 
-test("카탈로그 — v2.8.0 · 2026-11-29 · 33종(팀 투입 29종)", () => {
-  assert.equal(catalog.version, "2.8.0");
-  assert.equal(catalog.updated, "2026-11-29");
-  assert.equal(catalog.tools.length, 33);
-  assert.equal(catalog.tools.filter((t) => t.injectable).length, 29);
+test("카탈로그 — v2.9.0 · 2026-11-30 · 40종(팀 투입 36종)", () => {
+  assert.equal(catalog.version, "2.9.0");
+  assert.equal(catalog.updated, "2026-11-30");
+  assert.equal(catalog.tools.length, 40);
+  assert.equal(catalog.tools.filter((t) => t.injectable).length, 36);
   assert.equal(catalog.tools.filter((t) => !t.injectable).length, 4);
-  assert.match(catalog.note, /33개/);
+  assert.match(catalog.note, /40개/);
 });
 
-test("카탈로그 — 유형 분포 개인비서 6 · 코딩 11 · 브라우저 9 · 로컬·멀티 7", () => {
+test("카탈로그 — 유형 분포 개인비서 7 · 코딩 13 · 브라우저 10 · 로컬·멀티 10", () => {
   const count = (cat) => catalog.tools.filter((t) => t.cat === cat).length;
   assert.deepEqual({
     assistant: count("assistant"),
     coding: count("coding"),
     browser: count("browser"),
     local: count("local"),
-  }, { assistant: 6, coding: 11, browser: 9, local: 7 });
+  }, { assistant: 7, coding: 13, browser: 10, local: 10 });
+  assert.equal(catalog.tools.filter((t) => t.free === "partial").length, 10, "무료 범위 제한 10개");
 });
 
 test("카탈로그 — id 중복 없고 필수 필드·유형·역할이 맞는다", () => {
@@ -59,11 +60,155 @@ test("카탈로그 — id 중복 없고 필수 필드·유형·역할이 맞는�
     if (t.source) assert.match(t.source, /^https:\/\//, t.id + ": source");
     if (t.status) assert.ok(t.status.tone && t.status.label, t.id + ": status");
   }
-  const newIds = ["kittybrowser", "kitesurf"];
+  const newIds = ["junie", "omi-cli", "aira", "qm", "gaia", "webbrain", "agentiloop"];
   const newInitials = newIds.map((id) => byId[id].initial);
   assert.equal(new Set(newInitials).size, newInitials.length, "신규 종의 initial 은 서로 달라야 한다");
   const oldInitials = catalog.tools.filter((t) => !newIds.includes(t.id)).map((t) => t.initial);
   for (const init of newInitials) assert.ok(!oldInitials.includes(init), "신규 initial " + init + " 이 기존 카드와 겹친다");
+});
+
+test("카탈로그 — 11-30 신규 JetBrains Junie Lite가 코딩형 무료 티어로 들어갔다", () => {
+  const t = byId.junie;
+  assert.ok(t, "junie 항목이 없다");
+  assert.equal(t.cat, "coding", "junie: cat");
+  assert.equal(t.role, "code", "junie: role");
+  assert.equal(t.free, "free", "junie: free");
+  assert.equal(t.injectable, true, "junie: 팀 투입 가능");
+  assert.match(t.name, /Junie Lite/);
+  assert.match(t.scope, /GPT-6 Luna/, "junie: 무료 모델");
+  assert.match(t.scope, /카드 없이/, "junie: 카드 불필요");
+  assert.match(t.scope, /Junie CLI와 JetBrains Air/, "junie: 진입점");
+  assert.match(t.scope, /26\.11\.3/, "junie: 무료 모델 전환 릴리스");
+  assert.match(t.scope, /쿼터 숫자는 비공개/, "junie: 쿼터 비공개");
+  assert.match(t.scope, /2026-12-31/, "junie: 제공 종료일");
+  assert.equal(t.source, "https://junie.jetbrains.com/docs/junie-lite.html", "junie: 공식 출처");
+});
+
+test("카탈로그 — 11-30 신규 Omi CLI가 코딩형 무료 한도로 들어갔다", () => {
+  const t = byId["omi-cli"];
+  assert.ok(t, "omi-cli 항목이 없다");
+  assert.equal(t.cat, "coding", "omi-cli: cat");
+  assert.equal(t.role, "code", "omi-cli: role");
+  assert.equal(t.free, "free", "omi-cli: free");
+  assert.equal(t.injectable, true, "omi-cli: 팀 투입 가능");
+  assert.match(t.scope, /5시간/, "omi-cli: 5시간 한도");
+  assert.match(t.scope, /주간 한도/, "omi-cli: 주간 한도");
+  assert.match(t.scope, /omi usage/, "omi-cli: 사용량 확인");
+  assert.match(t.scope, /13개 모델/, "omi-cli: 모델 수");
+  assert.match(t.scope, /로컬 모델로 돌리면 로그인 없이/, "omi-cli: 로컬 실행");
+  assert.match(t.scope, /\/test/, "omi-cli: 테스트 루프");
+  assert.match(t.scope, /@builditomi\/cli/, "omi-cli: npm 패키지");
+  assert.equal(t.source, "https://cli.builditomi.com/changelog", "omi-cli: 공식 출처");
+});
+
+test("카탈로그 — 11-30 신규 Aira가 개인비서형 Apache-2.0 폰 에이전트로 들어갔다", () => {
+  const t = byId.aira;
+  assert.ok(t, "aira 항목이 없다");
+  assert.equal(t.cat, "assistant", "aira: cat");
+  assert.equal(t.role, "exec", "aira: role");
+  assert.equal(t.free, "free", "aira: free");
+  assert.equal(t.injectable, true, "aira: 팀 투입 가능");
+  assert.match(t.scope, /Apache-2\.0/, "aira: 라이선스");
+  assert.match(t.scope, /v0\.1\.54/, "aira: 릴리스");
+  assert.match(t.scope, /Android 11\+/, "aira: 최소 버전");
+  assert.match(t.scope, /무선 디버깅/, "aira: 폰 제어 설정");
+  assert.match(t.scope, /Aira 서버가 없어/, "aira: 무서버 구조");
+  assert.match(t.scope, /로그인·인증번호·결제는 사람에게 넘김/, "aira: 민감 단계 인계");
+  assert.match(t.scope, /아이폰판 없음/, "aira: 한계 명시");
+  assert.equal(t.source, "https://github.com/ganguydhrubo/Aira", "aira: 공식 출처");
+});
+
+test("카탈로그 — 11-30 신규 QM이 로컬·멀티 MIT 하네스로 들어갔다", () => {
+  const t = byId.qm;
+  assert.ok(t, "qm 항목이 없다");
+  assert.equal(t.cat, "local", "qm: cat");
+  assert.equal(t.role, "local", "qm: role");
+  assert.equal(t.free, "partial", "qm: BYOK 모델 비용 별도라 부분 무료");
+  assert.equal(t.injectable, true, "qm: 팀 투입 가능");
+  assert.match(t.scope, /MIT/, "qm: 라이선스");
+  assert.match(t.scope, /셀프호스트/, "qm: 셀프호스트");
+  assert.match(t.scope, /BYOK/, "qm: 모델 BYOK");
+  assert.match(t.scope, /Strict/, "qm: 승인 단계");
+  assert.match(t.scope, /자리를 비워도/, "qm: 예약·웹훅 지속");
+  assert.equal(t.source, "https://github.com/yc-software/qm", "qm: 공식 출처");
+});
+
+test("카탈로그 — 11-30 신규 AMD GAIA가 로컬 MIT 에이전트로 들어갔다", () => {
+  const t = byId.gaia;
+  assert.ok(t, "gaia 항목이 없다");
+  assert.equal(t.cat, "local", "gaia: cat");
+  assert.equal(t.role, "local", "gaia: role");
+  assert.equal(t.free, "free", "gaia: free");
+  assert.equal(t.injectable, true, "gaia: 팀 투입 가능");
+  assert.match(t.scope, /MIT/, "gaia: 라이선스");
+  assert.match(t.scope, /v0\.27\.0/, "gaia: 릴리스");
+  assert.match(t.scope, /gaiacpp/, "gaia: 네이티브 하네스");
+  assert.match(t.scope, /gaiapy/, "gaia: 파이썬 하네스");
+  assert.match(t.scope, /local_ai_only/, "gaia: 클라우드 차단");
+  assert.match(t.scope, /SKILL\.md/, "gaia: 스킬");
+  assert.match(t.scope, /Ryzen AI 300/, "gaia: 권장 하드웨어");
+  assert.equal(t.source, "https://github.com/amd/gaia/releases/tag/v0.27.0", "gaia: 공식 출처");
+});
+
+test("카탈로그 — 11-30 신규 WebBrain이 브라우저형 GPL-3.0으로 들어갔다", () => {
+  const t = byId.webbrain;
+  assert.ok(t, "webbrain 항목이 없다");
+  assert.equal(t.cat, "browser", "webbrain: cat");
+  assert.equal(t.role, "browser", "webbrain: role");
+  assert.equal(t.free, "free", "webbrain: free");
+  assert.equal(t.injectable, true, "webbrain: 팀 투입 가능");
+  assert.match(t.scope, /GPL-3\.0-or-later/, "webbrain: 라이선스");
+  assert.match(t.scope, /WebBrain Compass 1\.0/, "webbrain: 내장 모델");
+  assert.match(t.scope, /llama\.cpp·Ollama/, "webbrain: 로컬 모델");
+  assert.match(t.scope, /Ask\(읽기 전용\)/, "webbrain: 모드");
+  assert.match(t.scope, /접근성 트리/, "webbrain: 페이지 읽기 방식");
+  assert.match(t.scope, /Show HN/, "webbrain: 공개 경로");
+  assert.equal(t.source, "https://github.com/webbrain-one/webbrain", "webbrain: 공식 출처");
+});
+
+test("카탈로그 — 11-30 신규 AgentiLoop Agent!가 맥 네이티브 무료 에이전트로 들어갔다", () => {
+  const t = byId.agentiloop;
+  assert.ok(t, "agentiloop 항목이 없다");
+  assert.equal(t.cat, "local", "agentiloop: cat");
+  assert.equal(t.role, "local", "agentiloop: role");
+  assert.equal(t.free, "free", "agentiloop: free");
+  assert.equal(t.injectable, true, "agentiloop: 팀 투입 가능");
+  assert.match(t.scope, /macOS 14\.6\+/, "agentiloop: 지원 OS");
+  assert.match(t.scope, /27개 제공자/, "agentiloop: 제공자 수");
+  assert.match(t.scope, /Apple Intelligence/, "agentiloop: 온디바이스 무료 경로");
+  assert.match(t.scope, /접근성 API/, "agentiloop: 앱 제어");
+  assert.match(t.scope, /\/auto/, "agentiloop: 목표 모드");
+  assert.match(t.scope, /라이선스 Other/, "agentiloop: 라이선스 표기 정확히");
+  assert.equal(t.source, "https://github.com/AgentiLoop/Agent", "agentiloop: 공식 출처");
+});
+
+test("카탈로그 — 11-30 갱신 4건(Antigravity·Gemini Tasks·Kiro·OpenCode)이 반영됐다", () => {
+  const ag = byId.antigravity;
+  assert.match(ag.one, /2026-11-30부로/, "antigravity: 적용 시점");
+  assert.match(ag.scope, /2026-11-30부로/, "antigravity: 모델 제거");
+  assert.match(ag.scope, /Gemini 4 Hydrogen만 남음/, "antigravity: 남는 모델");
+  assert.match(ag.scope, /CLI\(`agy`\)/, "antigravity: 무료 플랜 CLI");
+  assert.match(ag.scope, /예약 작업/, "antigravity: 예약 작업");
+  assert.match(ag.scope, /서브에이전트/, "antigravity: 서브에이전트");
+
+  const gt = byId["gemini-tasks"];
+  assert.match(gt.one, /2026-11-17/, "gemini-tasks: 무료 개방일");
+  assert.match(gt.scope, /한국/, "gemini-tasks: 한국 포함");
+  assert.match(gt.scope, /하루 1회/, "gemini-tasks: 무료 스케줄 한도");
+  assert.match(gt.scope, /활성 스케줄 10개/, "gemini-tasks: 활성 스케줄 수");
+  assert.match(gt.scope, /History/, "gemini-tasks: 요구 조건");
+  assert.match(gt.source, /support\.google\.com/, "gemini-tasks: 공식 도움말 출처");
+
+  const kr = byId.kiro;
+  assert.match(kr.scope, /2026-11-20 VS Code 확장/, "kiro: VS Code 확장");
+  assert.match(kr.scope, /Kiro Web/, "kiro: 웹 세션");
+  assert.match(kr.scope, /Kiro Crew/, "kiro: Crew");
+  assert.match(kr.source, /kiro\.dev/, "kiro: 공식 출처");
+
+  const oc = byId.opencode;
+  assert.match(oc.scope, /v2\.4\.3/, "opencode: v2.4.3");
+  assert.match(oc.scope, /Automations/, "opencode: 자동화 화면");
+  assert.match(oc.scope, /Hy4 Flash 모델이 그 주말까지/, "opencode: Hy4 문구 시점 정리");
 });
 
 test("카탈로그 — 11-29 신규 KittyBrowser(kb)가 브라우저형 MIT로 들어갔다", () => {
@@ -208,7 +353,7 @@ test("카탈로그 — Google Jules 종료 표시는 그대로 유지된다", ()
 
 test("카탈로그 — agents-catalog.js 사본이 JSON 과 같다", () => {
   const out = execFileSync(process.execPath, [join(root, "scripts", "catalog.mjs"), "--check"], { encoding: "utf8" });
-  assert.match(out, /catalog in sync: 33 tools \/ 11 roles/);
+  assert.match(out, /catalog in sync: 40 tools \/ 11 roles/);
 });
 
 test("카탈로그 — 갱신일은 ISO 날짜다", () => {

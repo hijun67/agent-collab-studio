@@ -1,8 +1,8 @@
 /* 자동 생성 파일 — 원본은 agents-catalog.json 입니다. 직접 고치지 마세요. */
 window.ACS_CATALOG = {
-  "version": "2.8.0",
-  "updated": "2026-11-29",
-  "note": "무료 에이전트 가이드(GUIDE) 33개 항목과 팀 투입 역할 정의. 일일 스캔은 tools 배열에 항목을 추가하고 injectable·role을 지정하면 된다. status(tone·label·note)가 있으면 카드에 상태 띠로 표시된다.",
+  "version": "2.9.0",
+  "updated": "2026-11-30",
+  "note": "무료 에이전트 가이드(GUIDE) 40개 항목과 팀 투입 역할 정의. 일일 스캔은 tools 배열에 항목을 추가하고 injectable·role을 지정하면 된다. status(tone·label·note)가 있으면 카드에 상태 띠로 표시된다.",
   "roles": [
     {
       "id": "lead",
@@ -175,9 +175,9 @@ window.ACS_CATALOG = {
       "name": "제미나이 태스크",
       "en": "Gemini Tasks",
       "free": "free",
-      "badge": "무료 (2026-11 오픈)",
-      "one": "조사·정리·일정처럼 반복되는 작업을 대신 실행하는 구글의 작업 실행 에이전트.",
-      "scope": "2026년 11월부터 한국 포함 무료 사용자에게도 오픈 · 구글 계정으로 사용",
+      "badge": "무료 (한국 포함)",
+      "one": "조사·정리·예약처럼 반복되는 일을 대신 실행하는 구글의 작업 에이전트. 2026-11-17부터 한국에서도 구독 없이 무료로 열렸다.",
+      "scope": "2026-11-17부터 미국·일본·한국·캐나다·호주·인도에서 구독 없이 무료(Gemini 4 Hydrogen) · 18세 이상 개인 구글 계정과 기록(History) 켜기가 필요하고 회사·학교 계정은 안 됨 · 무료·AI Plus는 하루 1회까지 밤·낮·저녁 같은 넓은 시간대에 실행(정확한 시각·하루 여러 번은 Pro/Ultra), 활성 스케줄 10개까지(Pro/Ultra 50개) · 이메일 도착·주제 감시 모니터는 Pro/Ultra 전용 · 작업마다 격리된 가상 머신에서 실행, 결제 전 확인·구매 전 승인, 지출 상한 설정 · 미국에서는 사업자 전화 걸기·Google Pay 결제·문자로 지시·gemini@google.com 전달도 시작 · Gemini 앱·맥 앱·gemini.google.com에서 사용",
       "mission": {
         "title": "제미나이 태스크로 주간 조사 업무 자동화",
         "goal": "3주 안에 매주 반복되는 시장 조사 3건을 제미나이 태스크에 맡겨 보고서 초안까지 받는다",
@@ -188,8 +188,9 @@ window.ACS_CATALOG = {
       "self": false,
       "initial": "G",
       "color": "#60a5fa",
-      "limit": "",
-      "role": "exec"
+      "limit": "하루 1회 · 활성 10개",
+      "role": "exec",
+      "source": "https://support.google.com/gemini/answer/17094710"
     },
     {
       "id": "codex",
@@ -220,8 +221,8 @@ window.ACS_CATALOG = {
       "en": "Antigravity",
       "free": "partial",
       "badge": "주간 무료 할당량",
-      "one": "편집기 안에서 계획·실행·검증을 나눠 돌리는 구글의 에이전트 IDE·CLI. 11월 30일부터 무료 플랜은 Gemini 4 Hydrogen 한 종만 쓴다.",
-      "scope": "주간 무료 할당량 제공 · 할당량을 다 쓰면 다음 주기까지 대기 · 2026-11-30부터 Free·AI Plus 플랜에서 Claude Sonnet/Opus 4.6 · GPT-OSS-120b · Gemini 4 Argon · Gemini 3.8 Flash가 빠지고 기본 모델 Gemini 4 Hydrogen만 남음(계획·실행 모두 Hydrogen, 주간 한도는 그대로)",
+      "one": "편집기 안에서 계획·실행·검증을 나눠 돌리는 구글의 에이전트 IDE·CLI. 2026-11-30부로 무료 플랜 모델은 Gemini 4 Hydrogen 한 종만 남았다.",
+      "scope": "무료 플랜(개인 구글 계정)에 주간으로 다시 차는 기준 할당량 + 주간 한도, 할당량은 프롬프트 수가 아니라 에이전트가 한 일의 양으로 계산 · 2026-11-30부로 Free·AI Plus에서 Claude Sonnet/Opus 4.6 · GPT-OSS-120b · Gemini 4 Argon · Gemini 3.8 Flash 제거, 기본 모델 Gemini 4 Hydrogen만 남음(계획·실행 모두 Hydrogen) · 무료 플랜에도 CLI(`agy`)·예약 작업·서브에이전트·병렬 백그라운드 에이전트·브라우저 사용이 포함되고 탭 자동완성은 무제한 · 모델 선택기에서 주간·5시간 남은 한도를 보고, 무료는 한도를 더 사거나 BYOK·내 엔드포인트를 붙일 수 없음 · 워크스페이스(회사) 계정은 별도 제한",
       "mission": {
         "title": "Antigravity 주간 할당량으로 뉴스 검색 앱 개선",
         "goal": "1주 안에 뉴스 검색 앱에 필터 1개를 추가하고 주간 무료 할당량 안에서 테스트까지 끝낸다",
@@ -316,8 +317,8 @@ window.ACS_CATALOG = {
       "en": "Kiro",
       "free": "free",
       "badge": "무료 · 월 50크레딧",
-      "one": "스펙을 먼저 쓰게 하는 스펙 주도 개발 IDE.",
-      "scope": "월 50크레딧 제공 · 소진되면 다음 달까지 대기",
+      "one": "스펙을 먼저 쓰게 하는 스펙 주도 개발 에이전트. VS Code 확장·웹·CLI 어디서든 같은 .kiro 설정으로 돈다.",
+      "scope": "월 50크레딧 무료(기간 제한 없음) · 무료는 Auto·Claude Sonnet 4.5·오픈웨이트 모델(DeepSeek 3.2·MiniMax M2.5·GLM-5·Qwen3 Coder Next)만 · 2026-11-20 VS Code 확장 정식 출시(모든 플랜 포함, VS Code 1.147+, 같은 `.kiro` 폴더의 스펙·스티어링·스킬·훅·MCP를 그대로 읽고 씀) · Kiro Web 클라우드 세션과 여러 세션·예약·서브에이전트를 묶는 오픈소스 Kiro Crew, CLI·모바일 앱 · 크레딧은 IDE·CLI·웹·모바일에서 똑같이 차감되고 추가 크레딧은 $0.04 · 첫 Pro 업그레이드 때 그달 무료 + 500 체험 크레딧(12개월)",
       "mission": {
         "title": "Kiro 월 50크레딧으로 스펙 문서 3장 작성",
         "goal": "이번 달 안에 다음 기능 스펙 문서 3장을 Kiro로 작성하고 크레딧 50개 안에서 끝낸다",
@@ -329,7 +330,8 @@ window.ACS_CATALOG = {
       "initial": "K",
       "color": "#c4b5fd",
       "limit": "월 50크레딧",
-      "role": "spec"
+      "role": "spec",
+      "source": "https://kiro.dev/blog/kiro-for-vs-code/"
     },
     {
       "id": "opencode",
@@ -338,8 +340,8 @@ window.ACS_CATALOG = {
       "en": "OpenCode · MIT",
       "free": "free",
       "badge": "오픈소스 MIT",
-      "one": "터미널에서 돌리는 오픈소스 코딩 에이전트. v2.4.0은 내 브라우저 로그인을 그대로 물려받았고, 이번 주 말까지 Hy4 Flash를 전용 무료로 쓴다.",
-      "scope": "MIT 오픈소스 무료 · 계정 없이 무료 모델, 로컬 모델·다른 구독 연동 · v2.4.0 내장 데스크톱 브라우저가 Chrome·Edge·Firefox·Safari의 로그인·히스토리를 가져와 내가 열어 둔 탭을 그대로 읽고 조작(프로필 유지, 크로미움 확장 설치) · /automation으로 타이머·크론·MCP 이벤트에 프롬프트·스크립트·셸 명령 실행 · 로그인·2FA·결제는 사용자에게 넘김 · 2026-11-26 공지로 Hy4 Flash 모델이 이번 주 말까지 OpenCode 전용 무료(하루 10T tokens 처리량)로 제공",
+      "one": "터미널에서 돌리는 오픈소스 코딩 에이전트. v2.4.0은 내 브라우저 로그인을 그대로 물려받고, v2.4.3은 예약·이벤트 자동화를 데스크톱 화면에서 관리한다.",
+      "scope": "MIT 오픈소스 무료 · 계정 없이 무료 모델, 로컬 모델·다른 구독 연동 · v2.4.0 내장 데스크톱 브라우저가 Chrome·Edge·Firefox·Safari의 로그인·히스토리를 가져와 내가 열어 둔 탭을 그대로 읽고 조작(프로필 유지, 크로미움 확장 설치) · /automation으로 타이머·크론·MCP 이벤트에 프롬프트·스크립트·셸 명령 실행 · 로그인·2FA·결제는 사용자에게 넘김 · 2026-11-26 공지로 Hy4 Flash 모델이 그 주말까지 OpenCode 전용 무료(하루 10T tokens 처리량)로 제공 · 2026-11-29 v2.4.3 Automations 화면(사이드바·Home)에서 서버별 예약·이벤트 자동화의 대상 세션을 보고 일시정지·재개·삭제, 테마 11종 추가와 기존 35종 WCAG 2.2 대비 보정, 코드블록·터미널 기본 폰트 OpenMono",
       "mission": {
         "title": "OpenCode + Browse로 버그 2건 고치고 화면 확인",
         "goal": "1주 안에 OpenCode로 저장소 버그 2건을 고치고 OpenCode Browse로 로그인된 화면을 직접 확인해 배포한다",
@@ -352,7 +354,7 @@ window.ACS_CATALOG = {
       "color": "#c4b5fd",
       "limit": "MIT 무료 · 로컬 모델",
       "role": "code",
-      "source": "https://opencode.ai/changelog/v2.4.0"
+      "source": "https://opencode.ai/changelog"
     },
     {
       "id": "devin-desktop",
@@ -901,6 +903,167 @@ window.ACS_CATALOG = {
       "limit": "Apache-2.0 · 관리형 베타 무료 / 자체 배포는 Workers 유료",
       "role": "browser",
       "source": "https://github.com/cloudflare/kitesurf"
+    },
+    {
+      "id": "junie",
+      "cat": "coding",
+      "name": "JetBrains Junie Lite",
+      "en": "Junie Lite · JetBrains",
+      "free": "free",
+      "badge": "무료 베이스라인",
+      "one": "젯브레인즈 코딩 에이전트의 무료 베이스라인 티어. 카드 없이 GPT-6 Luna로 돌린다.",
+      "scope": "무료 JetBrains 계정이면 카드 없이 사용 · Junie CLI와 JetBrains Air(IDE)에서 첫 요청부터 자동 적용, `/model`로 직접 선택 · 2026-11-24 Junie CLI 26.11.3부터 Junie Lite 모델이 OpenAI GPT-6 Luna(모델은 예고 없이 교체될 수 있고 티어 이름만 고정) · '사실상 무제한'이지만 쿼터 숫자는 비공개이고 모델 용량 한도에 닿으면 다른 모델로 넘어가지 않고 멈춤 · 추론은 JetBrains 인프라에서만 돌아 프롬프트·코드가 모델 제공자와 공유되지 않고 학습에도 쓰이지 않음 · Junie CLI는 `junie --agent`로 사용자 정의 에이전트 세션 시작, `/history`·`/models` 제공 · Junie API 키 인증·레거시 AI Enterprise·Central CLI·AI Seats·AI Assistant 플러그인에는 미포함 · 문서상 2026-12-31까지 제공",
+      "mission": {
+        "title": "Junie Lite로 잔손질 작업 묶어 처리",
+        "goal": "2주 안에 이름 변경·테스트 뼈대·체인지로그 같은 잔손질 3건을 Junie Lite에 맡기고 유료 모델은 설계에만 쓴다",
+        "context": "무료 JetBrains 계정, Junie CLI, 평일 저녁 하루 1시간, 예산 0원"
+      },
+      "agentId": "junie",
+      "injectable": true,
+      "self": false,
+      "initial": "Ju",
+      "color": "#c4b5fd",
+      "limit": "무료 베이스라인 · 12/31까지",
+      "role": "code",
+      "source": "https://junie.jetbrains.com/docs/junie-lite.html"
+    },
+    {
+      "id": "omi-cli",
+      "cat": "coding",
+      "name": "Omi CLI",
+      "en": "Omi CLI · BuildItOmi",
+      "free": "free",
+      "badge": "무료 · 5시간·주간 한도",
+      "one": "터미널에서 도는 코딩 에이전트. 5시간·주간으로 다시 차는 무료 사용량이 있고, 로컬 모델·내 키는 한도에 안 잡힌다.",
+      "scope": "무료 계정에 5시간마다·매주 다시 차는 무료 사용량(양은 비공개), Pro $20·Pro+ $60·Max $200은 같은 방식의 더 큰 풀 · 2026-11-21 0.3.0부터 크레딧 대신 5시간·주간 한도, `omi usage`로 남은 양과 리셋 시각 확인, 한도에 닿으면 언제 돌아오는지 알려 줌 · DeepSeek·Google·OpenAI·Z.ai 13개 모델, 기본은 DeepSeek V4.1 Flash · `omi -m ollama:qwen3-coder`·`lmstudio:`처럼 로컬 모델로 돌리면 로그인 없이 실행되고 내 API 키(BYOK)로 부른 턴은 한도에 잡히지 않음 · 승인 후 적용되는 diff·`/undo`·실패한 테스트가 통과할 때까지 고치는 `/test` 루프 · 0.5.0 병렬 git worktree 서브에이전트·브라우저 테스트·`omi bg`·`omi cloud` · npm `@builditomi/cli` 0.6.3(2026-11-29)",
+      "mission": {
+        "title": "Omi CLI `/test` 루프로 테스트 통과시키기",
+        "goal": "1주 안에 저장소 테스트 3건을 Omi CLI의 `/test` 루프로 통과시키고 diff는 직접 승인한다",
+        "context": "무료 5시간·주간 한도, 필요하면 로컬 Ollama 모델, 하루 1시간, 예산 0원"
+      },
+      "agentId": "omi-cli",
+      "injectable": true,
+      "self": false,
+      "initial": "Om",
+      "color": "#c4b5fd",
+      "limit": "5시간·주간 무료 한도",
+      "role": "code",
+      "source": "https://cli.builditomi.com/changelog"
+    },
+    {
+      "id": "aira",
+      "cat": "assistant",
+      "name": "Aira",
+      "en": "Aira · Apache-2.0",
+      "free": "free",
+      "badge": "오픈소스 Apache-2.0",
+      "one": "쓰는 화면은 그대로 두고, 숨은 백그라운드 화면에서 안드로이드 앱과 웹을 조작하는 오픈소스 폰 비서.",
+      "scope": "Apache-2.0 오픈소스 무료(저장소 2026-11-27 공개, 2026-11-29 v0.1.54 APK·SHA256SUMS 배포) · Aira 서버가 없어 대화·화면은 내가 고른 모델 제공자에게만 가고 API 키·기억은 폰에 암호화 저장 · OpenAI·Anthropic·Gemini·xAI·Groq·Mistral·OpenRouter·Cloudflare Workers AI·Ollama·LM Studio 등 프리셋과 OpenAI 호환 Custom, ChatGPT Plus/Pro·xAI·OpenRouter 계정 로그인도 가능 · 채팅·웹·파일은 Android 11+, 앱 조작은 Android 12+(14+ 권장)와 무선 디버깅 1회 페어링, 루트 불필요 · 앱 API 없이 화면을 보고 버튼을 찾아 탭·입력·스크롤, 로그인·인증번호·결제는 사람에게 넘김 · 데스크톱급 내장 브라우저에서 페이지를 보며 지시, 캡슐 두 번 탭으로 지금 화면을 보내 질문 · '매일 8시 날씨 확인, 비 오면 알려 줘' 같은 예약·조건 실행 · 실행 중 말로 끼어들어 고치고, 멈춘 뒤 '계속'으로 이어받기 · 대화마다 arm64 리눅스 샌드박스에서 Python·Node·셸 · 컴퓨터의 AI 에이전트가 CLI+Skill·MCP로 작업을 넘길 수 있음 · 기본 Ask 모드는 돈이 나가는 단계만 확인(Autonomous 모드 전환 가능) · 아이폰판 없음, 스크린샷을 막는 화면은 읽지 못함",
+      "mission": {
+        "title": "Aira로 아침 폰 루틴 자동화",
+        "goal": "2주 안에 '평일 8시 날씨 확인해 비 오면 알려 줘'와 '택배 알림 읽어서 정리'를 Aira에 맡겨 매일 손대지 않게 만든다",
+        "context": "안드로이드 14+ 폰, 내 모델 키, 무선 디버깅 1회 설정, 예산 0원"
+      },
+      "agentId": "aira",
+      "injectable": true,
+      "self": false,
+      "initial": "Ar",
+      "color": "#5eead4",
+      "limit": "Apache-2.0 무료 · 내 모델 키",
+      "role": "exec",
+      "source": "https://github.com/ganguydhrubo/Aira"
+    },
+    {
+      "id": "qm",
+      "cat": "local",
+      "name": "QM",
+      "en": "QM · YC Labs",
+      "free": "partial",
+      "badge": "MIT · 셀프호스트",
+      "one": "YC Labs가 MIT로 공개한 팀용 멀티 에이전트 하네스. 사람마다 자기 비서와 기억·파일·키·컴퓨터를 따로 받는다.",
+      "scope": "MIT 오픈소스(2026-11-28 공개, 스스로 '초기 실험 소프트웨어'라 밝힘) · 내 클라우드에 셀프호스트 — Fly·AWS는 `qm` CLI, DigitalOcean·E2B·Render 원클릭, 로컬은 Docker · 모델은 Anthropic·OpenAI·OpenRouter 등 BYOK라 모델 비용은 따로 들어 부분 무료 · 사람마다 개인 워크스페이스와 별도 기억·파일·키체인·예약·앱·컴퓨터, 공유 채널·그룹·프로젝트에는 방 단위 기억 · 내 로그인과 권한으로 나를 대신해 일하고 모든 행동이 기록됨 · 관리자가 Strict(매번 승인)·Auto(사설망 차단, 기본)·Dangerous(승인 게이트 제거)를 고르고 명령별 차단·승인 규칙 추가 · 자리를 비워도 예약·감시·웹훅으로 계속(밤새 받은편지함 분류, CI 지켜보기, 주간 보고) · 웹·데스크톱 앱, Slack은 선택(같은 신원으로 이어짐) · Node 24+·npm·Git·Docker 필요 · 다중 테넌트 보안 검토를 대신하지 않으므로 공개 배포 전 자체 점검 필요",
+      "mission": {
+        "title": "QM을 로컬 도커로 띄워 팀 비서 2명 만들기",
+        "goal": "1주 안에 노트북에 QM을 Docker로 띄워 나와 동료 몫 워크스페이스 2개를 만들고, 하나에 매일 아침 할 일 정리를 맡긴다",
+        "context": "로컬 Docker, OpenRouter 무료 모델 키, 하루 1시간, 예산 0원"
+      },
+      "agentId": "qm",
+      "injectable": true,
+      "self": false,
+      "initial": "Q",
+      "color": "#fbbf24",
+      "limit": "MIT · 셀프호스트 · 모델 비용 별도",
+      "role": "local",
+      "source": "https://github.com/yc-software/qm"
+    },
+    {
+      "id": "gaia",
+      "cat": "local",
+      "name": "AMD GAIA",
+      "en": "GAIA · AMD · MIT",
+      "free": "free",
+      "badge": "오픈소스 MIT · 로컬",
+      "one": "AMD가 MIT로 공개한 PC용 에이전트 공장. 기본이 로컬 추론이라 클라우드 요금 없이 대화·문서·웹·기억·스킬을 한 에이전트로 돌린다.",
+      "scope": "MIT 오픈소스 무료(2026-11-29 v0.27.0) · 기본 로컬 추론, 클라우드는 선택이며 `gaia config set network_policy local_ai_only`로 클라우드 모델을 전면 차단 · 하네스 둘: Python `gaiapy`(모든 도구)와 네이티브 C++ `gaiacpp`(베타, 즉시 뜨고 메모리 적게 씀) · 데스크톱 앱·터미널 UI, 데스크톱의 브라우저 창에서 보는 탭을 읽고 조작 · RAG(50+ 형식 문서 인덱싱·의미 검색)·Whisper 음성·Qwen3-VL 비전·MCP 클라이언트·`SKILL.md` 스킬 · `gaia eval agent --fix`가 실패 시나리오를 고쳐 다시 돌리는 에이전트 공장, SDK로 내 하네스 제작 · v0.27에서 16GB 이하 PC는 Qwen3.5-2B 기본, 구글·마이크로소프트 계정 여러 개 연결, 자격증명 암호화 보관함, `/research` 인용, `/스킬이름` 실행 · Ryzen AI 300 이상 권장(macOS는 Apple Silicon), Windows·Linux·macOS 설치본",
+      "mission": {
+        "title": "GAIA 로컬 문서 비서 만들기",
+        "goal": "2주 안에 GAIA 데스크톱 앱에 내 문서 폴더를 인덱싱해 오프라인에서 근거 있는 답을 받고, 스킬 하나를 `/이름`으로 실행한다",
+        "context": "로컬 추론만 사용, Ryzen AI 또는 Apple Silicon PC, 하루 1시간, 예산 0원"
+      },
+      "agentId": "gaia",
+      "injectable": true,
+      "self": false,
+      "initial": "Ga",
+      "color": "#fbbf24",
+      "limit": "MIT 무료 · 로컬 추론",
+      "role": "local",
+      "source": "https://github.com/amd/gaia/releases/tag/v0.27.0"
+    },
+    {
+      "id": "webbrain",
+      "cat": "browser",
+      "name": "WebBrain",
+      "en": "WebBrain · GPL-3.0",
+      "free": "free",
+      "badge": "오픈소스 GPL-3.0",
+      "one": "탭 옆 사이드 패널에서 페이지를 읽고 클릭·입력·이동까지 하는 브라우저 확장 에이전트. 기본 내장 모델은 키가 필요 없고 로컬 모델도 붙는다.",
+      "scope": "GPL-3.0-or-later 오픈소스 무료 · Chrome·Firefox·Edge 확장(스토어 설치 또는 소스 빌드), 이미 로그인된 내 브라우저 세션을 그대로 사용 · 기본 `WebBrain Compass 1.0` 모델은 API 키·로컬 설치 없이 동작, 로컬은 llama.cpp·Ollama·LM Studio·vLLM·SGLang·LocalAI 등 OpenAI 호환 서버 연결, 클라우드는 OpenAI·Anthropic·Gemini·OpenRouter 등 내 키(Chromium 기준 제공자 카드 151개) · Ask(읽기 전용)·Act(클릭·입력·업로드·다운로드·폼)·Dev(소스·스타일·콘솔·네트워크·되돌릴 수 있는 편집) 3모드, 메시지 앞 `/ask`·`/act`·`/dev`로 직접 지정, Plan before Act로 실행 전 계획 검토 · 셀렉터 대신 접근성 트리로 페이지를 읽어 잘 깨지지 않고 PDF·표·폼 지원 · 사이트별 권한 관리·실행 중지, CAPTCHA·연결 읽기는 온라인 서비스 사용 · 2026-11-29 Show HN으로 공개",
+      "mission": {
+        "title": "WebBrain으로 매일 보는 사이트 5곳 훑기",
+        "goal": "1주 안에 WebBrain Act 모드로 매일 보는 사이트 5곳을 돌며 새 글 제목과 링크를 모아 표로 만들고, Ask 모드로 근거 페이지를 확인한다",
+        "context": "무료 내장 모델 또는 로컬 Ollama, 평일 아침 30분, 예산 0원"
+      },
+      "agentId": "webbrain",
+      "injectable": true,
+      "self": false,
+      "initial": "Wb",
+      "color": "#60a5fa",
+      "limit": "GPL-3.0 무료 · 내장 모델",
+      "role": "browser",
+      "source": "https://github.com/webbrain-one/webbrain"
+    },
+    {
+      "id": "agentiloop",
+      "cat": "local",
+      "name": "AgentiLoop Agent!",
+      "en": "Agent! · macOS",
+      "free": "free",
+      "badge": "무료 · Swift 네이티브",
+      "one": "맥 앱을 접근성 API로 직접 몰고 Xcode 빌드·셸·아이메시지까지 하는 스위프트 네이티브 에이전트. 온디바이스 Apple Intelligence로는 돈도 키도 안 든다.",
+      "scope": "무료 배포(구독·텔레메트리 없음, GitHub 소스 공개 · 라이선스 Other) · macOS 14.6+ Apple Silicon·Intel, 서명·노타라이즈된 dmg/zip 또는 Homebrew `brew install --cask agentiloop-agent` · Claude·Codex·OpenAI·Gemini·Grok·Ollama(로컬·클라우드)·LM Studio·vLLM 등 27개 제공자 + 온디바이스 Apple Intelligence(무료 경로) · 접근성 API·AppleScript로 어떤 앱이든 이름으로 버튼·필드를 찾아 클릭·입력, Xcode 빌드·디버그, 사용자/루트 셸 · AgentScript로 스위프트 스크립트를 런타임에 컴파일해 라이브러리에 쌓아 재사용 · `/auto` 목표 모드는 진행 로그를 읽고 다음 단계를 스스로 골라 목표가 검증될 때까지 반복 · MCP·아이메시지로 결과 전송·음성 호출 'Agent!' · v0.0.10 CLI는 맥·윈도·리눅스 · 앱스토어가 아니라 직접 배포(Developer ID 서명, 소스 빌드는 ad-hoc이라 헬퍼 등록 안 됨)",
+      "mission": {
+        "title": "Agent!로 맥 반복 작업 3개 자동화",
+        "goal": "1주 안에 'Xcode 빌드 고치기'·'앱에서 보고서 내보내기'·'아이메시지로 결과 보내기'를 Agent!에 맡겨 스크립트로 저장한다",
+        "context": "무료 Apple Intelligence 또는 로컬 Ollama, 맥 1대, 하루 1시간, 예산 0원"
+      },
+      "agentId": "agentiloop",
+      "injectable": true,
+      "self": false,
+      "initial": "Ag",
+      "color": "#fbbf24",
+      "limit": "무료 · Apple Intelligence 경로",
+      "role": "local",
+      "source": "https://github.com/AgentiLoop/Agent"
     }
   ]
 };
