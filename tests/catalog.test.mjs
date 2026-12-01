@@ -1,12 +1,12 @@
-/* Agent Collab Studio v2.9.0 — 무료 에이전트 카탈로그 검증 (의존성 없음)
+/* Agent Collab Studio v3.0.0 — 무료 에이전트 카탈로그 검증 (의존성 없음)
  *
  *   실행: node --test tests/
  *
  *  검증 범위
- *   1) 버전·갱신일·도구 수(40)와 팀 투입 가능 수(36)
+ *   1) 버전·갱신일·도구 수(44)와 팀 투입 가능 수(40)
  *   2) id 중복·필수 필드·유형(cat)·역할(role) 정합성
- *   3) 11-30 신규 7종(Junie Lite·Omi CLI·Aira·QM·AMD GAIA·WebBrain·AgentiLoop Agent!)과 갱신 4건
- *   4) 이전 반영분(11-29 KittyBrowser·Kitesurf, 11-28 Loors·Browser Use 1.0, 11-27, 11-26, Jules 종료)
+ *   3) 12-01 신규 4종(AI:GO 2.0·MinGent·Janus·Symphony)과 갱신 4건(Cursor→Grok Build·Copilot·Antigravity·OpenRouter)
+ *   4) 이전 반영분(11-30 신규 7종, 11-29 KittyBrowser·Kitesurf, 11-28 Loors·Browser Use 1.0, 11-27, 11-26, Jules 종료)
  *   5) agents-catalog.json → agents-catalog.js 사본 동기화
  */
 import { test } from "node:test";
@@ -22,23 +22,23 @@ const byId = Object.fromEntries(catalog.tools.map((t) => [t.id, t]));
 const CATS = ["assistant", "coding", "browser", "local"];
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
 
-test("카탈로그 — v2.9.0 · 2026-11-30 · 40종(팀 투입 36종)", () => {
-  assert.equal(catalog.version, "2.9.0");
-  assert.equal(catalog.updated, "2026-11-30");
-  assert.equal(catalog.tools.length, 40);
-  assert.equal(catalog.tools.filter((t) => t.injectable).length, 36);
+test("카탈로그 — v3.0.0 · 2026-12-01 · 44종(팀 투입 40종)", () => {
+  assert.equal(catalog.version, "3.0.0");
+  assert.equal(catalog.updated, "2026-12-01");
+  assert.equal(catalog.tools.length, 44);
+  assert.equal(catalog.tools.filter((t) => t.injectable).length, 40);
   assert.equal(catalog.tools.filter((t) => !t.injectable).length, 4);
-  assert.match(catalog.note, /40개/);
+  assert.match(catalog.note, /44개/);
 });
 
-test("카탈로그 — 유형 분포 개인비서 7 · 코딩 13 · 브라우저 10 · 로컬·멀티 10", () => {
+test("카탈로그 — 유형 분포 개인비서 7 · 코딩 14 · 브라우저 10 · 로컬·멀티 13", () => {
   const count = (cat) => catalog.tools.filter((t) => t.cat === cat).length;
   assert.deepEqual({
     assistant: count("assistant"),
     coding: count("coding"),
     browser: count("browser"),
     local: count("local"),
-  }, { assistant: 7, coding: 13, browser: 10, local: 10 });
+  }, { assistant: 7, coding: 14, browser: 10, local: 13 });
   assert.equal(catalog.tools.filter((t) => t.free === "partial").length, 10, "무료 범위 제한 10개");
 });
 
@@ -60,11 +60,106 @@ test("카탈로그 — id 중복 없고 필수 필드·유형·역할이 맞는�
     if (t.source) assert.match(t.source, /^https:\/\//, t.id + ": source");
     if (t.status) assert.ok(t.status.tone && t.status.label, t.id + ": status");
   }
-  const newIds = ["junie", "omi-cli", "aira", "qm", "gaia", "webbrain", "agentiloop"];
+  const newIds = ["junie", "omi-cli", "aira", "qm", "gaia", "webbrain", "agentiloop", "aigo", "mingent", "janus", "symphony"];
   const newInitials = newIds.map((id) => byId[id].initial);
   assert.equal(new Set(newInitials).size, newInitials.length, "신규 종의 initial 은 서로 달라야 한다");
   const oldInitials = catalog.tools.filter((t) => !newIds.includes(t.id)).map((t) => t.initial);
   for (const init of newInitials) assert.ok(!oldInitials.includes(init), "신규 initial " + init + " 이 기존 카드와 겹친다");
+});
+
+test("카탈로그 — 12-01 신규 AI:GO 2.0이 국산 로컬 무료 데스크톱 에이전트로 들어갔다", () => {
+  const t = byId.aigo;
+  assert.ok(t, "aigo 항목이 없다");
+  assert.equal(t.cat, "local", "aigo: cat");
+  assert.equal(t.role, "local", "aigo: role");
+  assert.equal(t.free, "free", "aigo: free");
+  assert.equal(t.injectable, true, "aigo: 팀 투입 가능");
+  assert.match(t.name, /AI:GO/);
+  assert.match(t.scope, /Apache-2\.0/, "aigo: 라이선스");
+  assert.match(t.scope, /v2\.0\.3/, "aigo: 릴리스");
+  assert.match(t.scope, /로그인 없이/, "aigo: 계정 불필요");
+  assert.match(t.scope, /MXC/, "aigo: OS 샌드박스");
+  assert.match(t.scope, /코워크/, "aigo: 실행 에이전트");
+  assert.match(t.scope, /스쿼드/, "aigo: 멀티 에이전트");
+  assert.match(t.scope, /llama\.cpp/, "aigo: 로컬 추론 엔진");
+  assert.equal(t.source, "https://go.backend.ai/ko/", "aigo: 공식 출처");
+});
+
+test("카탈로그 — 12-01 신규 MinGent가 윈도 무의존 MIT 에이전트로 들어갔다", () => {
+  const t = byId.mingent;
+  assert.ok(t, "mingent 항목이 없다");
+  assert.equal(t.cat, "local", "mingent: cat");
+  assert.equal(t.role, "local", "mingent: role");
+  assert.equal(t.free, "free", "mingent: free");
+  assert.equal(t.injectable, true, "mingent: 팀 투입 가능");
+  assert.match(t.scope, /MIT/, "mingent: 라이선스");
+  assert.match(t.scope, /v1\.7\.0/, "mingent: 릴리스");
+  assert.match(t.scope, /Windows 10\/11/, "mingent: 지원 OS");
+  assert.match(t.scope, /WebView2/, "mingent: 자체 브라우저");
+  assert.match(t.scope, /435개 패키지/, "mingent: 의존성 대비");
+  assert.match(t.scope, /llama\.cpp/, "mingent: 로컬 모델");
+  assert.equal(t.source, "https://mingent.org/", "mingent: 공식 출처");
+});
+
+test("카탈로그 — 12-01 신규 Janus가 무료 모델 라우터 코딩 에이전트로 들어갔다", () => {
+  const t = byId.janus;
+  assert.ok(t, "janus 항목이 없다");
+  assert.equal(t.cat, "coding", "janus: cat");
+  assert.equal(t.role, "code", "janus: role");
+  assert.equal(t.free, "free", "janus: free");
+  assert.equal(t.injectable, true, "janus: 팀 투입 가능");
+  assert.match(t.scope, /MIT/, "janus: 라이선스");
+  assert.match(t.scope, /0\.3\.2/, "janus: npm 릴리스");
+  assert.match(t.scope, /free-models\.json/, "janus: 무료 모델 목록");
+  assert.match(t.scope, /JANUS_ENV_KEYS/, "janus: 유료 키 차단");
+  assert.match(t.scope, /janus doctor/, "janus: 진단 명령");
+  assert.match(t.scope, /pi 1\.6\.1/, "janus: 엔진");
+  assert.equal(t.source, "https://github.com/janus-sh/Janus", "janus: 공식 출처");
+});
+
+test("카탈로그 — 12-01 신규 Symphony가 티켓형 샌드박스 오케스트레이터로 들어갔다", () => {
+  const t = byId.symphony;
+  assert.ok(t, "symphony 항목이 없다");
+  assert.equal(t.cat, "local", "symphony: cat");
+  assert.equal(t.role, "code", "symphony: role");
+  assert.equal(t.free, "free", "symphony: free");
+  assert.equal(t.injectable, true, "symphony: 팀 투입 가능");
+  assert.match(t.scope, /AGPL-3\.0/, "symphony: 라이선스");
+  assert.match(t.scope, /bubblewrap/, "symphony: 샌드박스");
+  assert.match(t.scope, /uvx symphony-agent/, "symphony: 실행 방법");
+  assert.match(t.scope, /OpenCode V2/, "symphony: 에이전트");
+  assert.match(t.scope, /10턴 병렬/, "symphony: 병렬 턴");
+  assert.match(t.scope, /Linux 전용/, "symphony: 샌드박스 한계");
+  assert.equal(t.source, "https://symphony.stavros.io/", "symphony: 공식 출처");
+});
+
+test("카탈로그 — 12-01 갱신 4건(Cursor→Grok Build·Copilot·Antigravity·OpenRouter)이 반영됐다", () => {
+  const cu = byId.cursor;
+  assert.match(cu.name, /Grok Build/, "cursor: 개명");
+  assert.match(cu.name, /구 Cursor/, "cursor: 옛 이름 병기");
+  assert.equal(cu.cat, "coding", "cursor: cat 유지");
+  assert.equal(cu.free, "free", "cursor: 무료 플랜 유지");
+  assert.match(cu.scope, /2026-11-30/, "cursor: 개명일");
+  assert.match(cu.scope, /2026-12-07/, "cursor: @Build 전환일");
+  assert.match(cu.scope, /@Build/, "cursor: 호출 이름");
+  assert.match(cu.scope, /grok\.com\/pricing/, "cursor: 요금 페이지 이전");
+  assert.equal(cu.source, "https://grok.com/news/cursor-is-now-grok-build", "cursor: 공식 출처");
+
+  const cp = byId.copilot;
+  assert.match(cp.scope, /2026-11-30 JetBrains/, "copilot: JetBrains 업데이트");
+  assert.match(cp.scope, /Automation\(미리보기\)/, "copilot: 정기 실행");
+  assert.match(cp.scope, /Microsoft Foundry/, "copilot: 모델 확장");
+
+  const ag = byId.antigravity;
+  assert.match(ag.scope, /4\.00배/, "antigravity: 커스텀 에이전트 쿼터");
+  assert.match(ag.scope, /#1890/, "antigravity: 근거 이슈");
+
+  const or = byId.openrouter;
+  assert.match(or.scope, /1,000회/, "openrouter: 상향 한도");
+  assert.match(or.scope, /openrouter\/free/, "openrouter: 무료 라우터");
+  assert.match(or.scope, /2026-12-01 기준 무료/, "openrouter: 무료 모델 기준일");
+  assert.match(or.scope, /믿:음 K 3\.0 Pro/, "openrouter: KT 모델은 유료");
+  assert.equal(or.source, "https://openrouter.ai/collections/free-models", "openrouter: 공식 출처");
 });
 
 test("카탈로그 — 11-30 신규 JetBrains Junie Lite가 코딩형 무료 티어로 들어갔다", () => {
@@ -353,7 +448,7 @@ test("카탈로그 — Google Jules 종료 표시는 그대로 유지된다", ()
 
 test("카탈로그 — agents-catalog.js 사본이 JSON 과 같다", () => {
   const out = execFileSync(process.execPath, [join(root, "scripts", "catalog.mjs"), "--check"], { encoding: "utf8" });
-  assert.match(out, /catalog in sync: 40 tools \/ 11 roles/);
+  assert.match(out, /catalog in sync: 44 tools \/ 11 roles/);
 });
 
 test("카탈로그 — 갱신일은 ISO 날짜다", () => {

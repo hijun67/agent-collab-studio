@@ -1,7 +1,7 @@
 {
-  "version": "2.9.0",
-  "updated": "2026-11-30",
-  "note": "무료 에이전트 가이드(GUIDE) 40개 항목과 팀 투입 역할 정의. 일일 스캔은 tools 배열에 항목을 추가하고 injectable·role을 지정하면 된다. status(tone·label·note)가 있으면 카드에 상태 띠로 표시된다.",
+  "version": "3.0.0",
+  "updated": "2026-12-01",
+  "note": "무료 에이전트 가이드(GUIDE) 44개 항목과 팀 투입 역할 정의. 일일 스캔은 tools 배열에 항목을 추가하고 injectable·role을 지정하면 된다. status(tone·label·note)가 있으면 카드에 상태 띠로 표시된다.",
   "roles": [
     {
       "id": "lead",
@@ -221,7 +221,7 @@
       "free": "partial",
       "badge": "주간 무료 할당량",
       "one": "편집기 안에서 계획·실행·검증을 나눠 돌리는 구글의 에이전트 IDE·CLI. 2026-11-30부로 무료 플랜 모델은 Gemini 4 Hydrogen 한 종만 남았다.",
-      "scope": "무료 플랜(개인 구글 계정)에 주간으로 다시 차는 기준 할당량 + 주간 한도, 할당량은 프롬프트 수가 아니라 에이전트가 한 일의 양으로 계산 · 2026-11-30부로 Free·AI Plus에서 Claude Sonnet/Opus 4.6 · GPT-OSS-120b · Gemini 4 Argon · Gemini 3.8 Flash 제거, 기본 모델 Gemini 4 Hydrogen만 남음(계획·실행 모두 Hydrogen) · 무료 플랜에도 CLI(`agy`)·예약 작업·서브에이전트·병렬 백그라운드 에이전트·브라우저 사용이 포함되고 탭 자동완성은 무제한 · 모델 선택기에서 주간·5시간 남은 한도를 보고, 무료는 한도를 더 사거나 BYOK·내 엔드포인트를 붙일 수 없음 · 워크스페이스(회사) 계정은 별도 제한",
+      "scope": "무료 플랜(개인 구글 계정)에 주간으로 다시 차는 기준 할당량 + 주간 한도, 할당량은 프롬프트 수가 아니라 에이전트가 한 일의 양으로 계산 · 2026-11-30부로 Free·AI Plus에서 Claude Sonnet/Opus 4.6 · GPT-OSS-120b · Gemini 4 Argon · Gemini 3.8 Flash 제거, 기본 모델 Gemini 4 Hydrogen만 남음(계획·실행 모두 Hydrogen) · 무료 플랜에도 CLI(`agy`)·예약 작업·서브에이전트·병렬 백그라운드 에이전트·브라우저 사용이 포함되고 탭 자동완성은 무제한 · 모델 선택기에서 주간·5시간 남은 한도를 보고, 무료는 한도를 더 사거나 BYOK·내 엔드포인트를 붙일 수 없음 · 워크스페이스(회사) 계정은 별도 제한 · 2026-11-26 공개된 이슈(antigravity-cli #1890)에서 `agy` 1.5.17의 `--agent`(커스텀 에이전트)가 같은 토큰에 주간·5시간 쿼터를 정확히 4.00배 소모하는 것으로 측정됐고, 저장소 협력자가 \"의도된 동작\"이라고 답변 — 기본 에이전트(`agy acp`)는 예전과 같은 비율",
       "mission": {
         "title": "Antigravity 주간 할당량으로 뉴스 검색 앱 개선",
         "goal": "1주 안에 뉴스 검색 앱에 필터 1개를 추가하고 주간 무료 할당량 안에서 테스트까지 끝낸다",
@@ -272,7 +272,7 @@
       "free": "free",
       "badge": "무료 티어",
       "one": "편집기 자동완성과 제한된 에이전트에, 크롬 확장으로 내 브라우저까지 조종하는 무료 티어.",
-      "scope": "월 2,000회 자동완성 + 제한된 에이전트 사용 · 카드 등록 없이 시작 · 2026-11-17부터 Chrome 확장 연동 Browser Use(브라우저 제어) 퍼블릭 프리뷰",
+      "scope": "월 2,000회 자동완성 + 제한된 에이전트 사용 · 카드 등록 없이 시작 · 2026-11-17부터 Chrome 확장 연동 Browser Use(브라우저 제어) 퍼블릭 프리뷰 · 2026-11-30 JetBrains용 Copilot에 자동 작업을 만들어 정해진 일정으로 돌리는 Automation(미리보기)이 추가되고, Copilot 에이전트에서 Microsoft Foundry·Azure OpenAI 모델과 사고 강도(thinking effort)를 고를 수 있게 됨 · JetBrains 2025.2 지원은 끝나 2025.3 이상으로 올려야 계속 업데이트됨",
       "mission": {
         "title": "Copilot 무료로 블로그 도구 리팩토링",
         "goal": "2주 안에 블로그 이전 도구의 중복 코드 3곳을 정리하고 자동완성 월 한도 안에서 마무리한다",
@@ -290,12 +290,12 @@
     {
       "id": "cursor",
       "cat": "coding",
-      "name": "Cursor Free",
-      "en": "Cursor",
+      "name": "Grok Build (구 Cursor)",
+      "en": "Grok Build · former Cursor",
       "free": "free",
-      "badge": "무료 티어",
-      "one": "AI가 처음부터 붙어 있는 코드 에디터의 무료 티어.",
-      "scope": "무료 티어 제공 · 고급 모델·에이전트 요청은 월 한도 안에서 사용",
+      "badge": "무료 $0 · Grok Build",
+      "one": "AI가 처음부터 붙어 있는 코드 에디터. 2026-11-30 \"Cursor\" 이름을 접고 SpaceX의 Grok Build로 통합됐고, 무료 플랜은 그대로 남았다.",
+      "scope": "2026-11-30 Cursor가 Grok Build로 개명(SpaceX가 2026-08 Cursor 인수) — 데스크톱 앱은 \"Grok Build 데스크톱 앱\"이 되고, 터미널 쪽은 Cursor 에이전트 하네스와 서드파티 모델을 품은 Grok Build TUI로 합쳐짐 · 기존 IDE·에이전트 세션·서드파티 모델(Claude·Gemini·GPT·Kimi·DeepSeek·Qwen)은 그대로 동작하고 앱 아이콘도 Cursor 유지 · 무료 Free 플랜 $0 유지(에이전트 사용은 제한적), Plus $8 · Premium $30 · Super $100 · Ultra $200, 요금 페이지는 cursor.com/pricing에서 grok.com/pricing으로 이전 · 2026-12-07부터 Slack·GitHub·Linear·Jira에서 `@Cursor` 대신 `@Build`를 써야 하고, CLI·API에서 `agent`를 부르는 자동화는 고치지 않아도 됨 · 새 Agents Window(오픈 베타)는 화면을 다시 만들어 로딩이 빠르고 메모리를 덜 쓰며 반응이 3배, Projects는 한 에이전트가 여러 에이전트에 큰 일을 나눠 주는 팀 모드(베타), Apps는 만든 앱을 URL로 공개(클라우드 에이전트가 되는 유료 플랜), Agents SDK로 자체 에이전트를 코드로 만듦 · TUI는 `grok` 명령으로 실행하고 `/import-claude`·`/resume-claude`·`/resume-codex`로 Claude Code·Codex 작업을 넘겨받음",
       "mission": {
         "title": "Cursor 무료 티어로 랜딩 페이지 1장 만들기",
         "goal": "1주 안에 랜딩 페이지 1장을 Cursor로 작성하고 모바일 화면까지 확인한다",
@@ -304,10 +304,11 @@
       "agentId": "cursor",
       "injectable": true,
       "self": false,
-      "initial": "Cu",
+      "initial": "GB",
       "color": "#c4b5fd",
-      "limit": "무료 티어 월 한도",
-      "role": "ide"
+      "limit": "무료 $0 · 에이전트 제한",
+      "role": "ide",
+      "source": "https://grok.com/news/cursor-is-now-grok-build"
     },
     {
       "id": "kiro",
@@ -474,9 +475,9 @@
       "name": "OpenRouter 무료 모델",
       "en": "OpenRouter",
       "free": "free",
-      "badge": "무료 티어",
-      "one": "여러 모델을 한 API로 갈아 쓰는 라우터의 무료 모델.",
-      "scope": "무료 모델 기준 분당 20회 · 하루 50회",
+      "badge": "무료 티어 · $10 충전 시 하루 1,000회",
+      "one": "여러 모델을 한 API로 갈아 쓰는 라우터의 무료 모델. `openrouter/free`가 요청에 맞는 무료 모델로 알아서 보내 준다.",
+      "scope": "무료 `:free` 모델은 분당 20회·하루 50회, 계정에 한 번 $10 이상 충전하면 하루 1,000회로 올라감(실패한 요청도 일일 한도에 포함) · `openrouter/free` 라우터가 도구 호출·이미지 이해·구조화 출력처럼 요청에 필요한 기능을 갖춘 무료 모델로 골라 보내고, 막히면 무료 모델 안에서만 폴백 · 2026-12-01 기준 무료 `:free` 모델 11종(도구 호출 지원 중심): ERNIE-5.5-Flash-Preview(1M) · Particle-1(1M) · Nemotron 3.5 Super VL(1M) · Nemotron 3.5 Lightning(1M) · Nemotron 3 Ultra(1M) · Nemotron 3 Nano Omni(256K) · Gemma 4 26B A4B · Gemma 4 31B · Flint(262K) · LFM3-1.7B(262K) · Free Models Router(200K) · 무료 목록은 자주 바뀜: Ling 3.2 Flash는 2026-11-26에 무료가 끝나고 MiniMax M3.1 Flash·Dots3-Note Preview 등도 유료로 돌아섰으며 새 무료 모델이 계속 들어옴 · 폴백 배열에 유료 모델을 넣으면 무료 모델이 막힐 때 그대로 청구되니 `:free`만 넣거나 `openrouter/free` 단독으로 쓸 것 · 한국 KT의 믿:음 K 3.0 Pro(2026-11-30 프리뷰 공개)는 무료 목록에 없고 입력 $0.20·출력 $0.80(100만 토큰)의 유료 모델",
       "mission": {
         "title": "OpenRouter 무료 모델로 뉴스 요약 실험",
         "goal": "1주 안에 OpenRouter 무료 모델 2개로 뉴스 요약 품질을 비교하고 쓸 모델 1개를 고른다",
@@ -487,8 +488,9 @@
       "self": false,
       "initial": "Or",
       "color": "#fbbf24",
-      "limit": "분당 20회·하루 50회",
-      "role": "research"
+      "limit": "분당 20회 · 하루 50회(충전 시 1,000회)",
+      "role": "research",
+      "source": "https://openrouter.ai/collections/free-models"
     },
     {
       "id": "agent-collab-studio",
@@ -1063,6 +1065,98 @@
       "limit": "무료 · Apple Intelligence 경로",
       "role": "local",
       "source": "https://github.com/AgentiLoop/Agent"
+    },
+    {
+      "id": "aigo",
+      "cat": "local",
+      "name": "AI:GO 2.0",
+      "en": "AI:GO · Lablup",
+      "free": "free",
+      "badge": "무료 · Apache-2.0",
+      "one": "작업 폴더를 붙이면 내 PC 안에서 파일을 고치고 코드까지 돌리는 국산 로컬 AI 데스크톱. 계정도 로그인도 없이 무료다.",
+      "scope": "래블업(Lablup)이 2026-11-27 공개한 v2.0.3(2026-11-30 카나리 2.1.0) · 개인·팀 무료, 회원가입·로그인 없이 내려받아 실행하고 빌드는 Apache-2.0(상업 사용 가능) · macOS 15+ Apple Silicon, Windows 10/11(x64·ARM64), Linux(glibc 2.39+, AppImage·deb·rpm), 헤드리스 `aigo-server`와 브라우저 WebUI · MLX·GGUF(llama.cpp Metal·CUDA·ROCm·Vulkan·SYCL)·macOS 26+ 내장 모델·stable-diffusion.cpp·whisper.cpp·vLLM·SGLang으로 로컬 모델을 돌리고 Ollama·LM Studio·Hugging Face 폴더를 복사 없이 그대로 불러옴 · 채팅창에 폴더를 붙이면 코워크 에이전트가 허가된 폴더의 파일을 읽고 고치며 Python·셸을 MXC OS 샌드박스(macOS Seatbelt·Linux Bubblewrap·Windows ProcessContainer) 안에서 실행 — 다른 폴더 접근과 네트워크는 기본 차단, 도커·VM 불필요 · 역할별 에이전트를 한 팀으로 묶는 스쿼드, 모든 실행 경로에 같은 도구 승인 정책을 적용해 결제·주문·전송·삭제는 매번 승인 · 데이터 허브가 PDF·DOCX·EPUB·Markdown·웹 문서를 로컬에서 색인해 출처가 달린 위키와 번역 용어집을 만듦 · Continuum Router가 Claude Code·Zed(`aigo acp`)에 OpenAI·Anthropic·MCP·ACP 게이트웨이를 열어 주고 기존 Claude Code·Codex 스킬·에이전트를 복사 없이 재사용 · 캘린더·미리 알림·연락처·Microsoft 365·IMAP/SMTP 연결(메일은 발송 직전에 잠시 대기해 되돌릴 수 있음) · 여러 대의 AI:GO를 노드로 묶어 큰 MLX 모델을 나눠 돌리기 · OpenAI·Anthropic·Gemini 같은 클라우드 모델은 내 키로 붙이며 그 턴만 해당 제공사에 과금",
+      "mission": {
+        "title": "AI:GO로 로컬 폴더 정리 자동화",
+        "goal": "1주 안에 쌓인 문서 폴더를 코워크에 맡겨 이름 규칙 정리와 출처 위키까지 끝내고, 클라우드 없이 마무리한다",
+        "context": "무료 · Apple Silicon 맥이나 윈도 PC 1대, 로컬 7B~14B 모델, 하루 1시간, 예산 0원"
+      },
+      "agentId": "aigo",
+      "injectable": true,
+      "self": false,
+      "initial": "Ai",
+      "color": "#fbbf24",
+      "limit": "무료 · 계정 없음",
+      "role": "local",
+      "source": "https://go.backend.ai/ko/"
+    },
+    {
+      "id": "mingent",
+      "cat": "local",
+      "name": "MinGent",
+      "en": "MinGent · Windows",
+      "free": "free",
+      "badge": "오픈소스 MIT · 윈도",
+      "one": "윈도에 원래 있는 컴파일러로 소스를 직접 빌드해 쓰는 데스크톱 에이전트. 패키지를 하나도 설치하지 않아 공급망 공격면이 없다.",
+      "scope": "MIT 오픈소스 무료(무보증) · 2026-11-30 Show HN 공개, v1.7.0 · Windows 10/11 전용, 릴리스 zip을 받아 SHA-256을 확인하고 `Build-MinGent.bat`로 빌드(윈도 내장 csc.exe, 약 9.7만 줄 C#, 빌드 중 다운로드 없음) · Node.js·Python·패키지·MCP 서버를 하나도 설치하지 않아 공급망 공격면을 줄임(같은 목적의 OpenClaw 2026.11.1이 435개 패키지를 설치하는 것과 대비) · 자체 브라우저(윈도 내장 WebView2)로 검색·페이지 열기·클릭·입력, 윈도 접근성 API로 엑셀 같은 앱을 초록 테두리 안에서 조작, Word·Excel·PowerPoint·PDF를 자체 리더·라이터로 읽고 쓰기, PowerShell로 명령·빌드·테스트 · 로컬 모델은 llama.cpp 한 가지만 SHA-256 고정 릴리스로 받아 실행하고, OpenRouter·Claude·OpenAI·Gemini는 내 키, Ollama·LM Studio 등 OpenAI 호환 서버도 연결, 실험적으로 Gemini 계정 모델을 키 없이 브라우저 확장으로 사용 · Ask 모드는 명령·인터넷·작업 폴더 밖 파일 변경 전에 확인하고, Auto도 소프트웨어 설치·광범위 삭제·결제·비밀번호 전에는 확인 · 한 번 클릭으로 변경된 파일 되돌리기 · 계정 없음·텔레메트리 없음(저장한 것은 자기 폴더에만, '모두 지우기' 버튼), 오프라인 모드와 연결하는 주소 목록 공개, 업데이트는 TPM 칩 키와 보안 키 두 개 서명이 맞을 때만 내가 누를 때 설치 · 평범한 C#이라 원하는 기능을 AI에게 시켜 고치고 다시 빌드할 수 있음(`AGENTS.md`가 규칙을 알려 줌)",
+      "mission": {
+        "title": "MinGent로 윈도 반복 업무 3건 자동화",
+        "goal": "1주 안에 '엑셀 정리하기'·'PDF 요약'·'빌드 실패 고치기'를 MinGent에 맡겨 다시 돌릴 수 있는 절차로 남긴다",
+        "context": "무료 MIT · 윈도 10/11 PC 1대, 로컬 모델 또는 내 키, 하루 1시간, 예산 0원"
+      },
+      "agentId": "mingent",
+      "injectable": true,
+      "self": false,
+      "initial": "Mg",
+      "color": "#fbbf24",
+      "limit": "무료 MIT · 윈도 전용",
+      "role": "local",
+      "source": "https://mingent.org/"
+    },
+    {
+      "id": "janus",
+      "cat": "coding",
+      "name": "Janus",
+      "en": "Janus · 무료 모델 라우터",
+      "free": "free",
+      "badge": "오픈소스 MIT · 터미널",
+      "one": "요청마다 그날 가장 똑똑한 무료 모델로 갈아타는 터미널 코딩 에이전트. 한 모델이 막히면 다음 모델이 같은 요청을 이어받는다.",
+      "scope": "MIT 오픈소스 무료 · npm `@janus-sh/janus` 0.3.2(2026-11-26), Node 22.19+ · 무료 키 하나면 시작(OpenRouter·Google Gemini·Groq), 내가 `janus setup`에 넣은 무료 키만 쓰고 셸에 있는 유료 키(OPENROUTER_API_KEY 등)는 무시해 돈이 새지 않음(`JANUS_ENV_KEYS=1`로 예외) · 무료 모델 순위 목록(`lib/free-models.json`)을 시작할 때 저장소에서 받아 두고, OpenRouter 키가 있으면 카탈로그를 직접 확인해 유료가 된 모델은 바로 건너뛰고 새 도구 호출 무료 모델은 그날 목록에 넣음(`/free`에 new 표시) · 한도에 걸린 모델은 1분, 일일 한도면 리셋까지 쉬게 하고 응답이 중간에 끊긴 모델도 쉬게 한 뒤 같은 요청을 다음 모델로 넘김 · 바닥글에 어느 모델이 답했는지 표시, `/model`로 직접 선택(`janus/free`가 자동) · `janus` 대화형, `janus -p \"fix the failing test\"` 한 번 실행, `janus -c` 이어하기, `janus setup` 키 관리, `janus doctor`로 지금 쓸 수 있는 키·모델 진단(키 값은 찍지 않음) · 엔진은 pi 1.6.1(MIT, 터미널 UI·도구·세션·제공자)이고 Janus는 무료 모델 라우터·키 설정·이름을 얹은 것 · 무료 티어는 내 데이터로 값을 치르므로 구글 무료 플랜과 무료 모델 제공사가 보낸 내용을 학습에 쓸 수 있음 — 비밀 파일이 있는 폴더에서는 돌리지 말 것 · Cerebras와 Mistral은 무료가 아니라 목록에서 빠짐 · 유지보수도 AI 에이전트가 하고 사람은 키만 쥠",
+      "mission": {
+        "title": "Janus로 무료 모델만 써서 버그 1건 고치기",
+        "goal": "3일 안에 저장소 하나의 테스트 실패를 Janus에 맡겨 고치고, 어느 무료 모델이 답했는지와 한도에 걸린 횟수를 기록한다",
+        "context": "무료 키 1~2개(OpenRouter·Gemini), Node 22.19, 하루 1시간, 예산 0원"
+      },
+      "agentId": "janus",
+      "injectable": true,
+      "self": false,
+      "initial": "Jn",
+      "color": "#c4b5fd",
+      "limit": "무료 모델 · 내 키",
+      "role": "code",
+      "source": "https://github.com/janus-sh/Janus"
+    },
+    {
+      "id": "symphony",
+      "cat": "local",
+      "name": "Symphony",
+      "en": "Symphony · 자체 서버",
+      "free": "free",
+      "badge": "오픈소스 AGPL-3.0 · 티켓",
+      "one": "티켓을 쓰고 Start만 누르면 내 PC의 샌드박스에서 코딩 에이전트가 일하고, 답과 질문은 티켓 댓글로 돌아온다.",
+      "scope": "AGPL-3.0 무료 · 2026-11-30 Show HN 공개, Python 3.11+와 git, `uvx symphony-agent`(또는 `pip install symphony-agent`) 한 줄로 실행 · 계정·클라우드·데이터베이스가 없고 티켓은 내가 고른 폴더의 JSON 파일, 상태는 `state.json` · 이미 로그인해 둔 코딩 에이전트를 그대로 씀(OpenCode V2 기본, OMP, pi) — 모델은 짧은 이름으로 등록해 티켓마다 드롭다운에서 고름 · 턴마다 bubblewrap 샌드박스에서 실행해 티켓 체크아웃과 도구 캐시에만 쓸 수 있고 SSH 키·클라우드 자격증명 폴더·Symphony 설정·다른 티켓은 숨김, 최대 10턴 병렬(티켓마다 별도 클론, 기본 별도 브랜치) · 에이전트 질문은 선택지 카드로 떠서 눌러 답하면 같은 세션 컨텍스트로 이어짐, 턴이 도는 동안 단계와 도구 호출이 티켓 화면에 보임 · 첫 실행이 주소와 무작위 비밀번호를 찍고 브라우저 HTTP Basic 로그인(사용자명 칸은 무시) — 외부에 열려면 HTTPS 역프록시를 앞에 둬야 함 · 폰 화면에 맞춘 UI·앱 설치·푸시 알림, 쓰던 초안 자동 저장, 스크린샷·파일 첨부(이미지는 모델 이미지 입력으로), `.symphony/serve`가 있으면 수동 QA 버튼 · 자체 UI 대신 Linear 이슈 `Agent` 라벨/In Progress 또는 GitHub Projects `Symphony` 필드로도 같은 대화를 이어 감(데몬 하나가 트래커 하나) · 다른 에이전트가 티켓을 올리고 답하는 JSON API · 받아쓰기는 Soniox 키, 티켓 제목·한 줄 요약 자동 생성은 Anthropic 키가 있어야 함 · 샌드박스(bwrap)는 Linux 전용이라 맥에서는 경고와 함께 샌드박스 없이 돌고 Windows는 검증되지 않음 · 공개된 실사용 점검에서는 최신 OpenCode·pi가 Symphony가 넘기는 옵션을 지원하지 않아 턴이 끝나지 않았다는 보고가 있어 초기 단계로 봐야 함",
+      "mission": {
+        "title": "Symphony로 리팩터링 티켓 3건 병렬 처리",
+        "goal": "1주 안에 저장소의 작은 개선 3건을 티켓으로 만들어 동시에 돌리고, 내가 답할 때만 멈추는 흐름을 정착시킨다",
+        "context": "무료 AGPL-3.0 · 리눅스 PC(또는 맥), 이미 로그인한 OpenCode, 하루 1시간, 예산 0원"
+      },
+      "agentId": "symphony",
+      "injectable": true,
+      "self": false,
+      "initial": "Sy",
+      "color": "#fbbf24",
+      "limit": "무료 AGPL-3.0 · 리눅스 샌드박스",
+      "role": "code",
+      "source": "https://symphony.stavros.io/"
     }
   ]
 }
