@@ -674,6 +674,14 @@
   const GUIDE = TOOLS;
   const INJECTABLE = TOOLS.filter((t) => t.injectable);
 
+  /* 가이드 상단 '무료 범위·제한은 ○○년 ○○월 기준' 문구는 카탈로그 갱신일에서 채운다
+     (일일 스캔이 카탈로그 updated 만 바꿔도 화면 날짜가 따라온다). */
+  {
+    const basis = document.getElementById('guideBasisDate');
+    const m = /^(\d{4})-(\d{2})-/.exec(String(CATALOG.updated || ''));
+    if (basis && m) basis.textContent = m[1] + '년 ' + Number(m[2]) + '월';
+  }
+
   function hexA(hex, a) {
     const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || ''));
     if (!m) return 'rgba(96,165,250,' + a + ')';
