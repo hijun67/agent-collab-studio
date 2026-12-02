@@ -1,7 +1,7 @@
 {
-  "version": "3.0.0",
-  "updated": "2026-12-01",
-  "note": "무료 에이전트 가이드(GUIDE) 44개 항목과 팀 투입 역할 정의. 일일 스캔은 tools 배열에 항목을 추가하고 injectable·role을 지정하면 된다. status(tone·label·note)가 있으면 카드에 상태 띠로 표시된다.",
+  "version": "3.1.0",
+  "updated": "2026-12-02",
+  "note": "무료 에이전트 가이드(GUIDE) 48개 항목과 팀 투입 역할 정의. 일일 스캔은 tools 배열에 항목을 추가하고 injectable·role을 지정하면 된다. status(tone·label·note)가 있으면 카드에 상태 띠로 표시된다.",
   "roles": [
     {
       "id": "lead",
@@ -198,8 +198,8 @@
       "en": "Codex · ChatGPT Free",
       "free": "partial",
       "badge": "부분 무료",
-      "one": "코드를 읽고 고치고 테스트까지 돌리는 코딩 에이전트.",
-      "scope": "ChatGPT 무료 플랜 데스크톱 앱에서 사용 가능 · 웹·CLI·IDE 확장은 유료",
+      "one": "코드를 읽고 고치고 테스트까지 돌리는 코딩 에이전트. 2026-12월부터 무료 플랜에서도 데스크톱 앱에서 GPT-6 Luna로 쓸 수 있다.",
+      "scope": "ChatGPT Free($0)·Go($8)에 코덱스가 포함 — GPT-6 Luna를 Standard 속도로 데스크톱 앱에서(순차 적용 중, 메시지 수는 비공개) · Plus($20)부터 웹·CLI·IDE 확장·iOS와 클라우드 작업·GitHub 자동 코드 리뷰·Slack, GPT-6.1 Sol·GPT-6 Luna · Plus·Standard Business 기준 5시간당 로컬 메시지 GPT-6.2 Sol 17~180 · GPT-6.1 Sol 15~160 · GPT-6 Luna 350~3,000(주간 한도 별도, 클라우드 작업은 더 소모) · 2026-12월부터 Plus·Pro·Business는 ChatGPT Work와 코덱스가 토큰으로 잰 사용량 한도를 공유(Instant 채팅은 제외) — 설정 → 사용량에서 합산 잔량과 다음 리셋 시각 확인, Free·Go는 해당 없음 · 한도가 차면 기다리거나 크레딧 구매, API 키 세션은 API 요금 별도 · 크레딧은 100만 토큰당 GPT-6.2 Astra 200/10/1,000 · GPT-6.2 Sol 50/2.5/250 · GPT-6 Luna 2.5/0.25/12.5(입력/캐시 입력/출력)",
       "mission": {
         "title": "코덱스 무료판으로 4컷 생성기 버그 3건 수정",
         "goal": "1주 안에 4컷 생성기의 이미지 저장·중복 클릭·모바일 레이아웃 문제 3건을 고쳐 다시 배포한다",
@@ -210,8 +210,9 @@
       "self": false,
       "initial": "C",
       "color": "#c4b5fd",
-      "limit": "",
-      "role": "verify"
+      "limit": "무료는 데스크톱 앱만",
+      "role": "verify",
+      "source": "https://developers.openai.com/codex/pricing"
     },
     {
       "id": "antigravity",
@@ -221,7 +222,7 @@
       "free": "partial",
       "badge": "주간 무료 할당량",
       "one": "편집기 안에서 계획·실행·검증을 나눠 돌리는 구글의 에이전트 IDE·CLI. 2026-11-30부로 무료 플랜 모델은 Gemini 4 Hydrogen 한 종만 남았다.",
-      "scope": "무료 플랜(개인 구글 계정)에 주간으로 다시 차는 기준 할당량 + 주간 한도, 할당량은 프롬프트 수가 아니라 에이전트가 한 일의 양으로 계산 · 2026-11-30부로 Free·AI Plus에서 Claude Sonnet/Opus 4.6 · GPT-OSS-120b · Gemini 4 Argon · Gemini 3.8 Flash 제거, 기본 모델 Gemini 4 Hydrogen만 남음(계획·실행 모두 Hydrogen) · 무료 플랜에도 CLI(`agy`)·예약 작업·서브에이전트·병렬 백그라운드 에이전트·브라우저 사용이 포함되고 탭 자동완성은 무제한 · 모델 선택기에서 주간·5시간 남은 한도를 보고, 무료는 한도를 더 사거나 BYOK·내 엔드포인트를 붙일 수 없음 · 워크스페이스(회사) 계정은 별도 제한 · 2026-11-26 공개된 이슈(antigravity-cli #1890)에서 `agy` 1.5.17의 `--agent`(커스텀 에이전트)가 같은 토큰에 주간·5시간 쿼터를 정확히 4.00배 소모하는 것으로 측정됐고, 저장소 협력자가 \"의도된 동작\"이라고 답변 — 기본 에이전트(`agy acp`)는 예전과 같은 비율",
+      "scope": "무료 플랜(개인 구글 계정)에 주간으로 다시 차는 기준 할당량 + 주간 한도, 할당량은 프롬프트 수가 아니라 에이전트가 한 일의 양으로 계산 · 2026-11-30부로 Free·AI Plus에서 Claude Sonnet/Opus 4.6 · GPT-OSS-120b · Gemini 4 Argon · Gemini 3.8 Flash 제거, 기본 모델 Gemini 4 Hydrogen만 남음(계획·실행 모두 Hydrogen) · 무료 플랜에도 CLI(`agy`)·예약 작업·서브에이전트·병렬 백그라운드 에이전트·브라우저 사용이 포함되고 탭 자동완성은 무제한 · 모델 선택기에서 주간·5시간 남은 한도를 보고, 무료는 한도를 더 사거나 BYOK·내 엔드포인트를 붙일 수 없음 · 워크스페이스(회사) 계정은 별도 제한 · 2026-11-26 공개된 이슈(antigravity-cli #1890)에서 `agy` 1.5.17의 `--agent`(커스텀 에이전트)가 같은 토큰에 주간·5시간 쿼터를 정확히 4.00배 소모하는 것으로 측정됐고, 저장소 협력자가 \"의도된 동작\"이라고 답변 — 기본 에이전트(`agy acp`)는 예전과 같은 비율 · 2026-12-01 앱 2.37.0: 모델 선택기가 현재 플랜에 없는 모델을 업그레이드 안내 아래로 묶고 하단에 현재 플랜·업그레이드 버튼 표시, View Usage에서 남은 할당량이 20% 이하이면 강조 · 12-01 공식 모델 문서 기준 Gemini 4 Argon·3.8 Flash는 Gemini Enterprise에만 남고 소비자 플랜(Free·Plus·Pro·Ultra)에서는 빠졌으며, Claude는 Opus 5.5·Sonnet 5.5로 바뀌어 유료 Pro·Ultra 전용 · 12-01 구글 계정 Gemini 할당량이 다시 리셋됨(규모는 비공개, 5월 이후 18번째 예고 없는 리셋)",
       "mission": {
         "title": "Antigravity 주간 할당량으로 뉴스 검색 앱 개선",
         "goal": "1주 안에 뉴스 검색 앱에 필터 1개를 추가하고 주간 무료 할당량 안에서 테스트까지 끝낸다",
@@ -318,7 +319,7 @@
       "free": "free",
       "badge": "무료 · 월 50크레딧",
       "one": "스펙을 먼저 쓰게 하는 스펙 주도 개발 에이전트. VS Code 확장·웹·CLI 어디서든 같은 .kiro 설정으로 돈다.",
-      "scope": "월 50크레딧 무료(기간 제한 없음) · 무료는 Auto·Claude Sonnet 4.5·오픈웨이트 모델(DeepSeek 3.2·MiniMax M2.5·GLM-5·Qwen3 Coder Next)만 · 2026-11-20 VS Code 확장 정식 출시(모든 플랜 포함, VS Code 1.147+, 같은 `.kiro` 폴더의 스펙·스티어링·스킬·훅·MCP를 그대로 읽고 씀) · Kiro Web 클라우드 세션과 여러 세션·예약·서브에이전트를 묶는 오픈소스 Kiro Crew, CLI·모바일 앱 · 크레딧은 IDE·CLI·웹·모바일에서 똑같이 차감되고 추가 크레딧은 $0.04 · 첫 Pro 업그레이드 때 그달 무료 + 500 체험 크레딧(12개월)",
+      "scope": "월 50크레딧 무료(기간 제한 없음) · 무료는 Auto·Claude Sonnet 4.5·오픈웨이트 모델(DeepSeek 3.2·MiniMax M2.5·GLM-5·Qwen3 Coder Next)만 · 2026-11-20 VS Code 확장 정식 출시(모든 플랜 포함, VS Code 1.147+, 같은 `.kiro` 폴더의 스펙·스티어링·스킬·훅·MCP를 그대로 읽고 씀) · Kiro Web 클라우드 세션과 여러 세션·예약·서브에이전트를 묶는 오픈소스 Kiro Crew, CLI·모바일 앱 · 크레딧은 IDE·CLI·웹·모바일에서 똑같이 차감되고 추가 크레딧은 $0.04 · 첫 Pro 업그레이드 때 그달 무료 + 500 체험 크레딧(12개월) · 2026-11-30 AWS re:Invent에서 **공유 Kiro Crew**(Kiro Crew 0.14.0) 공개 — 한 팀이 같은 기억·스킬·스케줄·웹훅·연결 도구와 권한을 쓰는 크루 하나를 함께 씀. 한 사람이 고친 내용이 모두의 스킬이 되고, 요청·수정·승인마다 누가 했는지 기록됨 · 크루마다 자체 신원(Crew API 키)·권한·추론 예산·좌석을 갖고 비용이 개인 할당량과 분리되며, AWS 콘솔 → Kiro → Shared Crew에서 만들고 팀원은 Kiro 로그인으로 데스크톱 앱에서 SSH 설정 없이 접속 · 크루 소프트웨어는 오픈소스 무료, AI 사용량만 크레딧 과금(무료 50 · Pro $20/1,000 · Pro+ $40/2,000 · Pro Max $100/5,000 · Power $200/10,000, 추가 크레딧 $0.04) — 개인 크루와 개인 대화는 공유 크루와 분리",
       "mission": {
         "title": "Kiro 월 50크레딧으로 스펙 문서 3장 작성",
         "goal": "이번 달 안에 다음 기능 스펙 문서 3장을 Kiro로 작성하고 크레딧 50개 안에서 끝낸다",
@@ -331,7 +332,7 @@
       "color": "#c4b5fd",
       "limit": "월 50크레딧",
       "role": "spec",
-      "source": "https://kiro.dev/blog/kiro-for-vs-code/"
+      "source": "https://kiro.dev/blog/crew-for-teams/"
     },
     {
       "id": "opencode",
@@ -1157,6 +1158,98 @@
       "limit": "무료 AGPL-3.0 · 리눅스 샌드박스",
       "role": "code",
       "source": "https://symphony.stavros.io/"
+    },
+    {
+      "id": "octop",
+      "cat": "assistant",
+      "name": "Octop",
+      "en": "Octop · 셀프호스트",
+      "free": "partial",
+      "badge": "오픈소스 MIT · 다중 사용자",
+      "one": "집·팀 서버 한 대에 설치해 여러 사람이 각자 전문가 에이전트와 대화하는 자체 호스팅 AI 비서.",
+      "scope": "MIT 무료 · 텐센트클라우드가 공개(저장소 2026-07-08 생성, 2026-12-01 GitHub 트렌딩·12.7k★), 최신 v1.0.3b8(2026-11-27) · `octop run` 한 프로세스가 웹 대시보드·CLI·IM 채널·크론을 함께 서빙하고, 상태는 `~/.octop/`의 SQLite(WAL, PostgreSQL 선택)에 있어 재시작해도 그대로 복원 · 관리자 1명이 가족·팀원 계정을 열고 사용자별로 전문가(에이전트)를 분리 — 전문가마다 워크스페이스·모델 제공자·채널·크론이 따로, 16가지 MBTI 페르소나, 전문가 라이브러리·마켓·배포 내 공유, AgentTeams(베타)는 코디네이터가 여러 전문가에게 다단계 작업을 배분 · 웹·CLI 외에 Feishu·DingTalk·QQ·WeChat·WeCom·Telegram·Discord·Slack·WhatsApp에서 대화, HTTP/SSE/WebSocket API · Python 3.12+ FastAPI, JWT 다중 사용자 격리·도구 승인·셸 명령 가드레일·개인정보 마스킹, 에이전트 파일은 로컬 디스크·Docker 샌드박스·PostgreSQL·COS/S3 중 선택 · 문서 RAG 지식베이스·플러그인·OAuth/MCP 커넥터, `octop acp`로 OpenCode·Claude Code·Qwen Code에 작업 위임, 헤드리스 Chromium 브라우저 자동화·원격 데스크톱, 자연어 크론 · Windows·macOS·Linux 데스크톱 앱과 fnOS NAS 패키지, Docker 이미지 · 모델은 내장하지 않아 OpenAI 호환 API·DashScope·Ollama 등 내 키/내 GPU가 필요(그래서 부분 무료)",
+      "mission": {
+        "title": "Octop으로 가족용 문서 도우미 운영",
+        "goal": "주말에 NAS에 Octop을 설치해 가족 3명 계정을 만들고, 매주 월요일 아침 정리 보고서를 자동으로 보내는 크론 작업을 붙인다",
+        "context": "MIT 무료 · 자체 서버(NAS), Ollama 로컬 모델, 주말 3시간, 예산 0원"
+      },
+      "agentId": "octop",
+      "injectable": true,
+      "self": false,
+      "initial": "Ot",
+      "color": "#5eead4",
+      "limit": "MIT · 자체 서버 · 모델 별도",
+      "role": "exec",
+      "source": "https://github.com/TencentCloud/octop"
+    },
+    {
+      "id": "cubebot",
+      "cat": "local",
+      "name": "Cubebot",
+      "en": "Cubebot · 에이전트 홈",
+      "free": "partial",
+      "badge": "오픈소스 Apache-2.0 · KVM",
+      "one": "에이전트마다 이름·기억·작업 공간·컴퓨터를 하나씩 주고, 재시작해도 기억이 남는 자체 호스팅 에이전트 팀.",
+      "scope": "Apache-2.0 무료, 유료판·계정·자체 사용 한도 없음(2026-11-30 v0.7.3) — Linux·macOS + Docker Compose 2.23 이상에서 `curl -fsSL https://cubebot.io/install.sh | bash` 한 줄, 질문 4개(격리 수준·접속 방식·설치 경로·관리자) · 에이전트마다 KVM 가상머신(x86_64 `/dev/kvm`, 하드웨어가 되면 기본) 또는 컨테이너 하나를 주고 터미널·브라우저·데스크톱을 라이브로 봄, 작업 공간은 영구 볼륨, 모든 의도·결과를 저널에 먼저 기록해 크래시 뒤 도구 호출을 그대로 재생하지 않음 · 에이전트마다 영구 대화 1개·기억 1개, 놀고 있으면 잠들었다 '꿈'을 꾸며 기억을 정리하고 무엇이 바뀌었는지 보여 줌 · 방·팀(조직도)·Tasks로 협업 — 결과를 적은 Tasks에 적으면 오케스트레이터가 에이전트별 하위 작업으로 나눠 배분, 반복 작업 달력 · 개정·출처가 붙은 스킬 라이브러리와 지식베이스, Anthropic·OpenAI·Gemini·xAI·OpenRouter·MiniMax 또는 내 Ollama·vLLM, ChatGPT·SuperGrok 플랜 로그인도 가능하고 에이전트별 지출 추적 · GitHub·GitLab·Google·Microsoft 365·Slack·Notion·Linear·Jira·Home Assistant 등 네이티브 커넥터 45개+MCP, 음성 통화, 권한 부여·민감 작업 승인·암호화 보관함·감사 로그·OIDC SSO·S3 백업, Kubernetes Helm 차트 · 오케스트레이터가 호스트 Docker 소켓을 쓰므로 루트 권한을 줄 머신에만 설치, 모델 비용은 내 키로 별도(그래서 부분 무료)",
+      "mission": {
+        "title": "Cubebot으로 3인 에이전트 팀 상주시키기",
+        "goal": "한 달 안에 사내 서버에 Cubebot을 올리고 조사·작성·검토 에이전트 3개를 팀으로 묶어 매주 보고서를 만들게 한다",
+        "context": "Apache-2.0 무료·자체 서버, 모델은 사내 OpenAI 키, 주말 하루 3시간, 모델 비용만 지출"
+      },
+      "agentId": "cubebot",
+      "injectable": true,
+      "self": false,
+      "initial": "Cb",
+      "color": "#fbbf24",
+      "limit": "Apache-2.0 · 자체 호스트 · 모델 별도",
+      "role": "local",
+      "source": "https://cubebot.io/"
+    },
+    {
+      "id": "seira",
+      "cat": "local",
+      "name": "Seira",
+      "en": "Seira · 팀 채팅",
+      "free": "free",
+      "badge": "오픈소스 Apache-2.0 · 데스크톱",
+      "one": "이미 쓰는 Claude Code·Codex·Gemini를 한 채팅방의 팀원 봇으로 묶어 일을 나눠 맡기는 데스크톱 앱.",
+      "scope": "Apache-2.0 무료(저장소 2026-11-18 공개, 12-01 기준 87★·초기 개발), Windows 10+(Microsoft Store·설치본)·Ubuntu 24.04 deb·AppImage·Flatpak·macOS dmg, 서버는 `npx @seira-bot/seira setup`(Node 24+) 또는 Docker 이미지 `ghcr.io/seira-bot/seira`, 안드로이드·아이폰 앱은 내 컴퓨터에 붙는 리모컨 · 127.0.0.1의 작은 하네스 서버 하나가 모든 에이전트 프로세스를 관리하고 채팅·키는 내 컴퓨터에만 저장 · 봇마다 이름·지시문·모델·폴더를 주고, Chief of Staff가 전문가를 더해 팀을 구성, 봇끼리 일을 넘기거나 한 작업을 나눠 병렬 실행, 단체 대화 · Claude Code·Codex·Gemini CLI·Cursor·GitHub Copilot 등 30개 이상 엔진을 내 기존 로그인·플랜으로 그대로 사용(새 계정·프록시 없음), AI가 없으면 OpenCode 무료 모델을 함께 설치 · 봇마다 브라우저·내 PC의 사설 데스크톱·내 서버의 클라우드 데스크톱·내 컴퓨터 자체 중 작업 장소를 고르고, Gmail·Slack·GitHub·Notion 등 수백 앱과 MCP 서버 연결 · 셸 명령·파일 수정·질문은 승인 카드로 허용/거부, Board·Inbox, 예약·앱 이벤트·웹훅 자동화, 워크플로 캔버스, 기억·`SKILL.md`, 음성, 백업 내보내기/가져오기, MCP 서버, 헤드리스 CLI · README 지원 표는 Windows·Linux 중심이고 macOS는 dmg 배포, 초기 개발이라 릴리스가 잦고 앱이 스스로 업데이트",
+      "mission": {
+        "title": "Seira로 1인 개발팀 꾸리기",
+        "goal": "2주 안에 Seira에 기획·구현·검토 봇 3개를 만들고 지금 쓰는 Claude Code·Codex 로그인으로 작은 기능 하나를 끝낸다",
+        "context": "Apache-2.0 무료, Windows 데스크톱, 이미 쓰는 AI 플랜, 하루 1시간, 추가 비용 0원"
+      },
+      "agentId": "seira",
+      "injectable": true,
+      "self": false,
+      "initial": "Se",
+      "color": "#fbbf24",
+      "limit": "Apache-2.0 · 초기 개발 · 내 AI 플랜",
+      "role": "local",
+      "source": "https://github.com/seira-bot/seira"
+    },
+    {
+      "id": "dr-tulu2",
+      "cat": "local",
+      "name": "DR Tulu 2",
+      "en": "DR Tulu 2 · 딥리서치",
+      "free": "free",
+      "badge": "오픈 웨이트 · 4B",
+      "one": "Ai2가 공개한 4B 딥리서치 에이전트. 검색·터미널 도구로 128K 문맥을 오가며 근거를 모아 보고서를 쓴다.",
+      "scope": "Apache-2.0 무료(2026-12-01 공개, 가중치 `allenai/DR-Tulu2-4B` Hugging Face·학습 코드 `allenai/dr-tulu2`) · Qwen3.5-4B에서 출발해 합성 검색 환경 3종(General Web·Finance·Science)에서 RL로만 학습 — 증류 없이 공개 딥리서치 에이전트 10개 벤치마크 중 9개에서 SOTA, Tongyi DeepResearch보다 평균 9.7p 높음(일반 웹·금융·과학) · 128K 문맥·시도당 최대 150회 도구 호출, 도구는 검색(상위 10개 스니펫)과 webterminal(grep·head로 전체 페이지 탐색) 두 개 · `DR-Anything`이 문서 묶음과 씨앗 질문에서 훈련 질문·채점 루브릭·BM25 검색 환경을 자동 생성 — 시뮬레이션 검색 API 비용 $17.52 vs 실제 웹 $4,548, 검색 대기 0.8초 vs 186초 · vLLM으로 체크포인트를 서빙하고 Docker로 로컬 검색 서비스를 띄운 뒤 `eval.sh generate`·`grade`, BrowseComp-Plus 32문항 예제와 Docker·Apptainer 실행 안내 · 실웹 검색은 Serper·Jina 키, GPT-4.1 채점은 OpenAI 키가 필요하고 GPU가 있어야 함 · 연구·재현용 릴리스라 GUI 앱은 없음",
+      "mission": {
+        "title": "DR Tulu 2로 논문 조사 보고서 재현",
+        "goal": "2주 안에 관심 주제 3개를 DR Tulu 2로 조사해 인용이 붙은 보고서 3편을 만들고, 같은 질문을 상용 딥리서치와 비교한다",
+        "context": "Apache-2.0 무료·자체 GPU 1장, 주말 하루 3시간, 검색 API 무료 한도만"
+      },
+      "agentId": "dr-tulu2",
+      "injectable": true,
+      "self": false,
+      "initial": "Dt",
+      "color": "#fbbf24",
+      "limit": "Apache-2.0 · 자체 GPU",
+      "role": "research",
+      "source": "https://allenai.org/blog/dr-tulu2"
     }
   ]
 }

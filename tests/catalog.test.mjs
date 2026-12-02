@@ -1,11 +1,12 @@
-/* Agent Collab Studio v3.0.0 — 무료 에이전트 카탈로그 검증 (의존성 없음)
+/* Agent Collab Studio v3.1.0 — 무료 에이전트 카탈로그 검증 (의존성 없음)
  *
  *   실행: node --test tests/
  *
  *  검증 범위
- *   1) 버전·갱신일·도구 수(44)와 팀 투입 가능 수(40)
+ *   1) 버전·갱신일·도구 수(48)와 팀 투입 가능 수(44)
  *   2) id 중복·필수 필드·유형(cat)·역할(role) 정합성
- *   3) 12-01 신규 4종(AI:GO 2.0·MinGent·Janus·Symphony)과 갱신 4건(Cursor→Grok Build·Copilot·Antigravity·OpenRouter)
+ *   3) 12-02 신규 4종(Octop·Cubebot·Seira·DR Tulu 2)과 갱신 3건(Kiro 공유 크루·Codex 무료 포함·Antigravity 2.37.0)
+ *   4) 12-01 신규 4종(AI:GO 2.0·MinGent·Janus·Symphony)과 갱신 4건(Cursor→Grok Build·Copilot·Antigravity·OpenRouter)
  *   4) 이전 반영분(11-30 신규 7종, 11-29 KittyBrowser·Kitesurf, 11-28 Loors·Browser Use 1.0, 11-27, 11-26, Jules 종료)
  *   5) agents-catalog.json → agents-catalog.js 사본 동기화
  */
@@ -22,24 +23,24 @@ const byId = Object.fromEntries(catalog.tools.map((t) => [t.id, t]));
 const CATS = ["assistant", "coding", "browser", "local"];
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
 
-test("카탈로그 — v3.0.0 · 2026-12-01 · 44종(팀 투입 40종)", () => {
-  assert.equal(catalog.version, "3.0.0");
-  assert.equal(catalog.updated, "2026-12-01");
-  assert.equal(catalog.tools.length, 44);
-  assert.equal(catalog.tools.filter((t) => t.injectable).length, 40);
+test("카탈로그 — v3.1.0 · 2026-12-02 · 48종(팀 투입 44종)", () => {
+  assert.equal(catalog.version, "3.1.0");
+  assert.equal(catalog.updated, "2026-12-02");
+  assert.equal(catalog.tools.length, 48);
+  assert.equal(catalog.tools.filter((t) => t.injectable).length, 44);
   assert.equal(catalog.tools.filter((t) => !t.injectable).length, 4);
-  assert.match(catalog.note, /44개/);
+  assert.match(catalog.note, /48개/);
 });
 
-test("카탈로그 — 유형 분포 개인비서 7 · 코딩 14 · 브라우저 10 · 로컬·멀티 13", () => {
+test("카탈로그 — 유형 분포 개인비서 8 · 코딩 14 · 브라우저 10 · 로컬·멀티 16", () => {
   const count = (cat) => catalog.tools.filter((t) => t.cat === cat).length;
   assert.deepEqual({
     assistant: count("assistant"),
     coding: count("coding"),
     browser: count("browser"),
     local: count("local"),
-  }, { assistant: 7, coding: 14, browser: 10, local: 13 });
-  assert.equal(catalog.tools.filter((t) => t.free === "partial").length, 10, "무료 범위 제한 10개");
+  }, { assistant: 8, coding: 14, browser: 10, local: 16 });
+  assert.equal(catalog.tools.filter((t) => t.free === "partial").length, 12, "무료 범위 제한 12개");
 });
 
 test("카탈로그 — id 중복 없고 필수 필드·유형·역할이 맞는다", () => {
@@ -60,11 +61,103 @@ test("카탈로그 — id 중복 없고 필수 필드·유형·역할이 맞는�
     if (t.source) assert.match(t.source, /^https:\/\//, t.id + ": source");
     if (t.status) assert.ok(t.status.tone && t.status.label, t.id + ": status");
   }
-  const newIds = ["junie", "omi-cli", "aira", "qm", "gaia", "webbrain", "agentiloop", "aigo", "mingent", "janus", "symphony"];
+  const newIds = ["junie", "omi-cli", "aira", "qm", "gaia", "webbrain", "agentiloop", "aigo", "mingent", "janus", "symphony", "octop", "cubebot", "seira", "dr-tulu2"];
   const newInitials = newIds.map((id) => byId[id].initial);
   assert.equal(new Set(newInitials).size, newInitials.length, "신규 종의 initial 은 서로 달라야 한다");
   const oldInitials = catalog.tools.filter((t) => !newIds.includes(t.id)).map((t) => t.initial);
   for (const init of newInitials) assert.ok(!oldInitials.includes(init), "신규 initial " + init + " 이 기존 카드와 겹친다");
+});
+
+test("카탈로그 — 12-02 신규 Octop이 MIT 다중 사용자 셀프호스트 비서로 들어갔다", () => {
+  const t = byId.octop;
+  assert.ok(t, "octop 항목이 없다");
+  assert.equal(t.cat, "assistant", "octop: cat");
+  assert.equal(t.role, "exec", "octop: role");
+  assert.equal(t.free, "partial", "octop: 모델을 내장하지 않아 부분 무료");
+  assert.equal(t.injectable, true, "octop: 팀 투입 가능");
+  assert.match(t.scope, /MIT/, "octop: 라이선스");
+  assert.match(t.scope, /v1\.0\.3b8/, "octop: 릴리스");
+  assert.match(t.scope, /12\.7k/, "octop: GitHub 스타");
+  assert.match(t.scope, /SQLite/, "octop: 제어면 DB");
+  assert.match(t.scope, /MBTI/, "octop: 페르소나");
+  assert.match(t.scope, /AgentTeams/, "octop: 팀 분배");
+  assert.match(t.scope, /원격 데스크톱/, "octop: 원격 데스크톱");
+  assert.match(t.scope, /모델은 내장하지 않아/, "octop: 모델 별도");
+  assert.equal(t.source, "https://github.com/TencentCloud/octop", "octop: 공식 출처");
+});
+
+test("카탈로그 — 12-02 신규 Cubebot이 에이전트별 컴퓨터를 주는 자체 호스트로 들어갔다", () => {
+  const t = byId.cubebot;
+  assert.ok(t, "cubebot 항목이 없다");
+  assert.equal(t.cat, "local", "cubebot: cat");
+  assert.equal(t.role, "local", "cubebot: role");
+  assert.equal(t.free, "partial", "cubebot: 모델 비용 별도라 부분 무료");
+  assert.equal(t.injectable, true, "cubebot: 팀 투입 가능");
+  assert.match(t.scope, /Apache-2\.0/, "cubebot: 라이선스");
+  assert.match(t.scope, /v0\.7\.3/, "cubebot: 릴리스");
+  assert.match(t.scope, /KVM/, "cubebot: KVM 격리");
+  assert.match(t.scope, /install\.sh/, "cubebot: 설치 명령");
+  assert.match(t.scope, /커넥터 45개/, "cubebot: 커넥터 수");
+  assert.match(t.scope, /꿈/, "cubebot: 기억 정리");
+  assert.match(t.scope, /Docker 소켓/, "cubebot: 루트 권한 주의");
+  assert.equal(t.source, "https://cubebot.io/", "cubebot: 공식 출처");
+});
+
+test("카탈로그 — 12-02 신규 Seira가 기존 AI 엔진을 팀 봇으로 묶는 데스크톱 앱으로 들어갔다", () => {
+  const t = byId.seira;
+  assert.ok(t, "seira 항목이 없다");
+  assert.equal(t.cat, "local", "seira: cat");
+  assert.equal(t.role, "local", "seira: role");
+  assert.equal(t.free, "free", "seira: free");
+  assert.equal(t.injectable, true, "seira: 팀 투입 가능");
+  assert.match(t.scope, /Apache-2\.0/, "seira: 라이선스");
+  assert.match(t.scope, /2026-11-18/, "seira: 공개일");
+  assert.match(t.scope, /127\.0\.0\.1/, "seira: 로컬 하네스");
+  assert.match(t.scope, /30개 이상 엔진/, "seira: 엔진 수");
+  assert.match(t.scope, /승인 카드/, "seira: 승인 단계");
+  assert.match(t.scope, /@seira-bot\/seira/, "seira: 서버 패키지");
+  assert.equal(t.source, "https://github.com/seira-bot/seira", "seira: 공식 출처");
+});
+
+test("카탈로그 — 12-02 신규 DR Tulu 2가 Ai2 오픈 웨이트 딥리서치 에이전트로 들어갔다", () => {
+  const t = byId["dr-tulu2"];
+  assert.ok(t, "dr-tulu2 항목이 없다");
+  assert.equal(t.cat, "local", "dr-tulu2: cat");
+  assert.equal(t.role, "research", "dr-tulu2: role");
+  assert.equal(t.free, "free", "dr-tulu2: free");
+  assert.equal(t.injectable, true, "dr-tulu2: 팀 투입 가능");
+  assert.match(t.scope, /Apache-2\.0/, "dr-tulu2: 라이선스");
+  assert.match(t.scope, /DR-Tulu2-4B/, "dr-tulu2: 모델 저장소");
+  assert.match(t.scope, /128K/, "dr-tulu2: 문맥");
+  assert.match(t.scope, /DR-Anything/, "dr-tulu2: 환경 생성기");
+  assert.match(t.scope, /9\.7p/, "dr-tulu2: 성능 차이");
+  assert.match(t.scope, /Serper/, "dr-tulu2: 실웹 검색 키");
+  assert.equal(t.source, "https://allenai.org/blog/dr-tulu2", "dr-tulu2: 공식 출처");
+});
+
+test("카탈로그 — 12-02 갱신 3건(Kiro 공유 크루·Codex 무료 포함·Antigravity 2.37.0)이 반영됐다", () => {
+  const kr = byId.kiro;
+  assert.match(kr.scope, /공유 Kiro Crew/, "kiro: 공유 크루");
+  assert.match(kr.scope, /0\.14\.0/, "kiro: 크루 버전");
+  assert.match(kr.scope, /Crew API 키/, "kiro: 크루 신원");
+  assert.match(kr.scope, /추론 예산/, "kiro: 크루 예산");
+  assert.match(kr.scope, /\$20\/1,000/, "kiro: Pro 크레딧");
+  assert.equal(kr.source, "https://kiro.dev/blog/crew-for-teams/", "kiro: 공유 크루 출처");
+
+  const cd = byId.codex;
+  assert.match(cd.scope, /GPT-6 Luna/, "codex: 무료 모델");
+  assert.match(cd.scope, /Free\(\$0\)·Go\(\$8\)/, "codex: 무료·Go 포함");
+  assert.match(cd.scope, /ChatGPT Work와 코덱스가 토큰으로 잰 사용량 한도를 공유/, "codex: 12월 한도 공유");
+  assert.match(cd.scope, /350~3,000/, "codex: Plus 추정 메시지");
+  assert.match(cd.one, /무료 플랜에서도 데스크톱 앱/, "codex: 무료 범위 한 줄");
+  assert.equal(cd.source, "https://developers.openai.com/codex/pricing", "codex: 공식 요금 출처");
+
+  const ag = byId.antigravity;
+  assert.match(ag.scope, /2\.37\.0/, "antigravity: 앱 버전");
+  assert.match(ag.scope, /20% 이하/, "antigravity: 잔량 강조");
+  assert.match(ag.scope, /Opus 5\.5/, "antigravity: 유료 Claude");
+  assert.match(ag.scope, /Gemini Enterprise/, "antigravity: 엔터프라이즈 잔류");
+  assert.match(ag.scope, /18번째/, "antigravity: 할당량 리셋");
 });
 
 test("카탈로그 — 12-01 신규 AI:GO 2.0이 국산 로컬 무료 데스크톱 에이전트로 들어갔다", () => {
@@ -448,7 +541,7 @@ test("카탈로그 — Google Jules 종료 표시는 그대로 유지된다", ()
 
 test("카탈로그 — agents-catalog.js 사본이 JSON 과 같다", () => {
   const out = execFileSync(process.execPath, [join(root, "scripts", "catalog.mjs"), "--check"], { encoding: "utf8" });
-  assert.match(out, /catalog in sync: 44 tools \/ 11 roles/);
+  assert.match(out, /catalog in sync: 48 tools \/ 11 roles/);
 });
 
 test("카탈로그 — 갱신일은 ISO 날짜다", () => {
