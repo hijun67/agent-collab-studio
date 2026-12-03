@@ -1,7 +1,7 @@
 {
-  "version": "3.1.0",
-  "updated": "2026-12-02",
-  "note": "무료 에이전트 가이드(GUIDE) 48개 항목과 팀 투입 역할 정의. 일일 스캔은 tools 배열에 항목을 추가하고 injectable·role을 지정하면 된다. status(tone·label·note)가 있으면 카드에 상태 띠로 표시된다.",
+  "version": "3.2.0",
+  "updated": "2026-12-03",
+  "note": "무료 에이전트 가이드(GUIDE) 52개 항목과 팀 투입 역할 정의. 일일 스캔은 tools 배열에 항목을 추가하고 injectable·role을 지정하면 된다. status(tone·label·note)가 있으면 카드에 상태 띠로 표시된다.",
   "roles": [
     {
       "id": "lead",
@@ -174,9 +174,9 @@
       "name": "제미나이 태스크",
       "en": "Gemini Tasks",
       "free": "free",
-      "badge": "무료 (한국 포함)",
-      "one": "조사·정리·예약처럼 반복되는 일을 대신 실행하는 구글의 작업 에이전트. 2026-11-17부터 한국에서도 구독 없이 무료로 열렸다.",
-      "scope": "2026-11-17부터 미국·일본·한국·캐나다·호주·인도에서 구독 없이 무료(Gemini 4 Hydrogen) · 18세 이상 개인 구글 계정과 기록(History) 켜기가 필요하고 회사·학교 계정은 안 됨 · 무료·AI Plus는 하루 1회까지 밤·낮·저녁 같은 넓은 시간대에 실행(정확한 시각·하루 여러 번은 Pro/Ultra), 활성 스케줄 10개까지(Pro/Ultra 50개) · 이메일 도착·주제 감시 모니터는 Pro/Ultra 전용 · 작업마다 격리된 가상 머신에서 실행, 결제 전 확인·구매 전 승인, 지출 상한 설정 · 미국에서는 사업자 전화 걸기·Google Pay 결제·문자로 지시·gemini@google.com 전달도 시작 · Gemini 앱·맥 앱·gemini.google.com에서 사용",
+      "badge": "무료 · 190개국",
+      "one": "조사·정리·예약처럼 반복되는 일을 대신 실행하는 구글의 작업 에이전트. 2026-12-02부터 190개국에서 구독 없이 무료다.",
+      "scope": "2026-11-17 미국·일본·한국·캐나다·호주·인도에서 무료로 시작해 **2026-12-02 190개국·지역으로 확대**(유럽경제지역·스위스·영국·나이지리아 제외, Gemini 4 Hydrogen) · 18세 이상 개인 구글 계정과 기록(History) 켜기가 필요하고 회사·학교 계정은 안 됨 · 무료·AI Plus는 하루 1회까지 밤·낮·저녁 같은 넓은 시간대에 실행(정확한 시각·하루 여러 번은 Pro/Ultra) · 동시에 실행 중인 작업 15개까지 — 15개가 돌고 있으면 새 요청·예약은 그것들이 끝날 때까지 기다려야 함 · 이메일 도착·주제 감시 모니터는 Pro/Ultra 전용 · 작업마다 격리된 가상 머신에서 실행, 결제 전 확인·구매 전 승인, 지출 상한 설정 · 미리 정의한 스킬(Skills)과 예약(Schedules)으로 시간·조건 트리거에 실행하고, Gmail·캘린더·드라이브·Docs·Sheets·Slides·YouTube·지도와 OpenTable·Instacart 등 50여 개 앱 연결(연결은 기본 꺼짐) · 미국에서는 사업자 전화 걸기·Google Pay 결제·문자로 지시·gemini@google.com 전달도 사용 · Gemini 모바일 앱·맥 앱·gemini.google.com에서 사용",
       "mission": {
         "title": "제미나이 태스크로 주간 조사 업무 자동화",
         "goal": "3주 안에 매주 반복되는 시장 조사 3건을 제미나이 태스크에 맡겨 보고서 초안까지 받는다",
@@ -187,7 +187,7 @@
       "self": false,
       "initial": "G",
       "color": "#60a5fa",
-      "limit": "하루 1회 · 활성 10개",
+      "limit": "하루 1회 · 동시 15개",
       "role": "exec",
       "source": "https://support.google.com/gemini/answer/17094710"
     },
@@ -319,7 +319,7 @@
       "free": "free",
       "badge": "무료 · 월 50크레딧",
       "one": "스펙을 먼저 쓰게 하는 스펙 주도 개발 에이전트. VS Code 확장·웹·CLI 어디서든 같은 .kiro 설정으로 돈다.",
-      "scope": "월 50크레딧 무료(기간 제한 없음) · 무료는 Auto·Claude Sonnet 4.5·오픈웨이트 모델(DeepSeek 3.2·MiniMax M2.5·GLM-5·Qwen3 Coder Next)만 · 2026-11-20 VS Code 확장 정식 출시(모든 플랜 포함, VS Code 1.147+, 같은 `.kiro` 폴더의 스펙·스티어링·스킬·훅·MCP를 그대로 읽고 씀) · Kiro Web 클라우드 세션과 여러 세션·예약·서브에이전트를 묶는 오픈소스 Kiro Crew, CLI·모바일 앱 · 크레딧은 IDE·CLI·웹·모바일에서 똑같이 차감되고 추가 크레딧은 $0.04 · 첫 Pro 업그레이드 때 그달 무료 + 500 체험 크레딧(12개월) · 2026-11-30 AWS re:Invent에서 **공유 Kiro Crew**(Kiro Crew 0.14.0) 공개 — 한 팀이 같은 기억·스킬·스케줄·웹훅·연결 도구와 권한을 쓰는 크루 하나를 함께 씀. 한 사람이 고친 내용이 모두의 스킬이 되고, 요청·수정·승인마다 누가 했는지 기록됨 · 크루마다 자체 신원(Crew API 키)·권한·추론 예산·좌석을 갖고 비용이 개인 할당량과 분리되며, AWS 콘솔 → Kiro → Shared Crew에서 만들고 팀원은 Kiro 로그인으로 데스크톱 앱에서 SSH 설정 없이 접속 · 크루 소프트웨어는 오픈소스 무료, AI 사용량만 크레딧 과금(무료 50 · Pro $20/1,000 · Pro+ $40/2,000 · Pro Max $100/5,000 · Power $200/10,000, 추가 크레딧 $0.04) — 개인 크루와 개인 대화는 공유 크루와 분리",
+      "scope": "월 50크레딧 무료(기간 제한 없음) · 무료는 Auto·Claude Sonnet 4.5·오픈웨이트 모델(DeepSeek 3.2·MiniMax M2.5·GLM-5·Qwen3 Coder Next)만 · 2026-11-20 VS Code 확장 정식 출시(모든 플랜 포함, VS Code 1.147+, 같은 `.kiro` 폴더의 스펙·스티어링·스킬·훅·MCP를 그대로 읽고 씀) · Kiro Web 클라우드 세션과 여러 세션·예약·서브에이전트를 묶는 오픈소스 Kiro Crew, CLI·모바일 앱 · 크레딧은 IDE·CLI·웹·모바일에서 똑같이 차감되고 추가 크레딧은 $0.04 · 첫 Pro 업그레이드 때 그달 무료 + 500 체험 크레딧(12개월) · 2026-11-30 AWS re:Invent에서 **공유 Kiro Crew**(Kiro Crew 0.14.0) 공개 — 한 팀이 같은 기억·스킬·스케줄·웹훅·연결 도구와 권한을 쓰는 크루 하나를 함께 씀. 한 사람이 고친 내용이 모두의 스킬이 되고, 요청·수정·승인마다 누가 했는지 기록됨 · 크루마다 자체 신원(Crew API 키)·권한·추론 예산·좌석을 갖고 비용이 개인 할당량과 분리되며, AWS 콘솔 → Kiro → Shared Crew에서 만들고 팀원은 Kiro 로그인으로 데스크톱 앱에서 SSH 설정 없이 접속 · 크루 소프트웨어는 오픈소스 무료, AI 사용량만 크레딧 과금(무료 50 · Pro $20/1,000 · Pro+ $40/2,000 · Pro Max $100/5,000 · Power $200/10,000, 추가 크레딧 $0.04) — 개인 크루와 개인 대화는 공유 크루와 분리 · 2026-12-01 **Amazon Ergo 프리뷰**가 Pro·Pro+·Pro Max·Power와 엔터프라이즈에만 순차 개방(1M 문맥·크레딧 1.2배·미국 리전에서만 추론), 같은 날 **Kiro reviewer(프리뷰)**도 유료 플랜 전용(Claude Sonnet 5.5 고정)이라 무료 50크레딧으로는 둘 다 쓸 수 없음",
       "mission": {
         "title": "Kiro 월 50크레딧으로 스펙 문서 3장 작성",
         "goal": "이번 달 안에 다음 기능 스펙 문서 3장을 Kiro로 작성하고 크레딧 50개 안에서 끝낸다",
@@ -433,7 +433,7 @@
       "free": "free",
       "badge": "오픈소스 MIT",
       "one": "파이썬으로 브라우저 조작을 자동화하는 오픈소스 라이브러리. 1.0은 Chrome DevTools Protocol 위에서 파이썬 REPL을 직접 돌린다.",
-      "scope": "MIT 라이선스로 직접 실행 · 클라우드는 가입 시 1달러 무료 크레딧 · 2026-11-27 browser-use 1.0 + BU 4.0: 라이브러리의 80%를 덜어내고 Chrome DevTools Protocol(CDP) 위에서 파이썬 REPL을 직접 실행 — 같은 모델 기준 정확도 최대 +33p, 비용 2.7~5.2배 절감, 속도 2~3배 · BU 4.0이 기본 모델(1.0.6+, 단순 작업은 bu-4.0-mini·가장 어려운 작업은 bu-4.0-pro) · 실행마다 내 모델이 result.judgement(성공 여부·실패 사유·프롬프트 인젝션·캡차 플래그)를 자동 판정, judge=False로 끄기 · browser-use --cli-mcp로 서버·CI에서 자체 Chromium 실행, 로컬호스트·사설 IP는 Browser('chromium')",
+      "scope": "MIT 라이선스로 직접 실행 · 클라우드는 가입 시 1달러 무료 크레딧 · 2026-11-27 browser-use 1.0 + BU 4.0: 라이브러리의 80%를 덜어내고 Chrome DevTools Protocol(CDP) 위에서 파이썬 REPL을 직접 실행 — 같은 모델 기준 정확도 최대 +33p, 비용 2.7~5.2배 절감, 속도 2~3배 · BU 4.0이 기본 모델(1.0.6+, 단순 작업은 bu-4.0-mini·가장 어려운 작업은 bu-4.0-pro) · 실행마다 내 모델이 result.judgement(성공 여부·실패 사유·프롬프트 인젝션·캡차 플래그)를 자동 판정, judge=False로 끄기 · browser-use --cli-mcp로 서버·CI에서 자체 Chromium 실행, 로컬호스트·사설 IP는 Browser('chromium') · 2026-12-02 **1.0.11**: 기반 browser-harness 0.1.14로 올려 CLI·MCP에서 캡차 이벤트를 감지·처리하고, `--mcp`가 `browser_exec`로 매핑",
       "mission": {
         "title": "Browser Use로 반복 조회 스크립트 만들기",
         "goal": "2주 안에 매일 확인하는 사이트 3곳을 자동으로 조회해 결과를 CSV로 남기는 스크립트를 만든다",
@@ -1250,6 +1250,98 @@
       "limit": "Apache-2.0 · 자체 GPU",
       "role": "research",
       "source": "https://allenai.org/blog/dr-tulu2"
+    },
+    {
+      "id": "molmoweb2",
+      "cat": "browser",
+      "name": "MolmoWeb 2",
+      "en": "MolmoWeb 2 · 웹 에이전트",
+      "free": "free",
+      "badge": "오픈소스 Apache-2.0 · 4B~27B",
+      "one": "Ai2가 강화학습으로 다듬은 오픈 웹 에이전트. 화면을 보고 클릭·입력·스크롤하며 여러 사이트를 오가는 작업을 끝낸다.",
+      "scope": "Apache-2.0 무료(2026-12-02 공개, 가중치 4B·9B·27B `allenai/molmoweb2_*`·학습 데이터 MolmoWebMix 2·학습·평가 코드 `allenai/molmoweb`, 615★) · Qwen3.5 기반(27B는 Qwen3.6-27B)을 지도학습 2단계 뒤 실제 웹에서 강화학습 — 과제를 스스로 수행하고 판정 모델이 탐색 전 과정을 한 번의 호출로 채점, 비동기 학습으로 단계당 동기 방식보다 약 3배 빠름 · 매 스텝 과제·최근 30스텝 기록·현재 스크린샷을 받아 생각과 함께 `computer_use` 한 번(0~1000 좌표 클릭)으로 응답 · 27B(RL) 기준 Online-Mind2Web 75.3%(GLM-5.3-Flash 70.7%·Claude Opus 4.6 65.8%), Odysseys 완전 수행 46.0%(Opus 4.6 44.5%), WebVoyager 94.2%, 유해 요청 거부 95.5%(WebTailBench-Refusals — 거부 예시 4천 건만으로 61.9%→95.5%) · vLLM 0.19.1·transformers 5.18.0으로 서빙(27B는 80GB GPU 2장·`--tensor-parallel-size 2`), Playwright 로컬 Chromium·Browser Use Cloud·Browserbase 환경과 WebVoyager·DeepShop·WebTailBench2·SafeArena 평가 하네스 · Chrome 사이드 패널 확장 — 지금 보는 탭에서 직접 클릭·입력하고 이유와 동작을 보여 주며 허용 목록 사이트만 방문 · 로그인·결제 흐름은 학습 대상이 아니고 오픈엔디드 코딩·데스크톱·터미널용이 아님 — 자격증명·결제정보를 주지 말고 샌드박스 브라우저와 멈출 수 있는 사람과 함께 실행",
+      "mission": {
+        "title": "MolmoWeb 2로 예약 후보 조사 자동화",
+        "goal": "2주 안에 관심 숙소·식당 후보 5곳의 예약 가능 여부와 가격을 4B 모델로 매주 확인해 표로 받는다",
+        "context": "Apache-2.0 무료·자체 GPU 1장, 주말 하루 3시간, 예산 0원"
+      },
+      "agentId": "molmoweb2",
+      "injectable": true,
+      "self": false,
+      "initial": "Mw",
+      "color": "#60a5fa",
+      "limit": "Apache-2.0 · 자체 GPU",
+      "role": "browser",
+      "source": "https://allenai.org/blog/molmoweb2"
+    },
+    {
+      "id": "freehand",
+      "cat": "coding",
+      "name": "Freehand",
+      "en": "Freehand · 마이크로소프트",
+      "free": "partial",
+      "badge": "오픈소스 MIT · 하네스 실험",
+      "one": "모델에 셸·자기 메모리·계측기만 주고 나머지 결정을 맡기는 마이크로소프트의 에이전트 하네스. 최전선 모델에서 더 높은 점수를 더 싸게 낸다.",
+      "scope": "MIT(마이크로소프트 리서치 AgentOpt 시리즈, arXiv 2612.02442 2026-12-01·2026-12-02 공개, 133★) — 하네스는 무료지만 모델은 내 ChatGPT(Plus·Pro) 로그인이나 OpenAI·Anthropic API 키로 돌려 모델 비용이 따로 들어 부분 무료 · 모델이 보는 것은 약 200단어 런타임 설명 + `bash` 도구 하나 + 매 턴 한 줄 상태표(턴·문맥 크기·토큰·캐시 비율·비용·경과)뿐 — 전략·도구·명령 타임아웃·문맥 정리를 모두 모델이 정하고 `transcript.json`을 직접 고쳐 기억을 관리 · 5개 벤치마크 × GPT-6 Astra·Claude Opus 5.5·Gemini 4 Carbon 11개 설정 모두에서 최고 점수·최저 비용, Codex·Claude Code·Gemini CLI 대비 평균 +5.1점·비용 49% 절감, 같은 조건 재실행에서 다른 하네스는 17~62% 더 오래 걸림(약한 모델에서는 기존 하네스가 더 나음) · `pip install freehand-ai` 또는 install.sh, `freehand login`(ChatGPT 또는 API 키), 터미널·`freehand web`·데스크톱 베타, `freehand -p` 헤드리스, 턴별 되돌리기·모델 전환·HTML 내보내기 · macOS·Linux(네이티브 Windows 예정, WSL2 가능), Python 3.10+ · 샌드박스·승인 프롬프트가 없어 명령이 내 파일·키·네트워크 권한으로 그대로 실행 — 신뢰할 수 없는 코드는 컨테이너·VM에서",
+      "mission": {
+        "title": "Freehand로 같은 과제 비용 비교",
+        "goal": "일주일 안에 지금 쓰는 코딩 에이전트와 Freehand로 같은 버그 수정을 돌려 점수·토큰·시간을 비교한다",
+        "context": "MIT 무료 하네스, ChatGPT Plus 로그인, 하루 1시간, 추가 비용 0원"
+      },
+      "agentId": "freehand",
+      "injectable": true,
+      "self": false,
+      "initial": "Fh",
+      "color": "#c4b5fd",
+      "limit": "MIT · 모델 별도",
+      "role": "code",
+      "source": "https://github.com/microsoft/FreeHand"
+    },
+    {
+      "id": "resident",
+      "cat": "assistant",
+      "name": "Resident",
+      "en": "Resident · 아이폰 로컬",
+      "free": "free",
+      "badge": "오픈소스 Apache-2.0 · 온디바이스",
+      "one": "아이폰 안에서 모델까지 돌리는 로컬 에이전트. MCP 도구·스킬·기억·캘린더·깃허브 PR까지 계정 없이 처리한다.",
+      "scope": "Apache-2.0 무료, App Store 무료(저장소 2026-11-16 공개, 2026-12-02 Show HN, iOS 18+/iPad·애플 실리콘 맥) · 모델을 MLX로 기기에서 실행 — LFM3 1.7B(약 1.3GB)·LFM3 VL 2B·Qwen 3.5 4B/2B·Qwen 3 4B/1.7B·Bonsai 2 2B~27B·Gemma 4 E2B/E4B, 애플 인텔리전스 기기면 기본 모델을 내려받지 않고 사용, 허깅페이스 MLX 모델 링크 추가, 내 Ollama 등 OpenAI 호환 서버도 연결 · 작은 모델용 하네스: 커넥터는 프롬프트에 한 줄로 두고 필요할 때 그 요청에 맞는 도구만 열며(Linear 27개 도구 13,000토큰 → 3,000 미만), 도구 정의 축약·잘못된 호출 교정·JSON 호출 문법 제한·문맥 예산·단계별 증분 프롬프트·턴 재개 · GitHub·Linear·Notion·Atlassian·Sentry·Hugging Face 기본 커넥터 + 주소로 아무 MCP 서버, OAuth는 시스템 브라우저에서 하고 토큰은 키체인 · 파일 목록·검색·읽기·편집·쓰기, 깃허브 연결 시 저장소를 복제해 고치고 PR 생성, 네트워크 없는 자바스크립트 샌드박스, 웹 검색·페이지 읽기, 사진·PDF·문서 읽기, 받아쓰기 · 캘린더·미리 알림을 iOS 자체로 읽고 쓰며, 단축어 `Ask Resident`·`Wait for Resident`로 앱이 꺼진 상태에서도 예약 실행 · 계정·분석·서버가 없어 대화가 기기 밖으로 나가지 않음, 27B는 12GB 기기 필요·백그라운드 실행은 느리고 단축어는 몇 분에서 끊김·Gmail·구글 캘린더는 구글 개발자 프리뷰 제한",
+      "mission": {
+        "title": "Resident로 아이폰 출퇴근 비서 붙이기",
+        "goal": "주말에 아이폰에 Resident를 깔고 캘린더·미리 알림·깃허브를 연결해, 매일 아침 단축어로 오늘 할 일과 열린 PR을 정리해 받는다",
+        "context": "Apache-2.0 무료, 아이폰(애플 인텔리전스 기기), 주말 하루 2시간, 추가 비용 0원"
+      },
+      "agentId": "resident",
+      "injectable": true,
+      "self": false,
+      "initial": "Rs",
+      "color": "#5eead4",
+      "limit": "Apache-2.0 · 기기에서 실행",
+      "role": "exec",
+      "source": "https://github.com/Jflick58/resident"
+    },
+    {
+      "id": "uniemployee",
+      "cat": "local",
+      "name": "UniEmployee",
+      "en": "UniEmployee · 디지털 직원",
+      "free": "partial",
+      "badge": "오픈소스 MIT · 기업용",
+      "one": "자리·SOP·스킬·연결·도구 다섯 층으로 AI 직원을 세우고, 위험한 일은 사람 승인을 거치게 하는 셀프호스트 플랫폼.",
+      "scope": "MIT 무료(저장소 2026-08-14 생성, 905★, 2026-12-02 소개) — Docker Compose 한 줄로 설치하고 모델은 OpenAI Chat Completions 호환 API 키(DeepSeek·OpenAI 등)를 쓰므로 모델 비용이 따로 들어 부분 무료 · Employee → Workflow/SOP → Skill → Connector → Tool 5층 모델: 직원마다 인격·모델·스킬·도구·지식베이스·SOP·커넥터를 화면에서 조립하고 기본 직원 8명(프리세일즈 상담·데이터 분석·고객 매니저·HR·경영 분석·네트워크 운영·시장 정보·보험 분석) · 스킬은 `SKILL.md` 규정(트리거·절차·금지 사항)으로 저장해 모델이 기억으로 건너뛰지 않게 하고, 핵심 업무는 StateGraph 상태 머신으로 고정 · 고위험 작업은 흐름 중간에 멈춰 사람 승인을 받은 뒤 이어서 실행(HITL), 민감어·도구 허용 목록·SQL 읽기 전용 검증·감사 로그 · 모든 대화·승인 복구를 run 하나로 기록해 모델·도구 입출력·지연·토큰을 재생, `(user_id, employee_id)`별 장기 기억, 문맥 85%(또는 17만 토큰)에서 오래된 대화를 요약 압축 · 상태·`local_shell`·`standard`·`sandbox` 실행 백엔드 선택과 OpenSandbox 컨테이너 라우팅 · 크론·웹훅 자동 작업, 웹 채팅 + Feishu·DingTalk·WeCom·QQ·Telegram·Discord·MQTT 등 IM 채널(Octop MIT 어댑터 재사용) · Python 3.12+·Node 18+·PostgreSQL 필요, 앱 자체는 GPU 불필요",
+      "mission": {
+        "title": "UniEmployee로 1인 사무실 직원 만들기",
+        "goal": "2주 안에 집 서버에 UniEmployee를 올리고 견적서 초안·일정 정리·주간 보고를 맡는 직원 2명을 만들어 승인 흐름까지 붙인다",
+        "context": "MIT 무료·자체 서버, DeepSeek API 키, 주말 이틀 4시간, 모델 비용만 지출"
+      },
+      "agentId": "uniemployee",
+      "injectable": true,
+      "self": false,
+      "initial": "Ue",
+      "color": "#fbbf24",
+      "limit": "MIT · 자체 호스트 · 모델 별도",
+      "role": "local",
+      "source": "https://github.com/zj-unicom-ai/UniEmployee"
     }
   ]
 }
