@@ -1,8 +1,8 @@
 /* 자동 생성 파일 — 원본은 agents-catalog.json 입니다. 직접 고치지 마세요. */
 window.ACS_CATALOG = {
-  "version": "3.2.0",
-  "updated": "2026-12-03",
-  "note": "무료 에이전트 가이드(GUIDE) 52개 항목과 팀 투입 역할 정의. 일일 스캔은 tools 배열에 항목을 추가하고 injectable·role을 지정하면 된다. status(tone·label·note)가 있으면 카드에 상태 띠로 표시된다.",
+  "version": "3.3.0",
+  "updated": "2026-12-04",
+  "note": "무료 에이전트 가이드(GUIDE) 57개 항목과 팀 투입 역할 정의. 일일 스캔은 tools 배열에 항목을 추가하고 injectable·role을 지정하면 된다. status(tone·label·note)가 있으면 카드에 상태 띠로 표시된다.",
   "roles": [
     {
       "id": "lead",
@@ -200,7 +200,7 @@ window.ACS_CATALOG = {
       "free": "partial",
       "badge": "부분 무료",
       "one": "코드를 읽고 고치고 테스트까지 돌리는 코딩 에이전트. 2026-12월부터 무료 플랜에서도 데스크톱 앱에서 GPT-6 Luna로 쓸 수 있다.",
-      "scope": "ChatGPT Free($0)·Go($8)에 코덱스가 포함 — GPT-6 Luna를 Standard 속도로 데스크톱 앱에서(순차 적용 중, 메시지 수는 비공개) · Plus($20)부터 웹·CLI·IDE 확장·iOS와 클라우드 작업·GitHub 자동 코드 리뷰·Slack, GPT-6.1 Sol·GPT-6 Luna · Plus·Standard Business 기준 5시간당 로컬 메시지 GPT-6.2 Sol 17~180 · GPT-6.1 Sol 15~160 · GPT-6 Luna 350~3,000(주간 한도 별도, 클라우드 작업은 더 소모) · 2026-12월부터 Plus·Pro·Business는 ChatGPT Work와 코덱스가 토큰으로 잰 사용량 한도를 공유(Instant 채팅은 제외) — 설정 → 사용량에서 합산 잔량과 다음 리셋 시각 확인, Free·Go는 해당 없음 · 한도가 차면 기다리거나 크레딧 구매, API 키 세션은 API 요금 별도 · 크레딧은 100만 토큰당 GPT-6.2 Astra 200/10/1,000 · GPT-6.2 Sol 50/2.5/250 · GPT-6 Luna 2.5/0.25/12.5(입력/캐시 입력/출력)",
+      "scope": "ChatGPT Free($0)·Go($8)에 코덱스가 포함 — GPT-6 Luna를 Standard 속도로 데스크톱 앱에서(순차 적용 중, 메시지 수는 비공개) · Plus($20)부터 웹·CLI·IDE 확장·iOS와 클라우드 작업·GitHub 자동 코드 리뷰·Slack, GPT-6.1 Sol·GPT-6 Luna · Plus·Standard Business 기준 5시간당 로컬 메시지 GPT-6.2 Sol 17~180 · GPT-6.1 Sol 15~160 · GPT-6 Luna 350~3,000(주간 한도 별도, 클라우드 작업은 더 소모) · 2026-12월부터 Plus·Pro·Business는 ChatGPT Work와 코덱스가 토큰으로 잰 사용량 한도를 공유(Instant 채팅은 제외) — 설정 → 사용량에서 합산 잔량과 다음 리셋 시각 확인, Free·Go는 해당 없음 · 한도가 차면 기다리거나 크레딧 구매, API 키 세션은 API 요금 별도 · 크레딧은 100만 토큰당 GPT-6.2 Astra 200/10/1,000 · GPT-6.2 Sol 50/2.5/250 · GPT-6 Luna 2.5/0.25/12.5(입력/캐시 입력/출력) · 2026-12-02 **Codex CLI 0.173.0**: 동기 실행 명령·MCP 도구 훅에 `onFailure: block`을 걸면 `PreToolUse` 검사가 실패·타임아웃·비정상 출력을 내도 도구를 실행하지 않고 막음(기본은 이전처럼 통과) · MCP 연결을 기본으로 공유하고 `initialize`를 첫 요청으로 요구하는 옛 로컬 서버 지원 · 관리자는 `requirements.toml`·MDM 정책의 `features.daemon_updates = false`로 데몬 자동 업데이트를 예약·수동 모두 차단",
       "mission": {
         "title": "코덱스 무료판으로 4컷 생성기 버그 3건 수정",
         "goal": "1주 안에 4컷 생성기의 이미지 저장·중복 클릭·모바일 레이아웃 문제 3건을 고쳐 다시 배포한다",
@@ -223,7 +223,7 @@ window.ACS_CATALOG = {
       "free": "partial",
       "badge": "주간 무료 할당량",
       "one": "편집기 안에서 계획·실행·검증을 나눠 돌리는 구글의 에이전트 IDE·CLI. 2026-11-30부로 무료 플랜 모델은 Gemini 4 Hydrogen 한 종만 남았다.",
-      "scope": "무료 플랜(개인 구글 계정)에 주간으로 다시 차는 기준 할당량 + 주간 한도, 할당량은 프롬프트 수가 아니라 에이전트가 한 일의 양으로 계산 · 2026-11-30부로 Free·AI Plus에서 Claude Sonnet/Opus 4.6 · GPT-OSS-120b · Gemini 4 Argon · Gemini 3.8 Flash 제거, 기본 모델 Gemini 4 Hydrogen만 남음(계획·실행 모두 Hydrogen) · 무료 플랜에도 CLI(`agy`)·예약 작업·서브에이전트·병렬 백그라운드 에이전트·브라우저 사용이 포함되고 탭 자동완성은 무제한 · 모델 선택기에서 주간·5시간 남은 한도를 보고, 무료는 한도를 더 사거나 BYOK·내 엔드포인트를 붙일 수 없음 · 워크스페이스(회사) 계정은 별도 제한 · 2026-11-26 공개된 이슈(antigravity-cli #1890)에서 `agy` 1.5.17의 `--agent`(커스텀 에이전트)가 같은 토큰에 주간·5시간 쿼터를 정확히 4.00배 소모하는 것으로 측정됐고, 저장소 협력자가 \"의도된 동작\"이라고 답변 — 기본 에이전트(`agy acp`)는 예전과 같은 비율 · 2026-12-01 앱 2.37.0: 모델 선택기가 현재 플랜에 없는 모델을 업그레이드 안내 아래로 묶고 하단에 현재 플랜·업그레이드 버튼 표시, View Usage에서 남은 할당량이 20% 이하이면 강조 · 12-01 공식 모델 문서 기준 Gemini 4 Argon·3.8 Flash는 Gemini Enterprise에만 남고 소비자 플랜(Free·Plus·Pro·Ultra)에서는 빠졌으며, Claude는 Opus 5.5·Sonnet 5.5로 바뀌어 유료 Pro·Ultra 전용 · 12-01 구글 계정 Gemini 할당량이 다시 리셋됨(규모는 비공개, 5월 이후 18번째 예고 없는 리셋)",
+      "scope": "무료 플랜(개인 구글 계정)에 주간으로 다시 차는 기준 할당량 + 주간 한도, 할당량은 프롬프트 수가 아니라 에이전트가 한 일의 양으로 계산 · 2026-11-30부로 Free·AI Plus에서 Claude Sonnet/Opus 4.6 · GPT-OSS-120b · Gemini 4 Argon · Gemini 3.8 Flash 제거, 기본 모델 Gemini 4 Hydrogen만 남음(계획·실행 모두 Hydrogen) · 무료 플랜에도 CLI(`agy`)·예약 작업·서브에이전트·병렬 백그라운드 에이전트·브라우저 사용이 포함되고 탭 자동완성은 무제한 · 모델 선택기에서 주간·5시간 남은 한도를 보고, 무료는 한도를 더 사거나 BYOK·내 엔드포인트를 붙일 수 없음 · 워크스페이스(회사) 계정은 별도 제한 · 2026-11-26 공개된 이슈(antigravity-cli #1890)에서 `agy` 1.5.17의 `--agent`(커스텀 에이전트)가 같은 토큰에 주간·5시간 쿼터를 정확히 4.00배 소모하는 것으로 측정됐고, 저장소 협력자가 \"의도된 동작\"이라고 답변 — 기본 에이전트(`agy acp`)는 예전과 같은 비율 · 2026-12-01 앱 2.37.0: 모델 선택기가 현재 플랜에 없는 모델을 업그레이드 안내 아래로 묶고 하단에 현재 플랜·업그레이드 버튼 표시, View Usage에서 남은 할당량이 20% 이하이면 강조 · 12-01 공식 모델 문서 기준 Gemini 4 Argon·3.8 Flash는 Gemini Enterprise에만 남고 소비자 플랜(Free·Plus·Pro·Ultra)에서는 빠졌으며, Claude는 Opus 5.5·Sonnet 5.5로 바뀌어 유료 Pro·Ultra 전용 · 12-01 구글 계정 Gemini 할당량이 다시 리셋됨(규모는 비공개, 5월 이후 18번째 예고 없는 리셋) · 2026-12-02~03 **CLI 1.5.22·1.5.23**: `agy acp`가 ACP `session/fork`를 지원해 대화를 기록 재생 없이 새 세션으로 분기, `agy usage`·`agy usage --json`로 대화를 열지 않고 계정 쿼터 확인, `edit_file`이 겹치지 않는 여러 편집을 한 번에 원자 적용, 터미널 배경에 맞춰 밝/어두 테마 자동 전환, `agy plugin validate`가 Agent Plugins 1.1.0 매니페스트 검사, `--remote-agent` 세션에서 `!` bash 모드",
       "mission": {
         "title": "Antigravity 주간 할당량으로 뉴스 검색 앱 개선",
         "goal": "1주 안에 뉴스 검색 앱에 필터 1개를 추가하고 주간 무료 할당량 안에서 테스트까지 끝낸다",
@@ -320,7 +320,7 @@ window.ACS_CATALOG = {
       "free": "free",
       "badge": "무료 · 월 50크레딧",
       "one": "스펙을 먼저 쓰게 하는 스펙 주도 개발 에이전트. VS Code 확장·웹·CLI 어디서든 같은 .kiro 설정으로 돈다.",
-      "scope": "월 50크레딧 무료(기간 제한 없음) · 무료는 Auto·Claude Sonnet 4.5·오픈웨이트 모델(DeepSeek 3.2·MiniMax M2.5·GLM-5·Qwen3 Coder Next)만 · 2026-11-20 VS Code 확장 정식 출시(모든 플랜 포함, VS Code 1.147+, 같은 `.kiro` 폴더의 스펙·스티어링·스킬·훅·MCP를 그대로 읽고 씀) · Kiro Web 클라우드 세션과 여러 세션·예약·서브에이전트를 묶는 오픈소스 Kiro Crew, CLI·모바일 앱 · 크레딧은 IDE·CLI·웹·모바일에서 똑같이 차감되고 추가 크레딧은 $0.04 · 첫 Pro 업그레이드 때 그달 무료 + 500 체험 크레딧(12개월) · 2026-11-30 AWS re:Invent에서 **공유 Kiro Crew**(Kiro Crew 0.14.0) 공개 — 한 팀이 같은 기억·스킬·스케줄·웹훅·연결 도구와 권한을 쓰는 크루 하나를 함께 씀. 한 사람이 고친 내용이 모두의 스킬이 되고, 요청·수정·승인마다 누가 했는지 기록됨 · 크루마다 자체 신원(Crew API 키)·권한·추론 예산·좌석을 갖고 비용이 개인 할당량과 분리되며, AWS 콘솔 → Kiro → Shared Crew에서 만들고 팀원은 Kiro 로그인으로 데스크톱 앱에서 SSH 설정 없이 접속 · 크루 소프트웨어는 오픈소스 무료, AI 사용량만 크레딧 과금(무료 50 · Pro $20/1,000 · Pro+ $40/2,000 · Pro Max $100/5,000 · Power $200/10,000, 추가 크레딧 $0.04) — 개인 크루와 개인 대화는 공유 크루와 분리 · 2026-12-01 **Amazon Ergo 프리뷰**가 Pro·Pro+·Pro Max·Power와 엔터프라이즈에만 순차 개방(1M 문맥·크레딧 1.2배·미국 리전에서만 추론), 같은 날 **Kiro reviewer(프리뷰)**도 유료 플랜 전용(Claude Sonnet 5.5 고정)이라 무료 50크레딧으로는 둘 다 쓸 수 없음",
+      "scope": "월 50크레딧 무료(기간 제한 없음) · 무료는 Auto·Claude Sonnet 4.5·오픈웨이트 모델(DeepSeek 3.2·MiniMax M2.5·GLM-5·Qwen3 Coder Next)만 · 2026-11-20 VS Code 확장 정식 출시(모든 플랜 포함, VS Code 1.147+, 같은 `.kiro` 폴더의 스펙·스티어링·스킬·훅·MCP를 그대로 읽고 씀) · Kiro Web 클라우드 세션과 여러 세션·예약·서브에이전트를 묶는 오픈소스 Kiro Crew, CLI·모바일 앱 · 크레딧은 IDE·CLI·웹·모바일에서 똑같이 차감되고 추가 크레딧은 $0.04 · 첫 Pro 업그레이드 때 그달 무료 + 500 체험 크레딧(12개월) · 2026-11-30 AWS re:Invent에서 **공유 Kiro Crew**(Kiro Crew 0.14.0) 공개 — 한 팀이 같은 기억·스킬·스케줄·웹훅·연결 도구와 권한을 쓰는 크루 하나를 함께 씀. 한 사람이 고친 내용이 모두의 스킬이 되고, 요청·수정·승인마다 누가 했는지 기록됨 · 크루마다 자체 신원(Crew API 키)·권한·추론 예산·좌석을 갖고 비용이 개인 할당량과 분리되며, AWS 콘솔 → Kiro → Shared Crew에서 만들고 팀원은 Kiro 로그인으로 데스크톱 앱에서 SSH 설정 없이 접속 · 크루 소프트웨어는 오픈소스 무료, AI 사용량만 크레딧 과금(무료 50 · Pro $20/1,000 · Pro+ $40/2,000 · Pro Max $100/5,000 · Power $200/10,000, 추가 크레딧 $0.04) — 개인 크루와 개인 대화는 공유 크루와 분리 · 2026-12-01 **Amazon Ergo 프리뷰**가 Pro·Pro+·Pro Max·Power와 엔터프라이즈에만 순차 개방(1M 문맥·크레딧 1.2배·미국 리전에서만 추론), 같은 날 **Kiro reviewer(프리뷰)**도 유료 플랜 전용(Claude Sonnet 5.5 고정)이라 무료 50크레딧으로는 둘 다 쓸 수 없음 · 2026-12-01~02 AWS 공지 보강: **Kiro 기억이 클라이언트·기기를 넘어 따라감**(다른 PC·브라우저·폰·Kiro Crew에서 이어서 시작), Claude Code·Codex에서 쌓은 기억 가져오기와 개인 Kiro 기억 내보내기 지원 — 공유 크루 기억과는 분리 · 공유 크루는 AWS IAM Identity Center로 팀원이 각자 로그인하지만 세션은 하나의 OS 계정으로 돌아 이번 릴리스에는 사람별 권한이 없음(파일·저장소·도구·자격증명과 모든 세션을 공유, 누구나 승인·중단 가능) → 전용 머신·서비스 계정으로 시험할 것 · Kiro Crew는 Claude Code·Codex를 실험적 백엔드로도 받음",
       "mission": {
         "title": "Kiro 월 50크레딧으로 스펙 문서 3장 작성",
         "goal": "이번 달 안에 다음 기능 스펙 문서 3장을 Kiro로 작성하고 크레딧 50개 안에서 끝낸다",
@@ -343,7 +343,7 @@ window.ACS_CATALOG = {
       "free": "free",
       "badge": "오픈소스 MIT",
       "one": "터미널에서 돌리는 오픈소스 코딩 에이전트. v2.4.0은 내 브라우저 로그인을 그대로 물려받고, v2.4.3은 예약·이벤트 자동화를 데스크톱 화면에서 관리한다.",
-      "scope": "MIT 오픈소스 무료 · 계정 없이 무료 모델, 로컬 모델·다른 구독 연동 · v2.4.0 내장 데스크톱 브라우저가 Chrome·Edge·Firefox·Safari의 로그인·히스토리를 가져와 내가 열어 둔 탭을 그대로 읽고 조작(프로필 유지, 크로미움 확장 설치) · /automation으로 타이머·크론·MCP 이벤트에 프롬프트·스크립트·셸 명령 실행 · 로그인·2FA·결제는 사용자에게 넘김 · 2026-11-26 공지로 Hy4 Flash 모델이 그 주말까지 OpenCode 전용 무료(하루 10T tokens 처리량)로 제공 · 2026-11-29 v2.4.3 Automations 화면(사이드바·Home)에서 서버별 예약·이벤트 자동화의 대상 세션을 보고 일시정지·재개·삭제, 테마 11종 추가와 기존 35종 WCAG 2.2 대비 보정, 코드블록·터미널 기본 폰트 OpenMono",
+      "scope": "MIT 오픈소스 무료 · 계정 없이 무료 모델, 로컬 모델·다른 구독 연동 · v2.4.0 내장 데스크톱 브라우저가 Chrome·Edge·Firefox·Safari의 로그인·히스토리를 가져와 내가 열어 둔 탭을 그대로 읽고 조작(프로필 유지, 크로미움 확장 설치) · /automation으로 타이머·크론·MCP 이벤트에 프롬프트·스크립트·셸 명령 실행 · 로그인·2FA·결제는 사용자에게 넘김 · 2026-11-26 공지로 Hy4 Flash 모델이 그 주말까지 OpenCode 전용 무료(하루 10T tokens 처리량)로 제공 · 2026-11-29 v2.4.3 Automations 화면(사이드바·Home)에서 서버별 예약·이벤트 자동화의 대상 세션을 보고 일시정지·재개·삭제, 테마 11종 추가와 기존 35종 WCAG 2.2 대비 보정, 코드블록·터미널 기본 폰트 OpenMono · 2026-12-03 **v2.4.4**: 플러그인의 `session.http.request` 훅이 `event.response`로 모델 HTTP 요청을 직접 응답(맞춤 게이트웨이·모의·요청 가로채기), 설정 창을 별도 창으로 분리해 창 사이를 실시간 동기, 5색 스와치·미리보기가 있는 테마 선택, 세션 ID를 명령 팔레트에 붙여 다른 서버의 세션으로 바로 이동·`opencode://session/` 딥링크",
       "mission": {
         "title": "OpenCode + Browse로 버그 2건 고치고 화면 확인",
         "goal": "1주 안에 OpenCode로 저장소 버그 2건을 고치고 OpenCode Browse로 로그인된 화면을 직접 확인해 배포한다",
@@ -479,7 +479,7 @@ window.ACS_CATALOG = {
       "free": "free",
       "badge": "무료 티어 · $10 충전 시 하루 1,000회",
       "one": "여러 모델을 한 API로 갈아 쓰는 라우터의 무료 모델. `openrouter/free`가 요청에 맞는 무료 모델로 알아서 보내 준다.",
-      "scope": "무료 `:free` 모델은 분당 20회·하루 50회, 계정에 한 번 $10 이상 충전하면 하루 1,000회로 올라감(실패한 요청도 일일 한도에 포함) · `openrouter/free` 라우터가 도구 호출·이미지 이해·구조화 출력처럼 요청에 필요한 기능을 갖춘 무료 모델로 골라 보내고, 막히면 무료 모델 안에서만 폴백 · 2026-12-01 기준 무료 `:free` 모델 11종(도구 호출 지원 중심): ERNIE-5.5-Flash-Preview(1M) · Particle-1(1M) · Nemotron 3.5 Super VL(1M) · Nemotron 3.5 Lightning(1M) · Nemotron 3 Ultra(1M) · Nemotron 3 Nano Omni(256K) · Gemma 4 26B A4B · Gemma 4 31B · Flint(262K) · LFM3-1.7B(262K) · Free Models Router(200K) · 무료 목록은 자주 바뀜: Ling 3.2 Flash는 2026-11-26에 무료가 끝나고 MiniMax M3.1 Flash·Dots3-Note Preview 등도 유료로 돌아섰으며 새 무료 모델이 계속 들어옴 · 폴백 배열에 유료 모델을 넣으면 무료 모델이 막힐 때 그대로 청구되니 `:free`만 넣거나 `openrouter/free` 단독으로 쓸 것 · 한국 KT의 믿:음 K 3.0 Pro(2026-11-30 프리뷰 공개)는 무료 목록에 없고 입력 $0.20·출력 $0.80(100만 토큰)의 유료 모델",
+      "scope": "무료 `:free` 모델은 분당 20회·하루 50회, 계정에 한 번 $10 이상 충전하면 하루 1,000회로 올라감(실패한 요청도 일일 한도에 포함) · `openrouter/free` 라우터가 도구 호출·이미지 이해·구조화 출력처럼 요청에 필요한 기능을 갖춘 무료 모델로 골라 보내고, 막히면 무료 모델 안에서만 폴백 · 2026-12-04 기준 무료 `:free` 모델은 계속 늘어 목록에 상위 16종이 표시됨 — Nemotron 3 Ultra(1M) · ERNIE-5.5-Flash-Preview(1M) · Nemotron 3.5 Super VL(1M) · Perplexity Decider V1.3 · Particle-1(1.05M) · Nemotron 3.5 Lightning(1M) · ScaleDown Toolcall(1M, 2026-12-01) · Nemotron 3 Nano Omni(256K) · LFM3-1.7B(262K) · **Flint 1.1**(262K, 2026-12-02 Flint을 대체) · Decider Flash V1.3 등 · 쓰임도 넓어져 결정·분류용 Decider, 도구 호출만 돌려주는 Toolcall 같은 특수 모델까지 무료로 들어옴 · 무료 목록은 자주 바뀜: Ling 3.2 Flash는 2026-11-26에 무료가 끝나고 MiniMax M3.1 Flash·Dots3-Note Preview 등도 유료로 돌아섰으며 새 무료 모델이 계속 들어옴 · 폴백 배열에 유료 모델을 넣으면 무료 모델이 막힐 때 그대로 청구되니 `:free`만 넣거나 `openrouter/free` 단독으로 쓸 것 · 한국 KT의 믿:음 K 3.0 Pro(2026-11-30 프리뷰 공개)는 무료 목록에 없고 입력 $0.20·출력 $0.80(100만 토큰)의 유료 모델",
       "mission": {
         "title": "OpenRouter 무료 모델로 뉴스 요약 실험",
         "goal": "1주 안에 OpenRouter 무료 모델 2개로 뉴스 요약 품질을 비교하고 쓸 모델 1개를 고른다",
@@ -1343,6 +1343,121 @@ window.ACS_CATALOG = {
       "limit": "MIT · 자체 호스트 · 모델 별도",
       "role": "local",
       "source": "https://github.com/zj-unicom-ai/UniEmployee"
+    },
+    {
+      "id": "rex",
+      "cat": "coding",
+      "name": "Rex",
+      "en": "Superlogical Rex · 에이전트용 터미널",
+      "free": "free",
+      "badge": "무료 영구 · 계정 불필요",
+      "one": "에이전트와 스크립트가 직접 몰고 가는 터미널. 세션이 서버에 살아 끊겨도 이어지고, 폰에서 진행 상황을 확인하고 답해 줄 수 있다.",
+      "scope": "2026-12-03 초대·대기 명단을 없애고 누구나 무료로 사용(2026-10-05 공개 테스트 뒤 약 14만 명 초대, HN 579점) — '무료, 영구히' · 계정·초대 불필요, 셀프호스트 가능, 세션·명령·출력 수집 없음(맥 앱은 실행 시·하루 1회 업데이트 확인만) · 구성: **macOS 15+ 앱**(자체 Rex 서버 내장, 다른 서버에도 접속), **iPhone·iPad·iPhone Duo 앱**(iOS 18+, 오래 걸리는 작업 확인·에이전트 질문에 답하기), **Rex Server**(Linux glibc 2.26+/Alpine 3.21, FreeBSD 14+, Windows 10 1809+ x64·ARM64) — Windows 클라이언트는 알파(2027년 초 예정), Linux는 아직 서버만 · 터미널 프런트엔드 + 멀티플렉서 백엔드 구조라 세션이 서버에서 돌아 연결이 끊기거나 서버가 재부팅돼도 편집기·REPL·에이전트가 있던 자리에서 그대로 이어짐 · **에이전트·스크립트용 `rex` CLI**: `rex run --label tests --split=below -- make test`, `rex wait tests`, `rex capture -b tests`, `rex send`, 이벤트 스트리밍, Lua `rex do` — 화면 긁기 대신 API로 터미널을 몰고, 에이전트가 다른 에이전트를 띄우고 지켜보고 메시지를 보냄 · 원격 접속은 SSH·Unix 소켓·Tailscale 권장. 자체 로그인 체계가 아직 없어 평문 HTTP는 `--allow-anonymous`로 모든 연결을 받으므로 쓰지 말 것(인증·SSH 키 지원은 예정) · 오픈소스는 아님 — 클라이언트·서버 바이너리를 무료로 배포",
+      "mission": {
+        "title": "Rex로 장기 실행 작업 받쳐 주기",
+        "goal": "2주 안에 홈서버에 Rex Server를 올리고 오래 걸리는 빌드·테스트를 팬에 띄워 두고 폰에서 결과를 확인한다",
+        "context": "무료·계정 없음, 리눅스 서버 1대 + 아이폰, 평일 저녁 1시간, 예산 0원"
+      },
+      "agentId": "rex",
+      "injectable": true,
+      "self": false,
+      "initial": "Rx",
+      "color": "#c4b5fd",
+      "limit": "무료 · 계정 불필요",
+      "role": "ide",
+      "source": "https://www.superlogical.com/updates/rex-available-to-everyone"
+    },
+    {
+      "id": "cindy",
+      "cat": "coding",
+      "name": "Cindy",
+      "en": "TapTap Cindy · 오픈소스",
+      "free": "partial",
+      "badge": "오픈소스 Apache-2.0 · 로그인 없이",
+      "one": "컴퓨터와 폰에서 이어 쓰는 오픈소스 AI 에이전트. 작업 도중 Claude Code에서 Codex로 갈아타도 앞선 작업을 넘겨받아 계속한다.",
+      "scope": "TapTap(심동)이 2026-07-26 공개한 **Apache-2.0** 오픈소스 에이전트(저장소 2026-07-22 생성, 2026-12-04 기준 10,964★·1,443 포크, 2026-10-26 GitHub 트렌딩 1위, 최신 v0.1.158-beta 2026-12-03) — 클라이언트 100% 무료·로그인 없이 사용하고 서버도 직접 띄울 수 있지만, 모델은 내 Claude Code·Codex·Copilot 구독이나 API 키, 로컬 모델, 또는 Cindy 모델 서비스(저가·일부 한정 무료)를 쓰므로 부분 무료 · Electron 데스크톱 + Expo/React Native 모바일 — PC에서 시작해 폰에서 대화·작업 파일을 열고 필요하면 내장 원격 데스크톱으로 화면째 이어받음 · 작업 도중 하네스를 **Claude Code → Codex → Pi**로 바꾸면 지금까지의 작업 핸드오프를 다음 하네스가 받아 계속함 · 한 대에서 설정한 모델 제공자를 다른 기기에서 그대로 씀 · 일이 커지면 별도 Git 워크트리에서 여러 에이전트를 병렬로 돌리고 PR을 따라가며, 채팅 앱에서 일을 받아 자동화로 실행 · 게임 제작용 TapTapMaker가 기본 플러그인으로 들어 있어 웹·앱·게임 제작에 두루 씀 · 기업판은 팀별 한도·비용 최적화·스킬 공유와 거버넌스",
+      "mission": {
+        "title": "Cindy로 게임 시안을 폰에서 이어 만들기",
+        "goal": "3주 안에 Cindy로 미니 게임 시안 1개를 만들고, 집 PC에서 시작한 작업을 폰에서 이어 받아 마무리한다",
+        "context": "오픈소스 무료 클라이언트, 기존 Claude Code 구독 사용, 주말 하루 3시간, 예산 0원"
+      },
+      "agentId": "cindy",
+      "injectable": true,
+      "self": false,
+      "initial": "Cy",
+      "color": "#c4b5fd",
+      "limit": "무료 클라이언트 · 모델 별도",
+      "role": "ide",
+      "source": "https://github.com/makecindy/cindy"
+    },
+    {
+      "id": "dulus",
+      "cat": "local",
+      "name": "Dulus",
+      "en": "Dulus · 멀티 모델 원탁",
+      "free": "partial",
+      "badge": "오픈소스 GPL-3.0 · 내 키",
+      "one": "파일·셸·브라우저·화면을 다루는 터미널 에이전트. 답이 갈리는 문제는 모델 여러 개를 한 탁자에 앉혀 서로 논쟁시킨다.",
+      "scope": "**GPL-3.0** 오픈소스 터미널 에이전트(저장소 2026-05-05 생성, 2,400★, v7.0.9) `pip install dulus`(Python 3.11+, Windows·macOS·Linux·WSL·Termux) — 오픈소스 코어와 데스크톱 앱은 내 API 키·로컬 모델이면 무료, Dulus 호스팅 모델을 쓰는 Operator $49/월($147 Fuel)·Company $99/월은 유료라 부분 무료 · **메사 레돈다(원탁)**: 서로 다른 모델을 2~26석에 앉혀 같은 과제로 서로 호명하며 논쟁하게 하고 의장인 Dulus가 하나로 종합 — 동시에 3개 탁자, 결정은 선택지·추천이 붙은 카드로 사람에게 넘김 · 서브에이전트(범용·코더·리뷰어·리서처·테스터 또는 마크다운으로 직접 정의) 최대 3개 병렬·3단 중첩, git worktree 격리 · ~1,900 MCP 서버·~69,000 스킬·1,946 플러그인 카탈로그, LiteLLM으로 100+ 제공자·로컬 런타임·Dulus 모델을 `/model`로 갈아 씀 · WebDrive 실제 브라우저와 화면 제어, 라이브 터미널, 체크포인트·되돌리기·포크, 프로필/프로젝트별 기억(오래된 사실은 숨기지 않고 보관) · QR로 Telegram을 붙여 폰에서 계속, 음성, 이미지·영상 생성(내 키), 아티팩트 라이브러리",
+      "mission": {
+        "title": "Dulus 원탁으로 기술 선택 검토",
+        "goal": "2주 안에 Dulus 원탁에 모델 3개를 앉혀 저장소 설계안 2건을 비교하고, 의장 종합과 사람 결정 카드까지 받아 본다",
+        "context": "오픈소스 무료 · 내 API 키, 평일 저녁 하루 1시간, 모델 비용 월 1만 원 이내"
+      },
+      "agentId": "dulus",
+      "injectable": true,
+      "self": false,
+      "initial": "Du",
+      "color": "#fbbf24",
+      "limit": "오픈소스 · 모델 별도",
+      "role": "local",
+      "source": "https://github.com/KevRojo/Dulus"
+    },
+    {
+      "id": "strands-harness",
+      "cat": "local",
+      "name": "Strands harness",
+      "en": "AWS Strands · 완성형 하네스",
+      "free": "partial",
+      "badge": "오픈소스 Apache-2.0 · Rust 프리뷰",
+      "one": "한 줄로 완성된 에이전트를 주는 AWS 오픈소스 하네스. 같은 모델로 토큰 비용을 28% 줄이고 정확도는 유지한다.",
+      "scope": "**Apache-2.0**(저장소 strands-agents/harness-sdk 9,386★, 2026-09-21 공개) — `create_harness()` 한 번으로 셸·파일(read/write/edit)·웹 도구, 조정된 시스템 프롬프트(먼저 살피고, 되돌릴 수 없는 일은 확인하고, 끝내기 전에 검증), 문맥 관리(1,500토큰 넘는 도구 결과는 파일로 넘기고 85%에서 요약 압축, 넘치면 복구), 프롬프트 캐싱, 세션·장기 기억, 서브에이전트, 스킬, 체크리스트, 사람·모델·Cedar 정책 승인, OpenTelemetry를 갖춘 범용 에이전트 · Python·TypeScript에 이어 **2026-12-01 Rust v0.1.0 개발자 프리뷰**(crates `strands-harness`·`strands`, Rust 1.96+) 추가 · **94,000회 벤치마크**에서 같은 Claude·GPT 모델로 다른 하네스보다 토큰 비용 28% 절감(Rust 공개 글 기준 중앙값 34%), Claude Code·Codex보다 45% 저렴하면서 6개 벤치마크 정확도는 같거나 높음 · 모델은 Amazon Bedrock·Anthropic·OpenAI·Google·Ollama·LiteLLM에서 골라 쓰므로 모델 비용은 따로 → 부분 무료 · Modal·Cloudflare Containers·Azure Container Apps·Cloud Run·ECS·Bedrock AgentCore 같은 리눅스 컨테이너에 배포, `strands` CLI에서 `/export`로 TypeScript/Python 코드로 내보내기",
+      "mission": {
+        "title": "Strands harness로 조사 에이전트 세우기",
+        "goal": "2주 안에 Strands harness로 경쟁사 조사 에이전트를 만들어 6개 사이트를 훑고 비교표 1장을 받는다",
+        "context": "Apache-2.0 무료 · 모델은 기존 API 키, 주말 하루 2시간, 비용 월 5천 원 이내"
+      },
+      "agentId": "strands-harness",
+      "injectable": true,
+      "self": false,
+      "initial": "St",
+      "color": "#fbbf24",
+      "limit": "오픈소스 · 모델 별도",
+      "role": "local",
+      "source": "https://strandsagents.com/docs/user-guide/harness/"
+    },
+    {
+      "id": "vercel-ai-gateway",
+      "cat": "local",
+      "name": "Vercel AI Gateway",
+      "en": "Flint 1.1 무료",
+      "free": "free",
+      "badge": "Flint 1.1 무료 · 262K",
+      "one": "코딩 에이전트용 오픈 모델 Flint 1.1을 무료로 부르는 Vercel 게이트웨이. Claude Code·Codex·Cursor에도 그대로 붙는다.",
+      "scope": "**2026-12-02 Flint 1.1**(`recursive/flint-v1.1`)이 AI Gateway에서 **무료**로 열려 기존 Flint v1을 대체 — 입력·출력 $0, 262K 문맥(입력+출력 공유), 추론 low/medium/high 상시, 도구 호출·구조화 출력 · Flint 1.1은 Recursive의 **Apache-2.0 오픈 웨이트 MoE**(총 39.8B·활성 약 2.5B) 코딩 에이전트 모델로 Terminal-Bench 2.1 64.5%·SWE-bench Pro v2 91.5%·SWE-bench Verified 76.6%, 6개 하네스에서 실행 불가 도구 호출 오류 0.4% 이하 · AI SDK와 Chat Completions·Responses·Anthropic Messages API로 호출하고, `npx vercel ai-gateway setup` 뒤 Claude Code·Codex·Cursor에서 `recursive/flint-v1.1`만 고르면 됨 · 게이트웨이는 제공자 가격 그대로에 플랫폼 수수료 없음(BYOK 포함)이지만 무료 모델은 Flint 1.1 하나뿐이라 다른 모델을 폴백에 넣으면 그 가격대로 청구됨 · 무료 제공 기간·호출 한도는 공지에 없으니 계정 사용량에서 확인",
+      "mission": {
+        "title": "Flint 1.1 무료로 버그 수정 테스트",
+        "goal": "1주 안에 Flint 1.1을 Codex에 붙여 실패하는 테스트 1건을 고치고 기존 모델과 결과·토큰을 비교한다",
+        "context": "무료 모델, 기존 Codex 사용, 평일 저녁 1시간, 예산 0원"
+      },
+      "agentId": "vercel-ai-gateway",
+      "injectable": true,
+      "self": false,
+      "initial": "Vg",
+      "color": "#fbbf24",
+      "limit": "Flint 1.1만 무료",
+      "role": "research",
+      "source": "https://vercel.com/changelog/flint-v1-1-now-available-on-ai-gateway-for-free"
     }
   ]
 };
