@@ -1575,6 +1575,11 @@
     return esc(text).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
   }
 
+  // 가이드 카드의 무료 범위 문장: **굵게** 와 `코드` 표시를 살린다
+  function scopeText(text) {
+    return richText(text).replace(/`([^`]+)`/g, '<code>$1</code>');
+  }
+
   function aiMissionPayload(p) {
     return {
       title: p.title,
@@ -2880,7 +2885,7 @@
       '<span class="gc-badge' + (g.free === 'partial' ? ' partial' : '') + (g.status ? ' sunset' : '') + '">' + esc(g.badge) + '</span></div>' +
       statusRibbon +
       '<p class="gc-one">' + esc(g.one) + '</p>' +
-      '<div class="gc-free"><span>무료 제공 범위 · 제한</span><p>' + esc(g.scope) + '</p></div>' +
+      '<div class="gc-free"><span>무료 제공 범위 · 제한</span><p>' + scopeText(g.scope) + '</p></div>' +
       sourceLink +
       actions +
       '</article>';
