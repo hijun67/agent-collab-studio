@@ -185,7 +185,8 @@ test("가입 신청 API — 요약(summary)은 개인정보 없이 서비스별 
   assert.equal(res.status, 200);
   const data = await read(res);
   assert.equal(data.counts.requested, 2);
-  assert.equal(data.services.length, 2);
+  assert.equal(data.pending.length, 2);
+  assert.ok(data.pending.every((p) => p.count === 1 && p.serviceId));
   const text = JSON.stringify(data);
   assert.ok(!text.includes(VISITOR), "방문자 ID 를 노출하지 않는다");
   assert.ok(!text.includes("내 이메일"), "메모를 노출하지 않는다");
@@ -236,6 +237,9 @@ test("가입 신청 API — 삭제하면 KV 기록이 사라진다", async () =>
   assert.equal(countReq(), 0);
   const list = await read(await onRequest(ctx(request("GET"), env)));
   assert.equal(list.requests.length, 0);
+  const summary = await read(await onRequest(ctx(request("GET", { query: "?summary=1", visitor: "" }), env)));
+  assert.equal(summary.counts.requested, 0, "삭제하면 요약에서도 빠진다");
+  assert.equal(summary.pending.length, 0);
 });
 
 test("가입 신청 API — 라우터가 GET·POST·PATCH·DELETE 만 받는다", async () => {
