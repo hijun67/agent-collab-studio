@@ -2145,7 +2145,8 @@
         '<p>피클이 목표와 성공 기준을 세우고, 제미나이 태스크가 실행 단계를, 코덱스가 허점과 리스크를 검증합니다. 마지막에 피클이 하나의 결과물로 종합합니다.</p>' +
         '<div class="empty-steps"><span class="empty-step">① 과제 입력</span><span class="empty-step">② 10턴 협업</span><span class="empty-step">③ 최종 결과물</span><span class="empty-step">④ .md · .html 내보내기</span></div>' +
         '<div class="empty-actions"><button type="button" class="btn btn-primary" data-open-new>새 과제 시작</button>' +
-        '<button type="button" class="btn" data-open-guide>무료 에이전트 가이드 보기</button></div>' +
+        '<button type="button" class="btn" data-open-guide>무료 에이전트 가이드 보기</button>' +
+        '<button type="button" class="btn" data-open-free-tier>🎁 무료 한도 AI 추천</button></div>' +
         '</div>';
       $('#msgCount').textContent = '0 메시지';
       return;
@@ -2929,6 +2930,279 @@
     return guideCat;
   }
 
+  /* ──────────────── 12-2. 🎁 무료 한도 AI 추천 · 가입 신청 ──────────────── */
+  const FT = (window.ACS_FREE_TIERS && typeof window.ACS_FREE_TIERS === 'object') ? window.ACS_FREE_TIERS : { services: [], categories: [] };
+  const FT_SERVICES = (FT.services || []).slice();
+  const FT_CATS = (FT.categories || []).slice();
+  const FT_FILTERS = [{ id: 'all', label: '전체' }]
+    .concat(FT_CATS.map((c) => ({ id: c.id, label: c.label, title: c.title, color: c.color })))
+    .concat([{ id: 'nocard', label: '💳 카드 없이' }, { id: 'easy', label: '⚡ 바로 시작' }]);
+  const FT_API = '/api/signup-requests';
+  const FT_VISITOR_KEY = 'acs.visitor.v1';
+  const FT_STATUS_LABEL = { requested: '신청 접수', in_progress: '가입 진행 중', completed: '가입 완료', cancelled: '취소됨' };
+  const FT_STATUS_CLASS = { requested: 'is-req', in_progress: 'is-progress', completed: 'is-done', cancelled: 'is-cancel' };
+  let ftCat = 'all';
+  let ftQuery = '';
+  let ftLoading = false;
+  const ftState = { loaded: false, error: '', requests: [], counts: { requested: 0, in_progress: 0, completed: 0, cancelled: 0 } };
+
+  function ftVisitor() {
+    let v = '';
+    try { v = localStorage.getItem(FT_VISITOR_KEY) || ''; } catch (e) { v = ''; }
+    if (!/^[A-Za-z0-9_-]{8,64}$/.test(v)) {
+      v = (window.crypto && typeof crypto.randomUUID === 'function')
+        ? crypto.randomUUID()
+        : 'v-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+      try { localStorage.setItem(FT_VISITOR_KEY, v); } catch (e) { /* 저장 실패해도 이번 요청은 보낸다 */ }
+    }
+    return v;
+  }
+
+  function ftApi(method, body, query) {
+    const url = FT_API + (query ? '?' + query : '');
+    const headers = { accept: 'application/json', 'x-acs-visitor': ftVisitor() };
+    if (body) headers['content-type'] = 'application/json';
+    return fetch(url, {
+      method: method || 'GET',
+      headers: headers,
+      credentials: 'same-origin',
+      body: body ? JSON.stringify(body) : undefined
+    }).then((res) => res.text().then((text) => {
+      let data = null;
+      try { data = JSON.parse(text); } catch (e) { data = null; }
+      if (!data) throw new Error(res.ok ? '응답을 읽지 못했습니다' : '신청 API가 응답하지 않습니다 (HTTP ' + res.status + ')');
+      return { ok: res.ok, status: res.status, data: data };
+    }));
+  }
+
+  const ftFilterDef = (id) => FT_FILTERS.find((f) => f.id === id) || FT_FILTERS[0];
+  const ftService = (id) => FT_SERVICES.find((s) => s.id === id) || null;
+  const ftActiveReq = (id) => ftState.requests.find((r) => r.serviceId === id && r.status !== 'cancelled') || null;
+
+  function ftMatchesFor(s, filterId, query) {
+    if (filterId === 'nocard' && s.card) return false;
+    if (filterId === 'easy' && s.difficulty !== '쉬움') return false;
+    if (filterId !== 'all' && filterId !== 'nocard' && filterId !== 'easy' && s.cat !== filterId) return false;
+    const q = String(query || '').trim().toLowerCase();
+    if (!q) return true;
+    const hay = [s.name, s.en, s.provider, s.badge, s.limit, s.why, (s.needs || []).join(' ')].join(' ').toLowerCase();
+    return hay.indexOf(q) >= 0;
+  }
+
+  function ftMatches(s) {
+    return ftMatchesFor(s, ftCat, ftQuery);
+  }
+
+  function ftWhen(iso) {
+    const d = new Date(iso || '');
+    if (isNaN(d.getTime())) return '';
+    return String(d.getMonth() + 1).padStart(2, '0') + '/' + String(d.getDate()).padStart(2, '0') + ' ' +
+      String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+
+  function renderFtFilters() {
+    const wrap = $('#ftFilters');
+    if (!wrap) return;
+    wrap.innerHTML = FT_FILTERS.map((f) => {
+      const n = FT_SERVICES.filter((s) => ftMatchesFor(s, f.id, ftQuery)).length;
+      const on = ftCat === f.id;
+      return '<button type="button" class="gf' + (on ? ' is-on' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-ft-cat="' + esc(f.id) + '">' +
+        esc(f.label) + '<span>' + n + '</span></button>';
+    }).join('');
+  }
+
+  function ftRequestBadge(req) {
+    if (!req) return '';
+    return '<span class="ft-badge ' + (FT_STATUS_CLASS[req.status] || '') + '">' + esc(FT_STATUS_LABEL[req.status] || req.status) + '</span>';
+  }
+
+  function ftActionHtml(s) {
+    const req = ftActiveReq(s.id);
+    if (req && req.status === 'completed') {
+      return '<div class="ft-actions"><span class="ft-state is-done">✅ 가입 완료</span></div>';
+    }
+    if (req) {
+      return '<div class="ft-actions">' + ftRequestBadge(req) +
+        '<button type="button" class="ft-btn ghost" data-ft-cancel="' + esc(req.id) + '">신청 취소</button></div>';
+    }
+    return '<div class="ft-actions"><button type="button" class="ft-btn" data-ft-signup="' + esc(s.id) + '">신청</button></div>';
+  }
+
+  function ftCardHtml(s) {
+    const cat = FT_CATS.find((c) => c.id === s.cat) || { color: '#60a5fa', label: '무료' };
+    const needs = (s.needs || []).map((n) => '<span class="ft-need">' + esc(n) + '</span>').join('');
+    const warn = s.card
+      ? '<span class="ft-need is-warn">💳 카드 필요</span>'
+      : (s.phone ? '<span class="ft-need is-warn">📱 전화 인증</span>' : '<span class="ft-need is-good">카드 불필요</span>');
+    const docs = s.docs ? '<a class="ft-doc" href="' + esc(s.docs) + '" target="_blank" rel="noopener noreferrer">한도·약관 ↗</a>' : '';
+    const steps = (s.steps || []).length
+      ? '<ol class="ft-steps">' + s.steps.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ol>'
+      : '';
+    return '<article class="ft-card tone-' + esc(s.tone || 'free') + '" data-ft-service="' + esc(s.id) + '" style="--ftc:' + esc(cat.color) + '">' +
+      '<div class="ft-top"><div class="ft-name"><b>' + esc(s.name) + '</b><span>' + esc(s.en) + ' · ' + esc(s.provider) + '</span></div>' +
+      '<span class="ft-tag">' + esc(s.badge) + '</span></div>' +
+      '<div class="ft-limit"><span>무료 한도</span><p>' + esc(s.limit) + '</p></div>' +
+      '<p class="ft-why">' + esc(s.why) + '</p>' +
+      '<div class="ft-needs">' + needs + warn +
+      '<span class="ft-need">난이도 ' + esc(s.difficulty) + '</span><span class="ft-need">' + esc(s.access) + '</span></div>' +
+      steps +
+      (s.note ? '<p class="ft-note">' + esc(s.note) + '</p>' : '') +
+      '<div class="ft-links"><a class="ft-signup-link" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">가입 페이지 ↗</a>' + docs + '</div>' +
+      ftActionHtml(s) +
+      '</article>';
+  }
+
+  function renderFtList() {
+    const list = $('#ftList');
+    if (!list) return;
+    const count = $('#ftCount');
+    if (count) count.textContent = String(FT_SERVICES.length);
+    const basis = $('#ftBasisDate');
+    if (basis) {
+      const m = /^(\d{4})-(\d{2})/.exec(String(FT.updated || ''));
+      if (m) basis.textContent = m[1] + '년 ' + Number(m[2]) + '월';
+    }
+    const items = FT_SERVICES.filter(ftMatches);
+    if (!items.length) {
+      list.innerHTML = '<div class="ft-empty"><b>조건에 맞는 서비스가 없습니다</b><span>필터를 바꾸거나 검색어를 지워 보세요.</span></div>';
+      return;
+    }
+    if (ftCat === 'all' && !ftQuery.trim()) {
+      list.innerHTML = FT_CATS.map((c) => {
+        const rows = items.filter((s) => s.cat === c.id);
+        if (!rows.length) return '';
+        return '<section class="ft-group" style="--ftc:' + esc(c.color) + '"><div class="ft-group-head"><b>' + esc(c.title || c.label) + '</b><span>' + rows.length + '곳 · ' + esc(c.hint || '') + '</span></div>' +
+          '<div class="ft-grid">' + rows.map(ftCardHtml).join('') + '</div></section>';
+      }).join('');
+    } else {
+      list.innerHTML = '<div class="ft-group-head"><b>' + esc(ftFilterDef(ftCat).title || ftFilterDef(ftCat).label) + '</b><span>' + items.length + '곳</span></div>' +
+        '<div class="ft-grid">' + items.map(ftCardHtml).join('') + '</div>';
+    }
+  }
+
+  function renderFtMine() {
+    const wrap = $('#ftMine');
+    if (!wrap) return;
+    if (ftLoading && !ftState.loaded) {
+      wrap.innerHTML = '<div class="ft-mine-empty">신청 현황 불러오는 중…</div>';
+      return;
+    }
+    if (ftState.error && !ftState.loaded) {
+      wrap.innerHTML = '<div class="ft-mine-empty is-warn">' + esc(ftState.error) + '</div>';
+      return;
+    }
+    const rows = ftState.requests || [];
+    const active = rows.filter((r) => r.status !== 'cancelled');
+    if (!rows.length) {
+      wrap.innerHTML = '<div class="ft-mine-empty">아직 신청한 서비스가 없습니다 — 카드의 <b>신청</b>을 누르면 여기에 쌓이고 피클이 가입을 진행합니다.</div>';
+      return;
+    }
+    const chips = ['requested', 'in_progress', 'completed', 'cancelled']
+      .filter((k) => ftState.counts && ftState.counts[k])
+      .map((k) => '<span class="ft-mine-chip ' + FT_STATUS_CLASS[k] + '">' + esc(FT_STATUS_LABEL[k]) + ' ' + ftState.counts[k] + '</span>')
+      .join('');
+    wrap.innerHTML = '<div class="ft-mine-head"><b>내 신청 현황</b><span>' + active.length + '건 진행 · ' + chips + '</span></div>' +
+      '<div class="ft-mine-rows">' + rows.map((r) => {
+        const canCancel = r.status === 'requested' || r.status === 'in_progress';
+        return '<div class="ft-req"><div class="ft-req-main"><b>' + esc(r.serviceName) + '</b><span>' + ftWhen(r.createdAt) + (r.note ? ' · ' + esc(r.note) : '') + '</span></div>' +
+          ftRequestBadge(r) +
+          (canCancel ? '<button type="button" class="ft-cancel" data-ft-cancel="' + esc(r.id) + '" aria-label="' + esc(r.serviceName) + ' 신청 취소">취소</button>' : '') +
+          '</div>';
+      }).join('') + '</div>';
+  }
+
+  function loadFtRequests(silent) {
+    if (ftLoading) return Promise.resolve();
+    ftLoading = true;
+    if (!silent) renderFtMine();
+    return ftApi('GET').then((res) => {
+      ftLoading = false;
+      if (!res.ok) {
+        ftState.error = (res.data && res.data.message) || '신청 현황을 불러오지 못했습니다';
+      } else {
+        ftState.loaded = true;
+        ftState.error = '';
+        ftState.requests = res.data.requests || [];
+        ftState.counts = res.data.counts || ftState.counts;
+      }
+      renderFtMine();
+      renderFtList();
+    }).catch((err) => {
+      ftLoading = false;
+      ftState.error = '신청 API를 찾지 못했습니다 — 배포된 사이트에서 사용하세요. (' + (err && err.message ? err.message : 'network') + ')';
+      renderFtMine();
+    });
+  }
+
+  function signupFreeTier(id) {
+    const s = ftService(id);
+    if (!s) return;
+    const card = $('[data-ft-service="' + id + '"]');
+    const btn = card ? card.querySelector('[data-ft-signup]') : null;
+    if (btn) { btn.disabled = true; btn.textContent = '신청 중…'; }
+    ftApi('POST', { serviceId: id }).then((res) => {
+      if (res.status === 201 && res.data.request) {
+        ftState.requests = [res.data.request].concat(ftState.requests.filter((r) => r.id !== res.data.request.id));
+        ftState.loaded = true;
+        ftState.counts.requested = (ftState.counts.requested || 0) + 1;
+        showToast('신청 접수됨 — 피클이 가입 진행 후 결과를 알려드려요');
+      } else if (res.status === 409 && res.data.request) {
+        ftState.requests = [res.data.request].concat(ftState.requests.filter((r) => r.id !== res.data.request.id));
+        showToast('이미 신청한 서비스입니다 — 내 신청 현황에서 확인하세요');
+      } else {
+        showToast((res.data && res.data.message) || '신청을 접수하지 못했습니다');
+      }
+      renderFtMine();
+      renderFtList();
+    }).catch((err) => {
+      showToast('신청을 접수하지 못했습니다 — ' + (err && err.message ? err.message : 'network'));
+      renderFtList();
+    });
+  }
+
+  function cancelFreeTier(reqId) {
+    if (!reqId) return;
+    ftApi('PATCH', { id: reqId, action: 'cancel' }).then((res) => {
+      if (res.ok && res.data.request) {
+        const next = res.data.request;
+        ftState.requests = ftState.requests.map((r) => (r.id === next.id ? next : r));
+        ftState.counts.requested = Math.max(0, (ftState.counts.requested || 0) - 1);
+        ftState.counts.cancelled = (ftState.counts.cancelled || 0) + 1;
+        showToast('신청을 취소했습니다 — 다시 신청할 수 있습니다');
+      } else {
+        showToast((res.data && res.data.message) || '신청을 취소하지 못했습니다');
+      }
+      renderFtMine();
+      renderFtList();
+    }).catch((err) => showToast('신청을 취소하지 못했습니다 — ' + (err && err.message ? err.message : 'network')));
+  }
+
+  function setFtCat(id) {
+    ftCat = ftFilterDef(id).id;
+    renderFtFilters();
+    renderFtList();
+    return ftCat;
+  }
+
+  function setFtQuery(q) {
+    ftQuery = String(q || '');
+    renderFtList();
+    return ftQuery;
+  }
+
+  function openFreeTier() {
+    renderFtFilters();
+    renderFtList();
+    renderFtMine();
+    $('#freeTierOverlay').hidden = false;
+    ftVisitor();
+    loadFtRequests(false);
+  }
+
+  function closeFreeTier() {
+    $('#freeTierOverlay').hidden = true;
+  }
+
   /* ─────────────────────── 13. 토스트 / 탭 ─────────────────────── */
   let toastTimer = null;
   function showToast(msg) {
@@ -3080,6 +3354,33 @@
       if (b) applyToolMission(b.getAttribute('data-tool-mission'));
     });
     $('#btnGuideFromModal').addEventListener('click', () => { closeNewModal(); openGuide(); });
+
+    /* 🎁 무료 한도 추천 · 가입 신청 */
+    const btnFt = $('#btnFreeTier');
+    if (btnFt) btnFt.addEventListener('click', openFreeTier);
+    const ftClose = $('#btnCloseFreeTier');
+    if (ftClose) ftClose.addEventListener('click', closeFreeTier);
+    const ftOverlay = $('#freeTierOverlay');
+    if (ftOverlay) ftOverlay.addEventListener('click', (e) => { if (e.target === ftOverlay) closeFreeTier(); });
+    const ftFilters = $('#ftFilters');
+    if (ftFilters) ftFilters.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-ft-cat]');
+      if (b) setFtCat(b.getAttribute('data-ft-cat'));
+    });
+    const ftSearch = $('#ftSearch');
+    if (ftSearch) ftSearch.addEventListener('input', (e) => setFtQuery(e.target.value));
+    const ftList = $('#ftList');
+    if (ftList) ftList.addEventListener('click', (e) => {
+      const s = e.target.closest('[data-ft-signup]');
+      if (s) { signupFreeTier(s.getAttribute('data-ft-signup')); return; }
+      const c = e.target.closest('[data-ft-cancel]');
+      if (c) cancelFreeTier(c.getAttribute('data-ft-cancel'));
+    });
+    const ftMine = $('#ftMine');
+    if (ftMine) ftMine.addEventListener('click', (e) => {
+      const c = e.target.closest('[data-ft-cancel]');
+      if (c) cancelFreeTier(c.getAttribute('data-ft-cancel'));
+    });
     $('#btnFocus').addEventListener('click', () => { state.focus = !state.focus; renderControls(); });
     $('#btnClear').addEventListener('click', () => {
       if (!state.profile) return;
@@ -3125,6 +3426,7 @@
     $('#chatFeed').addEventListener('click', (e) => {
       if (e.target.closest('[data-open-new]')) openNewModal();
       else if (e.target.closest('[data-open-guide]')) openGuide();
+      else if (e.target.closest('[data-open-free-tier]')) openFreeTier();
     });
 
     $('#artifactList').addEventListener('click', (e) => {
@@ -3193,6 +3495,7 @@
       if (!$('#reportOverlay').hidden) closeReport();
       else if (!$('#historyOverlay').hidden) closeHistory();
       else if (!$('#guideOverlay').hidden) closeGuide();
+      else if ($('#freeTierOverlay') && !$('#freeTierOverlay').hidden) closeFreeTier();
       else if ($('#aiOverlay') && !$('#aiOverlay').hidden) closeAiDialog();
       else if (window.ACSBuild && window.ACSBuild.isOpen()) window.ACSBuild.close();
       else if (!$('#modal').hidden) closeNewModal();
@@ -3248,6 +3551,23 @@
       missions: () => GUIDE.map((g) => ({ id: g.id, name: g.name, title: g.mission.title, goal: g.mission.goal, context: g.mission.context })),
       visible: () => $$('#guideList .guide-card').length,
       apply: applyToolMission
+    },
+    freeTiers: {
+      version: () => FT.version,
+      opened: () => !$('#freeTierOverlay').hidden,
+      open: openFreeTier,
+      close: closeFreeTier,
+      services: () => FT_SERVICES.map((s) => ({ id: s.id, name: s.name, cat: s.cat, badge: s.badge, difficulty: s.difficulty, card: s.card, url: s.url })),
+      filter: setFtCat,
+      category: () => ftCat,
+      search: setFtQuery,
+      visible: () => $$('#ftList .ft-card').length,
+      requests: () => ftState.requests.slice(),
+      counts: () => Object.assign({}, ftState.counts),
+      reload: () => loadFtRequests(true),
+      signup: signupFreeTier,
+      cancel: cancelFreeTier,
+      visitor: ftVisitor
     },
     historyCount: () => readJSON(LS_HISTORY, []).length,
     restoreLatest: () => { const l = readJSON(LS_HISTORY, []); return l.length ? openHistoryItem(l[0].id) : false; },

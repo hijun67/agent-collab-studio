@@ -1,0 +1,486 @@
+/* 자동 생성 파일 — 원본은 free-tier-catalog.json 입니다. 직접 고치지 마세요. */
+window.ACS_FREE_TIERS = {
+  "version": "1.0.0",
+  "updated": "2026-12-05",
+  "note": "무료 한도가 있는 AI 서비스 추천 목록 — 화면의 '🎁 무료 한도 추천' 메뉴와 /api/signup-requests 가 이 파일을 원본으로 쓴다. 일일 스캔은 services 배열에 항목을 추가·갱신하고 node scripts/free-tiers.mjs 로 사본을 다시 만든다.",
+  "categories": [
+    {
+      "id": "api",
+      "label": "🔑 API 키",
+      "title": "API 키 · 개발용",
+      "color": "#60a5fa",
+      "hint": "키를 받아 ACS 무료 AI 풀·내 앱에 바로 연결"
+    },
+    {
+      "id": "app",
+      "label": "💬 앱·채팅",
+      "title": "앱·채팅 · 바로 쓰기",
+      "color": "#5eead4",
+      "hint": "가입하면 웹·앱에서 무료로 사용"
+    }
+  ],
+  "services": [
+    {
+      "id": "gemini-api",
+      "name": "Google Gemini API",
+      "en": "Gemini Developer API",
+      "provider": "Google AI Studio",
+      "cat": "api",
+      "tone": "free",
+      "badge": "무료 티어 · 카드 불필요",
+      "limit": "무료 티어 — 모델별 분당(RPM)·하루(RPD) 요청 한도, 프로젝트 단위 계산, 태평양시간 자정 리셋. Gemini 3.8 Flash 계열 텍스트 모델 사용 가능.",
+      "why": "이 사이트의 무료 AI 풀에 이미 연결된 기본 엔진입니다. 키 하나만 있으면 협업 턴과 앱 생성이 Gemini로 이어져, Workers AI 하루 한도를 다 써도 멈추지 않습니다.",
+      "needs": [
+        "Google 계정"
+      ],
+      "card": false,
+      "phone": false,
+      "difficulty": "쉬움",
+      "access": "즉시",
+      "url": "https://aistudio.google.com/apikey",
+      "docs": "https://aistudio.google.com/docs/rate-limits",
+      "steps": [
+        "aistudio.google.com 에 Google 계정으로 로그인",
+        "Create API key → 프로젝트 선택",
+        "키를 복사해 ACS의 🔑 API 키 → Gemini 칸에 저장"
+      ],
+      "note": "무료 티어의 입력·출력은 Google 제품 개선에 사용될 수 있습니다. 결제 계정을 연결하면 유료 티어로 바뀝니다.",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "groq",
+      "name": "Groq",
+      "en": "GroqCloud API",
+      "provider": "Groq",
+      "cat": "api",
+      "tone": "free",
+      "badge": "무료 플랜 · 카드 불필요",
+      "limit": "Free 플랜 — gpt-oss-120b 기준 분당 30회 · 하루 1,000회 · 분당 8K 토큰 · 하루 200K 토큰. 한도는 조직 단위로 공유.",
+      "why": "이 사이트 무료 AI 풀의 2순위입니다. 응답이 매우 빨라 협업 턴이 길어질 때 대기 시간을 크게 줄여 줍니다.",
+      "needs": [
+        "이메일 또는 Google 계정"
+      ],
+      "card": false,
+      "phone": false,
+      "difficulty": "쉬움",
+      "access": "즉시",
+      "url": "https://console.groq.com/keys",
+      "docs": "https://console.groq.com/docs/rate-limits",
+      "steps": [
+        "console.groq.com 가입(또는 Google 로그인)",
+        "API Keys → Create API Key",
+        "키를 복사해 ACS 무료 AI 풀 Groq 칸에 저장"
+      ],
+      "note": "무료 모델에서 Llama 계열은 빠지고 gpt-oss·Qwen 계열이 남아 있습니다. 앱이 Llama로 실패하면 gpt-oss로 바꾸세요.",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "en": "OpenRouter :free models",
+      "provider": "OpenRouter",
+      "cat": "api",
+      "tone": "free",
+      "badge": "무료 모델 25종+ · 카드 불필요",
+      "limit": "무료 변형(:free) 25종 이상 — 분당 20회 · 하루 50회. 누적 $10 이상 충전하면 같은 무료 모델이 하루 1,000회.",
+      "why": "여러 회사의 모델을 한 키로 부르는 게이트웨이입니다. 무료 모델만 골라 두면 한 모델이 막혀도 다음 모델로 넘어가며 협업을 이어 갈 수 있습니다.",
+      "needs": [
+        "Google·GitHub 또는 이메일 계정"
+      ],
+      "card": false,
+      "phone": false,
+      "difficulty": "쉬움",
+      "access": "즉시",
+      "url": "https://openrouter.ai/keys",
+      "docs": "https://openrouter.ai/docs/api_reference/limits",
+      "steps": [
+        "openrouter.ai 가입 → Keys 메뉴",
+        "Create Key (무료 모델만 쓸 거면 크레딧 불필요)",
+        "ACS 무료 AI 풀 OpenRouter 칸에 저장"
+      ],
+      "note": "실패한 요청도 하루 무료 한도에 포함됩니다. 무료 모델은 학습에 쓰일 수 있어 민감한 내용은 피하세요.",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "zai-glm",
+      "name": "Z.ai GLM API",
+      "en": "Zhipu GLM Flash API",
+      "provider": "Z.ai (Zhipu AI)",
+      "cat": "api",
+      "tone": "free",
+      "badge": "Flash 모델 $0 API",
+      "limit": "GLM-4.7-Flash · GLM-4.5-Flash · GLM-4.6V-Flash — 입력·출력·캐시 모두 $0. 상위 GLM-5.3·5.4는 유료.",
+      "why": "작은 Flash 모델을 사실상 계속 무료로 부를 수 있어 요약·분류·번역 같은 반복 작업에 알맞습니다. 한국어 문서 처리도 무난합니다.",
+      "needs": [
+        "이메일 또는 전화번호 계정"
+      ],
+      "card": false,
+      "phone": false,
+      "difficulty": "보통",
+      "access": "즉시",
+      "url": "https://z.ai/",
+      "docs": "https://docs.z.ai/",
+      "steps": [
+        "z.ai 가입·로그인",
+        "API Keys 메뉴에서 새 키 발급",
+        "모델 이름을 GLM-4.7-Flash로 지정해 호출"
+      ],
+      "note": "무료는 Flash 계열만입니다. 채팅 화면(chat.z.ai)은 계정 없이도 GLM-5.3-Flash로 열립니다.",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "cloudflare-workers-ai",
+      "name": "Cloudflare Workers AI",
+      "en": "Workers AI",
+      "provider": "Cloudflare",
+      "cat": "api",
+      "tone": "free",
+      "badge": "하루 10,000 Neurons",
+      "limit": "하루 10,000 Neurons 무료(무료·유료 Workers 플랜 모두) — 00:00 UTC(한국 09:00) 리셋, 텍스트 생성 분당 300회.",
+      "why": "이 사이트가 키 없이 쓰는 기본 엔진입니다. Cloudflare 계정과 API 토큰만 만들면 ACS와 내 다른 앱에서도 계속 무료로 부를 수 있습니다.",
+      "needs": [
+        "Cloudflare 계정",
+        "API 토큰(Workers AI 권한)"
+      ],
+      "card": false,
+      "phone": false,
+      "difficulty": "보통",
+      "access": "즉시",
+      "url": "https://dash.cloudflare.com/profile/api-tokens",
+      "docs": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "steps": [
+        "dash.cloudflare.com 가입·로그인",
+        "My Profile → API Tokens → Create Token (Workers AI 템플릿)",
+        "계정 ID와 토큰을 내 앱 환경변수에 저장"
+      ],
+      "note": "kimi·glm·deepseek 등 일부 최신 모델은 무료 한도가 남아도 유료 결제수단이 필요합니다.",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "vercel-ai-gateway",
+      "name": "Vercel AI Gateway",
+      "en": "AI Gateway",
+      "provider": "Vercel",
+      "cat": "api",
+      "tone": "free",
+      "badge": "매달 무료 크레딧 + 무료 모델",
+      "limit": "Vercel 팀마다 매달 무료 크레딧 + 무료 모델 서브셋. 2026-12 기준 Flint v1.1(262K)·Beam 1.0 Contributor·Nemotron 3.5 Lightning 등 23개 프로모션이 $0.",
+      "why": "262K 문맥의 Flint v1.1을 $0으로 쓸 수 있어 코딩 에이전트·앱 생성에 좋습니다. Claude Code·Codex·Cursor에 바로 연결됩니다.",
+      "needs": [
+        "Vercel 계정(GitHub·이메일)"
+      ],
+      "card": false,
+      "phone": false,
+      "difficulty": "쉬움",
+      "access": "즉시",
+      "url": "https://vercel.com/ai-gateway",
+      "docs": "https://vercel.com/docs/ai-gateway/pricing",
+      "steps": [
+        "vercel.com 가입 → AI Gateway 열기",
+        "API 키 생성",
+        "모델 ID(예: recursive/flint-v1.1)로 호출"
+      ],
+      "note": "무료 크레딧은 첫 요청부터 시작됩니다. 크레딧을 구매하면 무료 티어가 끝나고 유료 티어로 바뀝니다.",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "cohere",
+      "name": "Cohere",
+      "en": "Cohere Trial API",
+      "provider": "Cohere",
+      "cat": "api",
+      "tone": "free",
+      "badge": "Trial 키 · 월 1,000회",
+      "limit": "Trial API 키 — 월 1,000회 호출 · Command 계열 분당 20회 · 임베딩 분당 2,000 입력 · 카드 불필요.",
+      "why": "임베딩·리랭크·요약에 강합니다. 월 1,000회면 블로그 글 요약이나 뉴스 분류 같은 개인 작업에는 충분합니다.",
+      "needs": [
+        "이메일 계정"
+      ],
+      "card": false,
+      "phone": false,
+      "difficulty": "쉬움",
+      "access": "즉시",
+      "url": "https://dashboard.cohere.com/api-keys",
+      "docs": "https://docs.cohere.com/docs/rate-limits",
+      "steps": [
+        "dashboard.cohere.com 가입",
+        "API Keys에서 Trial 키 복사",
+        "요약·임베딩 작업에 사용"
+      ],
+      "note": "Trial 키는 상업적·프로덕션 사용이 허용되지 않습니다. 필요하면 Production 키로 전환해야 합니다.",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "nvidia-nim",
+      "name": "NVIDIA NIM",
+      "en": "build.nvidia.com hosted NIM",
+      "provider": "NVIDIA",
+      "cat": "api",
+      "tone": "free",
+      "badge": "무료 프로토타입 키",
+      "limit": "무료 API 키 — 호스팅 모델 80종 이상, 모델별 레이트리밋(계정 상단 표시, 포럼 기준 분당 40회). 크레딧 제도는 폐지.",
+      "why": "카드 없이 최신 오픈 모델을 시험해 볼 수 있습니다. 다만 내부 테스트·평가용이라 실제 서비스에 쓰려면 별도 라이선스가 필요합니다.",
+      "needs": [
+        "NVIDIA Developer 계정(이메일)"
+      ],
+      "card": false,
+      "phone": false,
+      "difficulty": "보통",
+      "access": "즉시",
+      "url": "https://build.nvidia.com/",
+      "docs": "https://docs.api.nvidia.com/nim/docs/run-anywhere",
+      "steps": [
+        "build.nvidia.com 가입(Developer Program)",
+        "모델 페이지에서 Get API Key",
+        "integrate.api.nvidia.com 로 호출"
+      ],
+      "note": "약관상 프로덕션 사용 금지·서비스 예고 변경 가능. 레이트리밋 수치는 공식 문서에 없어 계정 화면에서 확인해야 합니다.",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "alibaba-qwen",
+      "name": "Alibaba Qwen (Model Studio)",
+      "en": "Alibaba Cloud Model Studio",
+      "provider": "Alibaba Cloud",
+      "cat": "api",
+      "tone": "trial",
+      "badge": "모델별 100만 토큰 · 90일",
+      "limit": "신규 계정 — 모델마다 100만 토큰 무료, 활성화 후 90일. 싱가포르 리전만 해당. Qwen4 Max·Qwen3.8 Max 포함.",
+      "why": "모델별로 100만 토큰을 따로 주기 때문에 Qwen4·Qwen3.8 Max를 각각 넉넉히 시험할 수 있습니다. 한국어 문서·번역 실험에 좋습니다.",
+      "needs": [
+        "Alibaba Cloud 계정",
+        "계정 정보(실명) 완성"
+      ],
+      "card": false,
+      "phone": true,
+      "difficulty": "어려움",
+      "access": "즉시(계정 확인)",
+      "url": "https://www.alibabacloud.com/product/modelstudio",
+      "docs": "https://www.alibabacloud.com/help/en/model-studio/new-free-quota",
+      "steps": [
+        "Alibaba Cloud 가입 + 계정 정보 완성",
+        "싱가포르 리전에서 Model Studio 활성화",
+        "API Key 발급 후 Free Quota Only 켜기"
+      ],
+      "note": "무료 한도가 끝나면 자동으로 종량 과금으로 넘어갑니다. 'Free Quota Only'를 켜야 과금을 막을 수 있습니다.",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "cerebras",
+      "name": "Cerebras Inference",
+      "en": "Cerebras Cloud",
+      "provider": "Cerebras",
+      "cat": "api",
+      "tone": "trial",
+      "badge": "30일 $5 체험 · 카드 필요",
+      "limit": "$5 일회성 크레딧 — 부여 후 30일 만료. gpt-oss-120b 기준 분당 5회 · 분당 30K 토큰 · 하루 100만 토큰. 상시 무료 티어는 없음.",
+      "why": "초고속 추론으로 유명하지만 지금은 상시 무료가 아닙니다. 카드 등록이 부담되면 Gemini·Groq을 먼저 쓰는 편이 좋습니다.",
+      "needs": [
+        "신용카드(검증)",
+        "이메일 계정"
+      ],
+      "card": true,
+      "phone": false,
+      "difficulty": "어려움",
+      "access": "즉시(카드 검증)",
+      "url": "https://cloud.cerebras.ai/",
+      "docs": "https://inference-docs.cerebras.ai/support/rate-limits",
+      "steps": [
+        "cloud.cerebras.ai 가입",
+        "결제수단 등록 → $5 체험 크레딧 지급",
+        "30일 안에 API 키로 실험"
+      ],
+      "note": "30일이 지나면 자동 결제는 없지만 API가 멈춥니다. 계속 쓰려면 크레딧을 직접 구매해야 합니다.",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "gemini-app",
+      "name": "Google Gemini",
+      "en": "Gemini web/app",
+      "provider": "Google",
+      "cat": "app",
+      "tone": "free",
+      "badge": "무료 플랜",
+      "limit": "무료 플랜 — Gemini 3.8 Flash 계열 일일 사용 한도. Deep Research·일부 상위 모델·확장 기능은 유료.",
+      "why": "검색·문서·이미지 생성까지 한 화면에서 됩니다. 무료 한도가 차면 같은 Google 계정의 API 키로 이어 쓸 수 있습니다.",
+      "needs": [
+        "Google 계정"
+      ],
+      "card": false,
+      "phone": false,
+      "difficulty": "쉬움",
+      "access": "즉시",
+      "url": "https://gemini.google.com/",
+      "docs": "",
+      "steps": [
+        "gemini.google.com 접속",
+        "Google 계정으로 로그인",
+        "바로 질문·문서 첨부"
+      ],
+      "note": "무료 사용량은 계정·지역·시기에 따라 달라집니다. 한도가 차면 API 키(Gemini API)로 넘어가세요.",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "en": "ChatGPT Free",
+      "provider": "OpenAI",
+      "cat": "app",
+      "tone": "free",
+      "badge": "무료 플랜",
+      "limit": "Free — 최신 모델을 하루 몇 회씩 제한 사용. 모델·도구(이미지·음성·에이전트)마다 한도가 다르고, 고급 모델은 Plus 전용.",
+      "why": "범용 비서로 코드·문서·이미지 작업을 무료로 시작할 수 있습니다. 초안 작성과 아이디어 정리에 가장 무난합니다.",
+      "needs": [
+        "이메일·Google·Apple 계정"
+      ],
+      "card": false,
+      "phone": false,
+      "difficulty": "쉬움",
+      "access": "즉시",
+      "url": "https://chatgpt.com/",
+      "docs": "",
+      "steps": [
+        "chatgpt.com 접속",
+        "이메일 또는 Google·Apple로 가입",
+        "무료 플랜으로 시작"
+      ],
+      "note": "무료 한도가 차면 시간이 지나 다시 채워집니다. 자동화에 쓰려면 API 키가 별도로 필요합니다.",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "en": "Claude.ai Free",
+      "provider": "Anthropic",
+      "cat": "app",
+      "tone": "free",
+      "badge": "무료 플랜",
+      "limit": "Free — 최신 Claude 모델을 하루 메시지 한도 안에서 사용. Projects·일부 도구·고급 모델은 Pro 전용.",
+      "why": "긴 글·코드 리뷰에 강점이 있습니다. 블로그 글 다듬기나 코드 설명을 시킬 때 유용합니다.",
+      "needs": [
+        "이메일 또는 Google 계정"
+      ],
+      "card": false,
+      "phone": false,
+      "difficulty": "쉬움",
+      "access": "즉시",
+      "url": "https://claude.ai/",
+      "docs": "",
+      "steps": [
+        "claude.ai 접속",
+        "이메일 또는 Google로 가입",
+        "무료 플랜으로 대화 시작"
+      ],
+      "note": "무료 한도는 짧은 편입니다. 코드 작업을 오래 하려면 Pro나 API 키가 필요합니다.",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "en": "Perplexity Free",
+      "provider": "Perplexity AI",
+      "cat": "app",
+      "tone": "free",
+      "badge": "무료 검색형 AI",
+      "limit": "Free — 기본 검색·답변 무료. Pro 검색(고급 모델·심층 리서치)은 하루 제한 횟수.",
+      "why": "출처 링크가 붙은 답을 줍니다. 블로그 글감·사실 확인·시장 조사에 다른 챗봇보다 낫습니다.",
+      "needs": [
+        "이메일 또는 Google 계정"
+      ],
+      "card": false,
+      "phone": false,
+      "difficulty": "쉬움",
+      "access": "즉시",
+      "url": "https://www.perplexity.ai/",
+      "docs": "",
+      "steps": [
+        "perplexity.ai 접속",
+        "가입 또는 게스트로 시작",
+        "질문 후 출처 링크 확인"
+      ],
+      "note": "게스트로도 쓸 수 있지만 검색 기록·스레드 저장은 계정이 필요합니다.",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "kimi",
+      "name": "Kimi",
+      "en": "Kimi K3",
+      "provider": "Moonshot AI",
+      "cat": "app",
+      "tone": "free",
+      "badge": "무료 플랜 · 기본 크레딧",
+      "limit": "Free — 기본 에이전트 크레딧, 프로젝트 2개·예약 작업 2개·저장공간 500MB. K3 1M 문맥 채팅 포함.",
+      "why": "1M 문맥의 Kimi K3를 무료로도 쓸 수 있습니다. 논문·계약서·긴 코드베이스를 통째로 넣고 요약할 때 강합니다.",
+      "needs": [
+        "이메일 또는 전화번호"
+      ],
+      "card": false,
+      "phone": true,
+      "difficulty": "보통",
+      "access": "즉시",
+      "url": "https://www.kimi.com/",
+      "docs": "https://www.kimi.com/en/help/membership/membership-overview",
+      "steps": [
+        "kimi.com 가입(이메일·전화 인증)",
+        "무료 플랜으로 K3 채팅",
+        "긴 문서 첨부해 요약·질문"
+      ],
+      "note": "무료 크레딧은 월 단위로 새로 채워지고 이월되지 않습니다. Kimi Code는 Plus 이상입니다.",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral (Vibe)",
+      "en": "Mistral Vibe Free",
+      "provider": "Mistral AI",
+      "cat": "app",
+      "tone": "free",
+      "badge": "앱 무료 · API는 유료",
+      "limit": "Free 모드 — Vibe·Studio 월 사용 예산과 제한된 메시지·검색·코딩 세션. API 키를 만들어도 결제 활성화 전에는 402가 납니다.",
+      "why": "유럽산 모델과 Vibe 코딩 에이전트를 무료로 맛볼 수 있습니다. 다만 API 자동화에 쓰려면 유료 전환이 필요합니다.",
+      "needs": [
+        "이메일 계정"
+      ],
+      "card": false,
+      "phone": false,
+      "difficulty": "보통",
+      "access": "즉시",
+      "url": "https://chat.mistral.ai/",
+      "docs": "https://docs.mistral.ai/admin/billing-usage/usage-limits/",
+      "steps": [
+        "chat.mistral.ai 가입",
+        "Free 모드로 Vibe 채팅·코딩",
+        "API가 필요하면 결제 활성화"
+      ],
+      "note": "Free 모드에서 만든 API 키는 결제 활성화 전까지 모델 호출이 실패합니다(HTTP 402).",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "qwen-chat",
+      "name": "Qwen Chat",
+      "en": "Qwen Chat",
+      "provider": "Alibaba Qwen",
+      "cat": "app",
+      "tone": "free",
+      "badge": "무료 채팅 · 일일 한도",
+      "limit": "Free — Qwen4·Qwen3.8 Max 등 최신 모델을 일일 한도 안에서 무료 사용. 이미지·문서 첨부 지원.",
+      "why": "한국어·중국어 문서 처리와 이미지 이해가 좋고, 웹에서 바로 무료로 쓸 수 있습니다. Qwen API 무료 한도를 쓰기 전에 맛보기로 좋습니다.",
+      "needs": [
+        "Alibaba·이메일 계정"
+      ],
+      "card": false,
+      "phone": false,
+      "difficulty": "쉬움",
+      "access": "즉시",
+      "url": "https://chat.qwen.ai/",
+      "docs": "",
+      "steps": [
+        "chat.qwen.ai 접속",
+        "계정 로그인",
+        "모델 선택 후 질문·문서 첨부"
+      ],
+      "note": "무료 한도는 모델·시기에 따라 달라집니다. API로 쓰려면 Model Studio 무료 한도 항목을 보세요.",
+      "checked": "2026-12-05"
+    }
+  ]
+};

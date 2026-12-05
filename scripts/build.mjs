@@ -9,13 +9,16 @@ const out = join(root, 'dist');
 // 1) agents-catalog.json → agents-catalog.js 사본을 먼저 맞춘다 (카탈로그가 원본)
 execFileSync(process.execPath, [join(root, 'scripts', 'catalog.mjs')], { stdio: 'inherit' });
 
+// 1-1) free-tier-catalog.json → 브라우저 사본 + Functions 사본
+execFileSync(process.execPath, [join(root, 'scripts', 'free-tiers.mjs')], { stdio: 'inherit' });
+
 // 2) studio/style.css → studio/style-scoped.css (스튜디오 CSS를 #studioRoot 아래로 가둔다)
 execFileSync(process.execPath, [join(root, 'scripts', 'scope-css.mjs')], { stdio: 'inherit' });
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 
-const files = ['index.html', 'app.css', 'app.js', 'build.js', 'mode.js', 'theme.js', 'agents-catalog.json', 'agents-catalog.js', 'README.md'];
+const files = ['index.html', 'app.css', 'app.js', 'build.js', 'mode.js', 'theme.js', 'agents-catalog.json', 'agents-catalog.js', 'free-tier-catalog.json', 'free-tier-catalog.js', 'README.md'];
 for (const f of files) {
   if (!existsSync(join(root, f))) throw new Error('missing ' + f);
   cpSync(join(root, f), join(out, f));
@@ -55,6 +58,12 @@ const headers = [
   '',
   '/agents-catalog.json',
   '  Cache-Control: public, max-age=300',
+  '',
+  '/free-tier-catalog.json',
+  '  Cache-Control: public, max-age=300',
+  '',
+  '/api/*',
+  '  Cache-Control: no-store',
   ''
 ].join('\n');
 writeFileSync(join(out, '_headers'), headers);

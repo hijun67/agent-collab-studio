@@ -47,7 +47,7 @@
           <div class="brand-line">
             <h1>Agent Collab Studio</h1>
             <span class="brand-badge" id="brandBadge">3-에이전트 협업</span>
-            <span class="brand-ver" id="brandVer" title="Agent Collab Studio 버전">v3.4.0</span>
+            <span class="brand-ver" id="brandVer" title="Agent Collab Studio 버전">v3.5.0</span>
           </div>
           <p id="missionSub">피클이 이끄는 리드 · 서브 협업 콘솔</p>
         </div>
@@ -57,6 +57,9 @@
         <button type="button" class="ctl ctl-guide" id="btnGuide" title="에이전트 종류 · 무료 버전 가이드" aria-label="에이전트 종류 · 무료 버전 가이드 열기">
           <svg viewBox="0 0 24 24" class="ico"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M9.2 12.6h.01M14.8 12.6h.01"/><path d="M12 4.6v3.4M8.4 19v2M15.6 19v2"/><path d="M10.6 15.4h2.8"/></svg>
           <span class="ctl-txt">무료 에이전트 가이드</span>
+        </button>
+        <button type="button" class="ctl ctl-freetier" id="btnFreeTier" title="무료 한도가 있는 AI 서비스를 모아 보고 가입을 신청합니다" aria-label="무료 한도 AI 추천 열기">
+          <span class="ft-emoji" aria-hidden="true">🎁</span><span class="ft-lbl">무료 한도</span>
         </button>
         <button type="button" class="ctl ctl-ai is-checking" id="btnAi" title="AI 설정 — 협업 턴을 실제 AI가 생성합니다" aria-label="AI 설정">
           <span class="ai-dot is-checking" id="aiDot" aria-hidden="true"></span>
@@ -785,6 +788,30 @@
   </section>
 </div>
 
+<!-- ══════════ FREE TIER PICKS · SIGNUP DRAWER ══════════ -->
+<div class="overlay overlay-right" id="freeTierOverlay" hidden>
+  <section class="drawer drawer-free" role="dialog" aria-modal="true" aria-labelledby="freeTierTitle">
+    <div class="drawer-head">
+      <div>
+        <span class="eyebrow">FREE TIER PICKS · SIGNUP</span>
+        <h2 id="freeTierTitle">🎁 무료 한도 AI 추천</h2>
+      </div>
+      <button type="button" class="iconbtn" id="btnCloseFreeTier" aria-label="닫기">
+        <svg viewBox="0 0 24 24" class="ico"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <p class="drawer-note">무료 API 키·무료 크레딧·무료 플랜이 <b>지금도 남아 있는</b> AI 서비스만 모았습니다. 기준 <span id="ftBasisDate">2026년 12월</span> · <span id="ftCount">0</span>곳. 카드의 <b>신청</b>을 누르면 신청이 접수되고 피클이 가입을 진행해 결과를 알려드려요. 카드·전화 인증이 필요한 곳은 진행 전에 먼저 확인을 받습니다.</p>
+    <div class="ft-mine" id="ftMine" aria-live="polite"></div>
+    <div class="ft-toolbar">
+      <div class="guide-filters ft-filters" id="ftFilters" role="tablist" aria-label="무료 한도 서비스 필터"></div>
+      <label class="ft-search"><span aria-hidden="true">🔎</span><input id="ftSearch" type="search" placeholder="서비스 · 제공자 검색" aria-label="무료 한도 서비스 검색" autocomplete="off" /></label>
+    </div>
+    <div class="drawer-body ft-body">
+      <div id="ftList" class="ft-list" aria-live="polite"></div>
+    </div>
+  </section>
+</div>
+
 <div class="toast" id="toast" hidden><span id="toastText"></span></div>
 
 <!-- ══════════ AI SETTINGS · BYOK (🤖 에이전트 협업) ══════════ -->
@@ -995,6 +1022,7 @@
 <script src="theme.js"></script>
 <script src="mode.js"></script>
 <script src="agents-catalog.js"></script>
+<script src="free-tier-catalog.js"></script>
 <script src="build.js"></script>
 <script src="app.js"></script>
 </body>

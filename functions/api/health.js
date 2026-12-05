@@ -2,6 +2,7 @@
 import { MAIN_CATEGORY_IDS } from "./feed.js";
 import { providers } from "./auth/_session.js";
 import { PARTNER_TRACKING, trackingFromEnv } from "./_lib.js";
+import { FREE_TIER_CATALOG } from "./_freeTiers.js";
 
 export async function onRequest(context) {
   const env = (context && context.env) || {};
@@ -9,7 +10,7 @@ export async function onRequest(context) {
   const data = {
     ok: true,
     service: "agent-collab-studio",
-    version: "3.4.0",
+    version: "3.5.0",
     modes: ["agent", "studio"],
     time: new Date().toISOString(),
     features: {
@@ -76,6 +77,11 @@ export async function onRequest(context) {
       channelAccounts: true,
       auth: true,
       oauth: providers(env),
+      freeTierPicks: true,
+      freeTierCatalogVersion: FREE_TIER_CATALOG.version,
+      freeTierServices: FREE_TIER_CATALOG.services.length,
+      signupRequests: true,
+      signupAdmin: Boolean(env.SIGNUP_ADMIN_TOKEN),
     },
   };
   return new Response(JSON.stringify(data), {

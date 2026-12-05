@@ -1,4 +1,4 @@
-/* Agent Collab Studio v3.4.0 — 무료 에이전트 카탈로그 검증 (의존성 없음)
+/* Agent Collab Studio v3.5.0 — 무료 에이전트 카탈로그 검증 (의존성 없음)
  *
  *   실행: node --test tests/
  *
@@ -26,8 +26,8 @@ const byId = Object.fromEntries(catalog.tools.map((t) => [t.id, t]));
 const CATS = ["assistant", "coding", "browser", "local"];
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
 
-test("카탈로그 — v3.4.0 · 2026-12-05 · 62종(팀 투입 58종)", () => {
-  assert.equal(catalog.version, "3.4.0");
+test("카탈로그 — v3.5.0 · 2026-12-05 · 62종(팀 투입 58종)", () => {
+  assert.equal(catalog.version, "3.5.0");
   assert.equal(catalog.updated, "2026-12-05");
   assert.equal(catalog.tools.length, 62);
   assert.equal(catalog.tools.filter((t) => t.injectable).length, 58);
