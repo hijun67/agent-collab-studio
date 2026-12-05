@@ -9,7 +9,7 @@ export async function onRequest(context) {
   const data = {
     ok: true,
     service: "agent-collab-studio",
-    version: "3.3.0",
+    version: "3.4.0",
     modes: ["agent", "studio"],
     time: new Date().toISOString(),
     features: {

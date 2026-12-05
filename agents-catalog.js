@@ -1,8 +1,8 @@
 /* 자동 생성 파일 — 원본은 agents-catalog.json 입니다. 직접 고치지 마세요. */
 window.ACS_CATALOG = {
-  "version": "3.3.0",
-  "updated": "2026-12-04",
-  "note": "무료 에이전트 가이드(GUIDE) 57개 항목과 팀 투입 역할 정의. 일일 스캔은 tools 배열에 항목을 추가하고 injectable·role을 지정하면 된다. status(tone·label·note)가 있으면 카드에 상태 띠로 표시된다.",
+  "version": "3.4.0",
+  "updated": "2026-12-05",
+  "note": "무료 에이전트 가이드(GUIDE) 62개 항목과 팀 투입 역할 정의. 일일 스캔은 tools 배열에 항목을 추가하고 injectable·role을 지정하면 된다. status(tone·label·note)가 있으면 카드에 상태 띠로 표시된다.",
   "roles": [
     {
       "id": "lead",
@@ -200,7 +200,7 @@ window.ACS_CATALOG = {
       "free": "partial",
       "badge": "부분 무료",
       "one": "코드를 읽고 고치고 테스트까지 돌리는 코딩 에이전트. 2026-12월부터 무료 플랜에서도 데스크톱 앱에서 GPT-6 Luna로 쓸 수 있다.",
-      "scope": "ChatGPT Free($0)·Go($8)에 코덱스가 포함 — GPT-6 Luna를 Standard 속도로 데스크톱 앱에서(순차 적용 중, 메시지 수는 비공개) · Plus($20)부터 웹·CLI·IDE 확장·iOS와 클라우드 작업·GitHub 자동 코드 리뷰·Slack, GPT-6.1 Sol·GPT-6 Luna · Plus·Standard Business 기준 5시간당 로컬 메시지 GPT-6.2 Sol 17~180 · GPT-6.1 Sol 15~160 · GPT-6 Luna 350~3,000(주간 한도 별도, 클라우드 작업은 더 소모) · 2026-12월부터 Plus·Pro·Business는 ChatGPT Work와 코덱스가 토큰으로 잰 사용량 한도를 공유(Instant 채팅은 제외) — 설정 → 사용량에서 합산 잔량과 다음 리셋 시각 확인, Free·Go는 해당 없음 · 한도가 차면 기다리거나 크레딧 구매, API 키 세션은 API 요금 별도 · 크레딧은 100만 토큰당 GPT-6.2 Astra 200/10/1,000 · GPT-6.2 Sol 50/2.5/250 · GPT-6 Luna 2.5/0.25/12.5(입력/캐시 입력/출력) · 2026-12-02 **Codex CLI 0.173.0**: 동기 실행 명령·MCP 도구 훅에 `onFailure: block`을 걸면 `PreToolUse` 검사가 실패·타임아웃·비정상 출력을 내도 도구를 실행하지 않고 막음(기본은 이전처럼 통과) · MCP 연결을 기본으로 공유하고 `initialize`를 첫 요청으로 요구하는 옛 로컬 서버 지원 · 관리자는 `requirements.toml`·MDM 정책의 `features.daemon_updates = false`로 데몬 자동 업데이트를 예약·수동 모두 차단",
+      "scope": "ChatGPT Free($0)·Go($8)에 코덱스가 포함 — GPT-6 Luna를 Standard 속도로 데스크톱 앱에서(순차 적용 중, 메시지 수는 비공개) · Plus($20)부터 웹·CLI·IDE 확장·iOS와 클라우드 작업·GitHub 자동 코드 리뷰·Slack, GPT-6.1 Sol·GPT-6 Luna · Plus·Standard Business 기준 5시간당 로컬 메시지 GPT-6.2 Sol 17~180 · GPT-6.1 Sol 15~160 · GPT-6 Luna 350~3,000(주간 한도 별도, 클라우드 작업은 더 소모) · 2026-12월부터 Plus·Pro·Business는 ChatGPT Work와 코덱스가 토큰으로 잰 사용량 한도를 공유(Instant 채팅은 제외) — 설정 → 사용량에서 합산 잔량과 다음 리셋 시각 확인, Free·Go는 해당 없음 · 한도가 차면 기다리거나 크레딧 구매, API 키 세션은 API 요금 별도 · 크레딧은 100만 토큰당 GPT-6.2 Astra 200/10/1,000 · GPT-6.2 Sol 50/2.5/250 · GPT-6 Luna 2.5/0.25/12.5(입력/캐시 입력/출력) · 2026-12-02 **Codex CLI 0.173.0**: 동기 실행 명령·MCP 도구 훅에 `onFailure: block`을 걸면 `PreToolUse` 검사가 실패·타임아웃·비정상 출력을 내도 도구를 실행하지 않고 막음(기본은 이전처럼 통과) · MCP 연결을 기본으로 공유하고 `initialize`를 첫 요청으로 요구하는 옛 로컬 서버 지원 · 관리자는 `requirements.toml`·MDM 정책의 `features.daemon_updates = false`로 데몬 자동 업데이트를 예약·수동 모두 차단 · 2026-12-04 **Codex CLI 0.174.0**: `codex --cloud`로 터미널에서 Cloud 채팅을 시작하고 `codex resume --cloud`로 다시 열기(`--env`로 환경 선택, 프로젝트별 선택 기억) · 와이드 터미널에서 `features.tui_workspace`를 켜면 Agent Command Center가 로컬·Cloud 작업을 한 목록으로 대화 옆에 붙고 크기 조절 · `/diff`를 채팅 옆에서 보고 파일 인용 시 인용한 줄 전체를 강조, 지원 터미널은 로컬 Markdown 이미지도 미리보기 · `/config`의 Sessions에서 추론 요약을 Auto·Concise·Detailed·None 중 선택 · 터미널 로그인에서 Google Cloud Vertex AI·사용자 게이트웨이 안내가 기본 제공되고 HTTPS 게이트웨이는 `/models`로 모델 목록을 채움 · `/status`가 사용량·레이트리밋·확인된 권한을 탭 리포트로 보여주고 항목별 복사 지원 · 읽기 전용 채팅 제한이 재개할 때도 유지되고 심볼릭 링크·정션 경유 경로도 Linux·Windows 샌드박스가 막으며, 원격 플러그인은 서명·다이제스트를 검증한 뒤 설치, 의존 ripgrep 16.0.0",
       "mission": {
         "title": "코덱스 무료판으로 4컷 생성기 버그 3건 수정",
         "goal": "1주 안에 4컷 생성기의 이미지 저장·중복 클릭·모바일 레이아웃 문제 3건을 고쳐 다시 배포한다",
@@ -223,7 +223,7 @@ window.ACS_CATALOG = {
       "free": "partial",
       "badge": "주간 무료 할당량",
       "one": "편집기 안에서 계획·실행·검증을 나눠 돌리는 구글의 에이전트 IDE·CLI. 2026-11-30부로 무료 플랜 모델은 Gemini 4 Hydrogen 한 종만 남았다.",
-      "scope": "무료 플랜(개인 구글 계정)에 주간으로 다시 차는 기준 할당량 + 주간 한도, 할당량은 프롬프트 수가 아니라 에이전트가 한 일의 양으로 계산 · 2026-11-30부로 Free·AI Plus에서 Claude Sonnet/Opus 4.6 · GPT-OSS-120b · Gemini 4 Argon · Gemini 3.8 Flash 제거, 기본 모델 Gemini 4 Hydrogen만 남음(계획·실행 모두 Hydrogen) · 무료 플랜에도 CLI(`agy`)·예약 작업·서브에이전트·병렬 백그라운드 에이전트·브라우저 사용이 포함되고 탭 자동완성은 무제한 · 모델 선택기에서 주간·5시간 남은 한도를 보고, 무료는 한도를 더 사거나 BYOK·내 엔드포인트를 붙일 수 없음 · 워크스페이스(회사) 계정은 별도 제한 · 2026-11-26 공개된 이슈(antigravity-cli #1890)에서 `agy` 1.5.17의 `--agent`(커스텀 에이전트)가 같은 토큰에 주간·5시간 쿼터를 정확히 4.00배 소모하는 것으로 측정됐고, 저장소 협력자가 \"의도된 동작\"이라고 답변 — 기본 에이전트(`agy acp`)는 예전과 같은 비율 · 2026-12-01 앱 2.37.0: 모델 선택기가 현재 플랜에 없는 모델을 업그레이드 안내 아래로 묶고 하단에 현재 플랜·업그레이드 버튼 표시, View Usage에서 남은 할당량이 20% 이하이면 강조 · 12-01 공식 모델 문서 기준 Gemini 4 Argon·3.8 Flash는 Gemini Enterprise에만 남고 소비자 플랜(Free·Plus·Pro·Ultra)에서는 빠졌으며, Claude는 Opus 5.5·Sonnet 5.5로 바뀌어 유료 Pro·Ultra 전용 · 12-01 구글 계정 Gemini 할당량이 다시 리셋됨(규모는 비공개, 5월 이후 18번째 예고 없는 리셋) · 2026-12-02~03 **CLI 1.5.22·1.5.23**: `agy acp`가 ACP `session/fork`를 지원해 대화를 기록 재생 없이 새 세션으로 분기, `agy usage`·`agy usage --json`로 대화를 열지 않고 계정 쿼터 확인, `edit_file`이 겹치지 않는 여러 편집을 한 번에 원자 적용, 터미널 배경에 맞춰 밝/어두 테마 자동 전환, `agy plugin validate`가 Agent Plugins 1.1.0 매니페스트 검사, `--remote-agent` 세션에서 `!` bash 모드",
+      "scope": "무료 플랜(개인 구글 계정)에 주간으로 다시 차는 기준 할당량 + 주간 한도, 할당량은 프롬프트 수가 아니라 에이전트가 한 일의 양으로 계산 · 2026-11-30부로 Free·AI Plus에서 Claude Sonnet/Opus 4.6 · GPT-OSS-120b · Gemini 4 Argon · Gemini 3.8 Flash 제거, 기본 모델 Gemini 4 Hydrogen만 남음(계획·실행 모두 Hydrogen) · 무료 플랜에도 CLI(`agy`)·예약 작업·서브에이전트·병렬 백그라운드 에이전트·브라우저 사용이 포함되고 탭 자동완성은 무제한 · 모델 선택기에서 주간·5시간 남은 한도를 보고, 무료는 한도를 더 사거나 BYOK·내 엔드포인트를 붙일 수 없음 · 워크스페이스(회사) 계정은 별도 제한 · 2026-11-26 공개된 이슈(antigravity-cli #1890)에서 `agy` 1.5.17의 `--agent`(커스텀 에이전트)가 같은 토큰에 주간·5시간 쿼터를 정확히 4.00배 소모하는 것으로 측정됐고, 저장소 협력자가 \"의도된 동작\"이라고 답변 — 기본 에이전트(`agy acp`)는 예전과 같은 비율 · 2026-12-01 앱 2.37.0: 모델 선택기가 현재 플랜에 없는 모델을 업그레이드 안내 아래로 묶고 하단에 현재 플랜·업그레이드 버튼 표시, View Usage에서 남은 할당량이 20% 이하이면 강조 · 12-01 공식 모델 문서 기준 Gemini 4 Argon·3.8 Flash는 Gemini Enterprise에만 남고 소비자 플랜(Free·Plus·Pro·Ultra)에서는 빠졌으며, Claude는 Opus 5.5·Sonnet 5.5로 바뀌어 유료 Pro·Ultra 전용 · 12-01 구글 계정 Gemini 할당량이 다시 리셋됨(규모는 비공개, 5월 이후 18번째 예고 없는 리셋) · 2026-12-02~03 **CLI 1.5.22·1.5.23**: `agy acp`가 ACP `session/fork`를 지원해 대화를 기록 재생 없이 새 세션으로 분기, `agy usage`·`agy usage --json`로 대화를 열지 않고 계정 쿼터 확인, `edit_file`이 겹치지 않는 여러 편집을 한 번에 원자 적용, 터미널 배경에 맞춰 밝/어두 테마 자동 전환, `agy plugin validate`가 Agent Plugins 1.1.0 매니페스트 검사, `--remote-agent` 세션에서 `!` bash 모드 · 2026-12-04 **CLI 1.5.24**: `/theme`로 색 구성표를 즉시 바꾸거나 미리보기, `--remote-agent` 세션에 음성 받아쓰기(`/voice`·`/record`), Rex 터미널에 Kitty 인라인 이미지·24비트 트루컬러 지원(SSH·`/swarm board` 안에서도) · 원격 세션이 슬래시 명령·스킬을 모두 원격 에이전트로 라우팅하고 `/skills`를 원격 워크스페이스·개인·클라우드 플러그인·원격·내장으로 묶어 보여줌 · **보안 수정: default·accept-edits·auto 같은 비엄격 모드에서도 `.env`·`.git`·`.vscode`·`~/.gemini` 민감 경로 보호와 명시적 Ask 규칙·`force_ask` 훅이 우회되지 않게 막음** · 문맥 예산이 찰 때 전역(`~/.gemini`) 항목을 워크스페이스보다 먼저 밀어내고 같은 이름 커스터마이징을 범위별로 격리, 긴 대화를 열고 재개할 때 메모리·반응성 개선",
       "mission": {
         "title": "Antigravity 주간 할당량으로 뉴스 검색 앱 개선",
         "goal": "1주 안에 뉴스 검색 앱에 필터 1개를 추가하고 주간 무료 할당량 안에서 테스트까지 끝낸다",
@@ -297,7 +297,7 @@ window.ACS_CATALOG = {
       "free": "free",
       "badge": "무료 $0 · Grok Build",
       "one": "AI가 처음부터 붙어 있는 코드 에디터. 2026-11-30 \"Cursor\" 이름을 접고 SpaceX의 Grok Build로 통합됐고, 무료 플랜은 그대로 남았다.",
-      "scope": "2026-11-30 Cursor가 Grok Build로 개명(SpaceX가 2026-08 Cursor 인수) — 데스크톱 앱은 \"Grok Build 데스크톱 앱\"이 되고, 터미널 쪽은 Cursor 에이전트 하네스와 서드파티 모델을 품은 Grok Build TUI로 합쳐짐 · 기존 IDE·에이전트 세션·서드파티 모델(Claude·Gemini·GPT·Kimi·DeepSeek·Qwen)은 그대로 동작하고 앱 아이콘도 Cursor 유지 · 무료 Free 플랜 $0 유지(에이전트 사용은 제한적), Plus $8 · Premium $30 · Super $100 · Ultra $200, 요금 페이지는 cursor.com/pricing에서 grok.com/pricing으로 이전 · 2026-12-07부터 Slack·GitHub·Linear·Jira에서 `@Cursor` 대신 `@Build`를 써야 하고, CLI·API에서 `agent`를 부르는 자동화는 고치지 않아도 됨 · 새 Agents Window(오픈 베타)는 화면을 다시 만들어 로딩이 빠르고 메모리를 덜 쓰며 반응이 3배, Projects는 한 에이전트가 여러 에이전트에 큰 일을 나눠 주는 팀 모드(베타), Apps는 만든 앱을 URL로 공개(클라우드 에이전트가 되는 유료 플랜), Agents SDK로 자체 에이전트를 코드로 만듦 · TUI는 `grok` 명령으로 실행하고 `/import-claude`·`/resume-claude`·`/resume-codex`로 Claude Code·Codex 작업을 넘겨받음",
+      "scope": "2026-11-30 Cursor가 Grok Build로 개명(SpaceX가 2026-08 Cursor 인수) — 데스크톱 앱은 \"Grok Build 데스크톱 앱\"이 되고, 터미널 쪽은 Cursor 에이전트 하네스와 서드파티 모델을 품은 Grok Build TUI로 합쳐짐 · 기존 IDE·에이전트 세션·서드파티 모델(Claude·Gemini·GPT·Kimi·DeepSeek·Qwen)은 그대로 동작하고 앱 아이콘도 Cursor 유지 · 무료 Free 플랜 $0 유지(에이전트 사용은 제한적), Plus $8 · Premium $30 · Super $100 · Ultra $200, 요금 페이지는 cursor.com/pricing에서 grok.com/pricing으로 이전 · 2026-12-07부터 Slack·GitHub·Linear·Jira에서 `@Cursor` 대신 `@Build`를 써야 하고, CLI·API에서 `agent`를 부르는 자동화는 고치지 않아도 됨 · 새 Agents Window(오픈 베타)는 화면을 다시 만들어 로딩이 빠르고 메모리를 덜 쓰며 반응이 3배, Projects는 한 에이전트가 여러 에이전트에 큰 일을 나눠 주는 팀 모드(베타), Apps는 만든 앱을 URL로 공개(클라우드 에이전트가 되는 유료 플랜), Agents SDK로 자체 에이전트를 코드로 만듦 · TUI는 `grok` 명령으로 실행하고 `/import-claude`·`/resume-claude`·`/resume-codex`로 Claude Code·Codex 작업을 넘겨받음 · 요금·한도 문서 기준 **Free($0)**는 Grok 일일 사용과 Cursor 코딩 에이전트의 시작 할당량을 주고, **서드파티 모델(Claude·GPT 등)은 Premium($30)부터** 쓸 수 있으며 API 정가로 프리페이드 크레딧에서 차감 · Plus($8)는 Grok Bot 미포함, Premium·Super·Ultra는 Grok·Grok Bot·Cursor가 한 주간 사용량 풀을 공유하고 서드파티 모델은 그 풀에 들어가지 않음(`cursor.com/docs/models-and-pricing`)",
       "mission": {
         "title": "Cursor 무료 티어로 랜딩 페이지 1장 만들기",
         "goal": "1주 안에 랜딩 페이지 1장을 Cursor로 작성하고 모바일 화면까지 확인한다",
@@ -320,7 +320,7 @@ window.ACS_CATALOG = {
       "free": "free",
       "badge": "무료 · 월 50크레딧",
       "one": "스펙을 먼저 쓰게 하는 스펙 주도 개발 에이전트. VS Code 확장·웹·CLI 어디서든 같은 .kiro 설정으로 돈다.",
-      "scope": "월 50크레딧 무료(기간 제한 없음) · 무료는 Auto·Claude Sonnet 4.5·오픈웨이트 모델(DeepSeek 3.2·MiniMax M2.5·GLM-5·Qwen3 Coder Next)만 · 2026-11-20 VS Code 확장 정식 출시(모든 플랜 포함, VS Code 1.147+, 같은 `.kiro` 폴더의 스펙·스티어링·스킬·훅·MCP를 그대로 읽고 씀) · Kiro Web 클라우드 세션과 여러 세션·예약·서브에이전트를 묶는 오픈소스 Kiro Crew, CLI·모바일 앱 · 크레딧은 IDE·CLI·웹·모바일에서 똑같이 차감되고 추가 크레딧은 $0.04 · 첫 Pro 업그레이드 때 그달 무료 + 500 체험 크레딧(12개월) · 2026-11-30 AWS re:Invent에서 **공유 Kiro Crew**(Kiro Crew 0.14.0) 공개 — 한 팀이 같은 기억·스킬·스케줄·웹훅·연결 도구와 권한을 쓰는 크루 하나를 함께 씀. 한 사람이 고친 내용이 모두의 스킬이 되고, 요청·수정·승인마다 누가 했는지 기록됨 · 크루마다 자체 신원(Crew API 키)·권한·추론 예산·좌석을 갖고 비용이 개인 할당량과 분리되며, AWS 콘솔 → Kiro → Shared Crew에서 만들고 팀원은 Kiro 로그인으로 데스크톱 앱에서 SSH 설정 없이 접속 · 크루 소프트웨어는 오픈소스 무료, AI 사용량만 크레딧 과금(무료 50 · Pro $20/1,000 · Pro+ $40/2,000 · Pro Max $100/5,000 · Power $200/10,000, 추가 크레딧 $0.04) — 개인 크루와 개인 대화는 공유 크루와 분리 · 2026-12-01 **Amazon Ergo 프리뷰**가 Pro·Pro+·Pro Max·Power와 엔터프라이즈에만 순차 개방(1M 문맥·크레딧 1.2배·미국 리전에서만 추론), 같은 날 **Kiro reviewer(프리뷰)**도 유료 플랜 전용(Claude Sonnet 5.5 고정)이라 무료 50크레딧으로는 둘 다 쓸 수 없음 · 2026-12-01~02 AWS 공지 보강: **Kiro 기억이 클라이언트·기기를 넘어 따라감**(다른 PC·브라우저·폰·Kiro Crew에서 이어서 시작), Claude Code·Codex에서 쌓은 기억 가져오기와 개인 Kiro 기억 내보내기 지원 — 공유 크루 기억과는 분리 · 공유 크루는 AWS IAM Identity Center로 팀원이 각자 로그인하지만 세션은 하나의 OS 계정으로 돌아 이번 릴리스에는 사람별 권한이 없음(파일·저장소·도구·자격증명과 모든 세션을 공유, 누구나 승인·중단 가능) → 전용 머신·서비스 계정으로 시험할 것 · Kiro Crew는 Claude Code·Codex를 실험적 백엔드로도 받음",
+      "scope": "월 50크레딧 무료(기간 제한 없음) · 무료는 Auto·Claude Sonnet 4.5·오픈웨이트 모델(DeepSeek 3.2·MiniMax M2.5·GLM-5·Qwen3 Coder Next)만 · 2026-11-20 VS Code 확장 정식 출시(모든 플랜 포함, VS Code 1.147+, 같은 `.kiro` 폴더의 스펙·스티어링·스킬·훅·MCP를 그대로 읽고 씀) · Kiro Web 클라우드 세션과 여러 세션·예약·서브에이전트를 묶는 오픈소스 Kiro Crew, CLI·모바일 앱 · 크레딧은 IDE·CLI·웹·모바일에서 똑같이 차감되고 추가 크레딧은 $0.04 · 첫 Pro 업그레이드 때 그달 무료 + 500 체험 크레딧(12개월) · 2026-11-30 AWS re:Invent에서 **공유 Kiro Crew**(Kiro Crew 0.14.0) 공개 — 한 팀이 같은 기억·스킬·스케줄·웹훅·연결 도구와 권한을 쓰는 크루 하나를 함께 씀. 한 사람이 고친 내용이 모두의 스킬이 되고, 요청·수정·승인마다 누가 했는지 기록됨 · 크루마다 자체 신원(Crew API 키)·권한·추론 예산·좌석을 갖고 비용이 개인 할당량과 분리되며, AWS 콘솔 → Kiro → Shared Crew에서 만들고 팀원은 Kiro 로그인으로 데스크톱 앱에서 SSH 설정 없이 접속 · 크루 소프트웨어는 오픈소스 무료, AI 사용량만 크레딧 과금(무료 50 · Pro $20/1,000 · Pro+ $40/2,000 · Pro Max $100/5,000 · Power $200/10,000, 추가 크레딧 $0.04) — 개인 크루와 개인 대화는 공유 크루와 분리 · 2026-12-01 **Amazon Ergo 프리뷰**가 Pro·Pro+·Pro Max·Power와 엔터프라이즈에만 순차 개방(1M 문맥·크레딧 1.2배·미국 리전에서만 추론), 같은 날 **Kiro reviewer(프리뷰)**도 유료 플랜 전용(Claude Sonnet 5.5 고정)이라 무료 50크레딧으로는 둘 다 쓸 수 없음 · 2026-12-01~02 AWS 공지 보강: **Kiro 기억이 클라이언트·기기를 넘어 따라감**(다른 PC·브라우저·폰·Kiro Crew에서 이어서 시작), Claude Code·Codex에서 쌓은 기억 가져오기와 개인 Kiro 기억 내보내기 지원 — 공유 크루 기억과는 분리 · 공유 크루는 AWS IAM Identity Center로 팀원이 각자 로그인하지만 세션은 하나의 OS 계정으로 돌아 이번 릴리스에는 사람별 권한이 없음(파일·저장소·도구·자격증명과 모든 세션을 공유, 누구나 승인·중단 가능) → 전용 머신·서비스 계정으로 시험할 것 · Kiro Crew는 Claude Code·Codex를 실험적 백엔드로도 받음 · 2026-12-02·04 보안 보강: Workspace Trust 보호를 강화하고 설치·빌드가 만든 파일을 `#File`·`#Folder` 목록에서 빼며, 설치 링크가 검토할 수 없을 만큼 크면 거부 · **클라우드 세션과 클라우드 설정은 HTTPS Kiro 주소로만 연결**하도록 제한",
       "mission": {
         "title": "Kiro 월 50크레딧으로 스펙 문서 3장 작성",
         "goal": "이번 달 안에 다음 기능 스펙 문서 3장을 Kiro로 작성하고 크레딧 50개 안에서 끝낸다",
@@ -343,7 +343,7 @@ window.ACS_CATALOG = {
       "free": "free",
       "badge": "오픈소스 MIT",
       "one": "터미널에서 돌리는 오픈소스 코딩 에이전트. v2.4.0은 내 브라우저 로그인을 그대로 물려받고, v2.4.3은 예약·이벤트 자동화를 데스크톱 화면에서 관리한다.",
-      "scope": "MIT 오픈소스 무료 · 계정 없이 무료 모델, 로컬 모델·다른 구독 연동 · v2.4.0 내장 데스크톱 브라우저가 Chrome·Edge·Firefox·Safari의 로그인·히스토리를 가져와 내가 열어 둔 탭을 그대로 읽고 조작(프로필 유지, 크로미움 확장 설치) · /automation으로 타이머·크론·MCP 이벤트에 프롬프트·스크립트·셸 명령 실행 · 로그인·2FA·결제는 사용자에게 넘김 · 2026-11-26 공지로 Hy4 Flash 모델이 그 주말까지 OpenCode 전용 무료(하루 10T tokens 처리량)로 제공 · 2026-11-29 v2.4.3 Automations 화면(사이드바·Home)에서 서버별 예약·이벤트 자동화의 대상 세션을 보고 일시정지·재개·삭제, 테마 11종 추가와 기존 35종 WCAG 2.2 대비 보정, 코드블록·터미널 기본 폰트 OpenMono · 2026-12-03 **v2.4.4**: 플러그인의 `session.http.request` 훅이 `event.response`로 모델 HTTP 요청을 직접 응답(맞춤 게이트웨이·모의·요청 가로채기), 설정 창을 별도 창으로 분리해 창 사이를 실시간 동기, 5색 스와치·미리보기가 있는 테마 선택, 세션 ID를 명령 팔레트에 붙여 다른 서버의 세션으로 바로 이동·`opencode://session/` 딥링크",
+      "scope": "MIT 오픈소스 무료 · 계정 없이 무료 모델, 로컬 모델·다른 구독 연동 · v2.4.0 내장 데스크톱 브라우저가 Chrome·Edge·Firefox·Safari의 로그인·히스토리를 가져와 내가 열어 둔 탭을 그대로 읽고 조작(프로필 유지, 크로미움 확장 설치) · /automation으로 타이머·크론·MCP 이벤트에 프롬프트·스크립트·셸 명령 실행 · 로그인·2FA·결제는 사용자에게 넘김 · 2026-11-26 공지로 Hy4 Flash 모델이 그 주말까지 OpenCode 전용 무료(하루 10T tokens 처리량)로 제공 · 2026-11-29 v2.4.3 Automations 화면(사이드바·Home)에서 서버별 예약·이벤트 자동화의 대상 세션을 보고 일시정지·재개·삭제, 테마 11종 추가와 기존 35종 WCAG 2.2 대비 보정, 코드블록·터미널 기본 폰트 OpenMono · 2026-12-03 **v2.4.4**: 플러그인의 `session.http.request` 훅이 `event.response`로 모델 HTTP 요청을 직접 응답(맞춤 게이트웨이·모의·요청 가로채기), 설정 창을 별도 창으로 분리해 창 사이를 실시간 동기, 5색 스와치·미리보기가 있는 테마 선택, 세션 ID를 명령 팔레트에 붙여 다른 서버의 세션으로 바로 이동·`opencode://session/` 딥링크 · 2026-12-04 **v2.4.5** 핫픽스(설정이 바뀌면 TUI 텍스트영역 키바인딩을 재시작 없이 즉시 반영) · v2.4.4 추가분: 모델 선택기에 **Free 섹션**과 OpenCode 계정 전환기·Go 사용량 미터·로그인 우선 연결 흐름, 관리 정책 `experimental.tool.auto`·`experimental.permission.save`(셸 거부 정책이 켜져 있으면 해석할 수 없는 명령은 확인 요구), `models.dev` 권장 API를 기본 사용(기존 `recommended_api` 플래그 제거), `opencode machine update`로 원격 워커 업데이트, 버전이 붙은 MCP 스킬은 기본으로 묻지 않고 실행",
       "mission": {
         "title": "OpenCode + Browse로 버그 2건 고치고 화면 확인",
         "goal": "1주 안에 OpenCode로 저장소 버그 2건을 고치고 OpenCode Browse로 로그인된 화면을 직접 확인해 배포한다",
@@ -1458,6 +1458,121 @@ window.ACS_CATALOG = {
       "limit": "Flint 1.1만 무료",
       "role": "research",
       "source": "https://vercel.com/changelog/flint-v1-1-now-available-on-ai-gateway-for-free"
+    },
+    {
+      "id": "orca",
+      "cat": "local",
+      "name": "Orca",
+      "en": "Stably AI · 에이전트 IDE",
+      "free": "free",
+      "badge": "오픈소스 MIT · 내 구독",
+      "one": "내 Claude Code·Codex 구독 그대로 30여 CLI 에이전트를 한 화면에서 부대처럼 굴리는 에이전트 IDE. 폰과 Slack에서 시키고 결과는 테스트된 PR로 받는다.",
+      "scope": "**MIT**(저장소 stablyai/orca 156,446★, 2026-03-17 생성, YC 지원) — 데스크톱·모바일·원격 런타임에서 **이미 쓰는 CLI 에이전트**를 그대로 돌림: Claude Code·Codex·Grok·Cursor·GitHub Copilot·OpenCode·Gemini·Antigravity·Pi·Goose·Cline·Devin·Kiro·Qwen Code·Amp·Continue·Mistral Vibe·Rovo Dev 등 30여 종(터미널에서 도는 것이면 무엇이든) · **Orca Bots** — Slack·Linear·GitHub에서 봇에게 버그 수정을 시키면 내 컴퓨터의 Claude Code·Codex로 일해 테스트된 PR로 돌아오고, 결정이 필요하면 Orca 탭에서 기다림 · **병렬 워크트리**로 여러 에이전트를 격리해 동시에 돌리고, 큰 일은 한 에이전트가 작업자 에이전트를 나눠 띄워 결과를 모음 · **어디서나**: 로컬 데스크톱, SSH 대상, `orca serve`로 띄운 Remote Orca Server(노트북이 잠들어도 계속), 워크스페이스마다 새로 뜨는 클라우드 VM(내 클라우드 계정) · **모바일 앱(베타, iOS App Store·Google Play·APK)**은 페어링 코드로 붙여 에이전트 상태·스크롤백을 보고 바로 답장하며, 세션은 데스크톱/서버가 소유 · 채팅 UI와 원시 CLI를 오가도 문맥이 유지되고, 바뀐 줄에 메모를 달아 에이전트에게 되돌려줌 · Git 통합(커밋 메시지·PR 초안, 실패한 체크·리뷰 코멘트를 에이전트에 전달) · 도구 자체는 MIT 무료이고 **에이전트 사용량은 이미 가진 구독 플랜에서 나감**(Slack·GitHub·Linear 봇과 Relay 페어링은 Orca 계정 로그인 필요, 채팅·예약·Google 연동은 로그인 없이 동작)",
+      "mission": {
+        "title": "Orca로 내 구독 에이전트 3대 굴리기",
+        "goal": "2주 안에 Orca에 Claude Code·Codex·OpenCode를 붙여 저장소 이슈 3건을 병렬로 처리하고 폰에서 승인한다",
+        "context": "무료 오픈소스 · 기존 구독 사용, 평일 저녁 1시간, 추가 비용 0원"
+      },
+      "agentId": "orca",
+      "injectable": true,
+      "self": false,
+      "initial": "Oc",
+      "color": "#fbbf24",
+      "limit": "내 구독 · 도구 무료",
+      "role": "local",
+      "source": "https://github.com/stablyai/orca"
+    },
+    {
+      "id": "openworker",
+      "cat": "assistant",
+      "name": "OpenWorker",
+      "en": "andrewyng · 데스크톱 동료",
+      "free": "partial",
+      "badge": "오픈소스 MIT · 데스크톱 베타",
+      "one": "앤드류 응 팀이 만든 로컬 우선 데스크톱 에이전트. 내 PC에서 조사·문서·코드 리뷰를 하고, 같은 에이전트 루프를 SDK로 꺼내 내 앱에 붙일 수 있다.",
+      "scope": "**MIT**(저장소 andrewyng/openworker 20,402★, 2026-07-20 생성) — **OpenWorker Desktop App**(오픈 베타, v0.3.0): macOS 12+ 애플 실리콘은 서명·공증·자동 업데이트, Windows 10·11 x64는 서명 전이라 SmartScreen 경고 · **로컬 우선**: 에이전트 루프·대화·커넥터 토큰·모델 키가 모두 내 PC의 비밀 보관소에 있고 클라우드는 커넥터 OAuth 중계 한 조각뿐 — 로그인 없이 직접 만든 자격증명으로도 사용 · 모델은 OpenAI·Anthropic·Gemini·OpenRouter 등 내 키 또는 Ollama·LM Studio·llama.cpp·vLLM 로컬 · 25개 이상 커넥터(GitHub·Slack·메일·캘린더 등)로 조사·문서·스프레드시트·보안 리뷰·PR 작업, 아침 브리핑·주간 보고 같은 반복 작업을 예약하고 기록을 남김 · 명령은 **NVIDIA OpenShell 샌드박스**(v0.3.0에서 통합 — 허용한 파일·웹사이트만)나 플랫폼 샌드박스에서 실행하고 파괴적 작업은 승인 카드로 확인 · **Harness SDK**: `npm install @openworkerai/harness-sdk`(TypeScript·Node 20+, 네이티브 런타임 0.1.0-beta.3) 또는 Rust 엔진을 앱에 내장 — 서브에이전트·팀·durable 세션·재시작 복구·가드레일/훅·관측(Langfuse·토큰 사용량)을 SDK가 맡고 UI·인증은 내 앱이 소유 · 데스크톱 앱은 Python 엔진(aisuite 기반), SDK는 별도 Rust 엔진 · 앱·SDK는 무료지만 모델 사용료는 내 키·내 GPU에서 나감 → 부분 무료",
+      "mission": {
+        "title": "OpenWorker로 아침 브리핑 자동화",
+        "goal": "1주 안에 OpenWorker 데스크톱에 Ollama 로컬 모델을 붙여 매일 아침 메일·일정 브리핑을 만들고 승인 흐름을 확인한다",
+        "context": "무료 오픈소스 · 로컬 모델 우선, 주말 2시간, 추가 비용 0원"
+      },
+      "agentId": "openworker",
+      "injectable": true,
+      "self": false,
+      "initial": "Ow",
+      "color": "#60a5fa",
+      "limit": "앱 무료 · 모델 별도",
+      "role": "exec",
+      "source": "https://github.com/andrewyng/openworker"
+    },
+    {
+      "id": "soduwork",
+      "cat": "local",
+      "name": "SoduWork",
+      "en": "MIT · 팀 승인 워크스페이스",
+      "free": "partial",
+      "badge": "오픈소스 MIT · 공개 베타",
+      "one": "\"다 되었다\"를 먼저 정하고 일을 맡기는 팀 워크스페이스. 여러 CLI 하네스를 섞어 실행하고 다른 모델이 검토한 뒤 사람이 서명한다.",
+      "scope": "**MIT**(저장소 mdiri-ai/SoduWork 9,959★, 2026-10-29 생성, 2026-12-04 공개 베타) — 요청 하나에 **목표·입력·인수 조건(acceptance criteria)**을 먼저 적고, AI가 조건을 다듬어 나·동료·에이전트 중에게 배정 · **7개 하네스**를 한 워크스페이스에서 섞어 씀: Pi(내장)·OpenCode(네이티브)·DeepSeek Harness·Qwen Code·Kimi Code·Codex Harness(ACP)·Codex(내 OpenAI 계정) — 대화 중간에 하네스를 바꿔도 기록과 작업 폴더가 이어짐 · 일이 끝나면 **다른 모델이 인수 조건을 하나씩 검토**하고 실패하면 이유와 함께 되돌려보내며, 마지막은 요청한 사람이 서명 · 작업 방법이 통하면 채팅을 플러그인으로 저장해 팀 자산으로 공유(검토·권한 부여·회수, 역할·사용량·비용·감사 로그) · 37개 이상 업무 스킬, Windows 데스크톱 앱, 이슈 풀에서 병렬 실행과 클라우드 러너 · 에이전트끼리 스스로 일을 넘기지 않고 사람이 정한 단계에서만 넘김 · 셀프호스트 전용(호스팅 데모는 평가용)이고 모델은 내 OpenAI 호환·로컬 모델이라 모델 사용료가 따로 → 부분 무료",
+      "mission": {
+        "title": "SoduWork로 인수 조건 있는 작업 맡기기",
+        "goal": "1주 안에 SoduWork에 사이트 점검 요청 1건을 인수 조건과 함께 올려 두 하네스로 실행·교차 검토시키고 서명까지 마친다",
+        "context": "무료 오픈소스 · 내 모델 키, 평일 저녁 1시간, 모델 비용 월 5천 원 이내"
+      },
+      "agentId": "soduwork",
+      "injectable": true,
+      "self": false,
+      "initial": "So",
+      "color": "#fbbf24",
+      "limit": "셀프호스트 · 모델 별도",
+      "role": "exec",
+      "source": "https://github.com/mdiri-ai/soduwork"
+    },
+    {
+      "id": "otari",
+      "cat": "local",
+      "name": "Otari",
+      "en": "Mozilla AI · AI 게이트웨이",
+      "free": "partial",
+      "badge": "Apache-2.0 · 40+ 모델",
+      "one": "Mozilla AI의 자체 호스팅 AI 게이트웨이. 40개 넘는 모델을 한 API로 묶고 예산·가드레일·사용 기록을 게이트웨이에서 강제한다.",
+      "scope": "**Apache-2.0**(저장소 mozilla-ai/otari 1,022★, 2026-04-02 생성, **v0.65.0 2026-12-04**; Mozilla AI가 2026-11-04 공개) — 앱·에이전트의 모든 요청이 지나는 **OpenAI·Anthropic 호환 단일 엔드포인트**로 40개 이상 제공자에 연결(내부는 any-llm) · 가상 키에 사용자·워크스페이스·모델 범위를 걸고 **요청 전에 예산을 검사**한 뒤 끝나면 사용량을 기록 · 라우팅 정책: 장애 시 폴백, 조건부 선택, 트래픽 분할, 레이트리밋을 넘으면 다른 제공자로 흘리기 · 선택 기능: 코드 실행·웹 검색·웹 가져오기·MCP·추론 가드레일·파일 이해 — 오픈 웨이트 모델도 같은 도구를 씀 · **코딩 에이전트용 Agent Guardrails**가 특정 도구 호출을 거부하고 넘겨받기 전에 저장소 변경을 검사 · 세션 추적은 프롬프트·응답·도구 결과를 저장하지 않고 호출·실패·비용만 타임라인으로 묶음 · 실행: `docker run -v otari:/data -p 127.0.0.1:8000:8000 mzdotai/otari:latest`(Python 3.13+), 자체 호스팅 무료 · 호스팅(otari.ai)은 무료 계정으로 시작해 충전 후 토큰 정가 과금, **내 제공자 키를 쓰면 게이트웨이 사용은 무료** — 모델 요금은 각 제공자에서 나감 → 부분 무료",
+      "mission": {
+        "title": "Otari로 무료 모델 예산 지키기",
+        "goal": "1주 안에 Otari를 Docker로 띄워 에이전트 키마다 하루 예산을 걸고 무료 모델 폴백이 실제로 도는지 확인한다",
+        "context": "자체 호스팅 무료 · 내 API 키, 주말 2시간, 추가 지출 0원(무료 모델만 사용)"
+      },
+      "agentId": "otari",
+      "injectable": true,
+      "self": false,
+      "initial": "Oa",
+      "color": "#fbbf24",
+      "limit": "셀프호스트 무료 · 모델 별도",
+      "role": "verify",
+      "source": "https://github.com/mozilla-ai/otari"
+    },
+    {
+      "id": "qwen-code",
+      "cat": "coding",
+      "name": "Qwen Code + Qwen4",
+      "en": "Qwen4 · Apache-2.0 로컬",
+      "free": "free",
+      "badge": "Qwen4 오픈 웨이트 · 1M",
+      "one": "알리바바 Qwen팀의 터미널 코딩 에이전트와 2026-12-04 공개된 Qwen4 오픈 웨이트. 로컬 GPU 한 대면 에이전트를 토큰비 0원으로 돌린다.",
+      "scope": "**Qwen Code**는 Apache-2.0 터미널 에이전트(`qwen`)로 VS Code·JetBrains·데스크톱 앱·웹(베타)·CI에서도 돌고, **2026-12-04 Qwen4-35B-A3B**가 Apache-2.0 오픈 웨이트로 공개됨 · Qwen4는 네이티브 멀티모달 MoE(총 35B·토큰당 활성 약 3.8B + n-gram 임베딩 약 20.5B, 합계 약 56B, 라우팅 전문가 256개), **1,048,576 토큰 네이티브 문맥**, 입력 텍스트·이미지·영상 → 텍스트, `reasoning_effort` xhigh/high/low/off · 공개 당일 transformers·llama.cpp/Llama App·vLLM·SGLang·MLX·Inference Providers/Endpoints에서 바로 지원하고 BF16·FP8·OMLX·GGUF 체크포인트와 MTP 드래프터를 제공 · 무료 경로는 **내 GPU**: Ollama `qwen4` 36~37GB(기본 컨텍스트 4,096은 에이전트에 너무 작아 64k 이상으로 올릴 것), Unsloth 3비트 GGUF는 18GB 램에서, vLLM FP8은 H200·Blackwell 한 장 — `ollama launch claude --model qwen4`·`ollama launch opencode --model qwen4` 또는 `ANTHROPIC_BASE_URL`로 Claude Code·OpenCode에 바로 연결 · 성능: 밀집 Qwen3.8-27B를 앞서고 Qwen3.8-Flash-Next와 비슷한 품질을 약 1/3 크기로, 과제당 $0.55(Qwen3.8-27B $3.53, 약 6배 저렴), 공개 에이전트 모델 순위 11위(약 4,500 세션·중간값 $0.10) · **Qwen Cloud API**는 같은 웨이트를 `qwen4-35b-a3b`로 100만 토큰당 입력 $0.06·출력 $0.36(캐시 입력 $0.003)에 판매 · 2026-04-15 Qwen OAuth 무료 로그인이 끝나 호스팅 무료는 없고 유료는 Token Plan $6~·Coding Plan·내 API 키 · 낮은 `reasoning_effort`는 여러 턴에서 재시도가 늘어 오히려 느려질 수 있으니 에이전트 작업은 high 유지, 어려운 터미널·저장소 단위 일은 상위 모델로",
+      "mission": {
+        "title": "Qwen4로 무료 로컬 코딩 에이전트",
+        "goal": "1주 안에 GPU 한 대에 Ollama qwen4를 띄우고 OpenCode에 붙여 실패 테스트 1건을 고친 뒤 토큰비 0원을 확인한다",
+        "context": "로컬 GPU 1대 · Apache-2.0 웨이트, 주말 3시간, API 비용 0원"
+      },
+      "agentId": "qwen-code",
+      "injectable": true,
+      "self": false,
+      "initial": "Qw",
+      "color": "#c4b5fd",
+      "limit": "로컬 웨이트 · 토큰 0원",
+      "role": "code",
+      "source": "https://github.com/QwenLM/qwen4"
     }
   ]
 };
