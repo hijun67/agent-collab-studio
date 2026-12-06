@@ -1,9 +1,10 @@
-/* Agent Collab Studio v3.5.0 — 무료 에이전트 카탈로그 검증 (의존성 없음)
+/* Agent Collab Studio v3.6.0 — 무료 에이전트 카탈로그 검증 (의존성 없음)
  *
  *   실행: node --test tests/
  *
  *  검증 범위
- *   1) 버전·갱신일·도구 수(62)와 팀 투입 가능 수(58)
+ *   1) 버전·갱신일·도구 수(66)와 팀 투입 가능 수(62)
+ *   1-1) 12-06 신규 4종(OpenClaw·OpenHands·CCode·TradingAgents)과 갱신 5건(Antigravity 1.5.25·OpenCode 2.4.5·GAIA 0.27.2·Devin SWE-2.1·OpenRouter Tinsel Alpha)
  *   2) id 중복·필수 필드·유형(cat)·역할(role) 정합성
  *   2-1) 12-05 신규 5종(Orca·OpenWorker·SoduWork·Otari·Qwen Code + Qwen4)과 갱신 5건(코덱스 0.174·Antigravity 1.5.24·Kiro 보안·OpenCode 2.4.5·Grok Build 무료 범위)
  *   3) 12-04 신규 5종(Rex·Cindy·Dulus·Strands harness·Vercel AI Gateway)과 갱신 5건(코덱스 0.173·Kiro 기억·OpenRouter·OpenCode 2.4.4·Antigravity CLI)
@@ -26,24 +27,24 @@ const byId = Object.fromEntries(catalog.tools.map((t) => [t.id, t]));
 const CATS = ["assistant", "coding", "browser", "local"];
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
 
-test("카탈로그 — v3.5.0 · 2026-12-05 · 62종(팀 투입 58종)", () => {
-  assert.equal(catalog.version, "3.5.0");
-  assert.equal(catalog.updated, "2026-12-05");
-  assert.equal(catalog.tools.length, 62);
-  assert.equal(catalog.tools.filter((t) => t.injectable).length, 58);
+test("카탈로그 — v3.6.0 · 2026-12-06 · 66종(팀 투입 62종)", () => {
+  assert.equal(catalog.version, "3.6.0");
+  assert.equal(catalog.updated, "2026-12-06");
+  assert.equal(catalog.tools.length, 66);
+  assert.equal(catalog.tools.filter((t) => t.injectable).length, 62);
   assert.equal(catalog.tools.filter((t) => !t.injectable).length, 4);
-  assert.match(catalog.note, /62개/);
+  assert.match(catalog.note, /66개/);
 });
 
-test("카탈로그 — 유형 분포 개인비서 10 · 코딩 18 · 브라우저 11 · 로컬·멀티 23", () => {
+test("카탈로그 — 유형 분포 개인비서 11 · 코딩 20 · 브라우저 11 · 로컬·멀티 24", () => {
   const count = (cat) => catalog.tools.filter((t) => t.cat === cat).length;
   assert.deepEqual({
     assistant: count("assistant"),
     coding: count("coding"),
     browser: count("browser"),
     local: count("local"),
-  }, { assistant: 10, coding: 18, browser: 11, local: 23 });
-  assert.equal(catalog.tools.filter((t) => t.free === "partial").length, 20, "무료 범위 제한 20개");
+  }, { assistant: 11, coding: 20, browser: 11, local: 24 });
+  assert.equal(catalog.tools.filter((t) => t.free === "partial").length, 22, "무료 범위 제한 22개");
 });
 
 test("카탈로그 — id 중복 없고 필수 필드·유형·역할이 맞는다", () => {
@@ -64,11 +65,102 @@ test("카탈로그 — id 중복 없고 필수 필드·유형·역할이 맞는�
     if (t.source) assert.match(t.source, /^https:\/\//, t.id + ": source");
     if (t.status) assert.ok(t.status.tone && t.status.label, t.id + ": status");
   }
-  const newIds = ["junie", "omi-cli", "aira", "qm", "gaia", "webbrain", "agentiloop", "aigo", "mingent", "janus", "symphony", "octop", "cubebot", "seira", "dr-tulu2", "molmoweb2", "freehand", "resident", "uniemployee", "rex", "cindy", "dulus", "strands-harness", "vercel-ai-gateway", "orca", "openworker", "soduwork", "otari", "qwen-code"];
+  const newIds = ["junie", "omi-cli", "aira", "qm", "gaia", "webbrain", "agentiloop", "aigo", "mingent", "janus", "symphony", "octop", "cubebot", "seira", "dr-tulu2", "molmoweb2", "freehand", "resident", "uniemployee", "rex", "cindy", "dulus", "strands-harness", "vercel-ai-gateway", "orca", "openworker", "soduwork", "otari", "qwen-code", "openclaw", "openhands", "ccode", "tradingagents"];
   const newInitials = newIds.map((id) => byId[id].initial);
   assert.equal(new Set(newInitials).size, newInitials.length, "신규 종의 initial 은 서로 달라야 한다");
   const oldInitials = catalog.tools.filter((t) => !newIds.includes(t.id)).map((t) => t.initial);
   for (const init of newInitials) assert.ok(!oldInitials.includes(init), "신규 initial " + init + " 이 기존 카드와 겹친다");
+});
+
+test("카탈로그 — 12-06 신규 OpenClaw가 내 채팅으로 부르는 무료 로컬 비서로 들어갔다", () => {
+  const t = byId.openclaw;
+  assert.ok(t, "openclaw 항목이 없다");
+  assert.equal(t.cat, "assistant", "openclaw: cat");
+  assert.equal(t.role, "exec", "openclaw: role");
+  assert.equal(t.free, "free", "openclaw: 무료 오픈소스");
+  assert.equal(t.injectable, true, "openclaw: 팀 투입 가능");
+  assert.match(t.scope, /MIT/, "openclaw: 라이선스");
+  assert.match(t.scope, /유료 티어·호스팅 서비스·토큰이 없음/, "openclaw: 유료 티어 없음");
+  assert.match(t.scope, /v2026\.12\.3/, "openclaw: 릴리스");
+  assert.match(t.scope, /Gemini 4 Live/, "openclaw: Talk 모델");
+  assert.match(t.scope, /20개 이상 채널/, "openclaw: 채널 수");
+  assert.match(t.scope, /openclaw onboard --install-daemon/, "openclaw: 설치 명령");
+  assert.match(t.scope, /호스트에서 실행되므로/, "openclaw: 보안 주의");
+  assert.equal(t.source, "https://openclaw.ai/", "openclaw: 공식 출처");
+});
+
+test("카탈로그 — 12-06 신규 OpenHands가 94.9k★ 개발 에이전트로 들어갔다", () => {
+  const t = byId.openhands;
+  assert.ok(t, "openhands 항목이 없다");
+  assert.equal(t.cat, "coding", "openhands: cat");
+  assert.equal(t.role, "code", "openhands: role");
+  assert.equal(t.free, "partial", "openhands: 모델 비용 별도");
+  assert.equal(t.injectable, true, "openhands: 팀 투입 가능");
+  assert.match(t.scope, /MIT/, "openhands: 라이선스");
+  assert.match(t.scope, /94,922/, "openhands: GitHub 스타");
+  assert.match(t.scope, /v1\.49\.0/, "openhands: 릴리스");
+  assert.match(t.scope, /Agent Canvas/, "openhands: 데스크톱 앱");
+  assert.match(t.scope, /xattr -dr com\.apple\.quarantine/, "openhands: macOS 경고 해제");
+  assert.equal(t.source, "https://github.com/OpenHands/OpenHands", "openhands: 공식 출처");
+});
+
+test("카탈로그 — 12-06 신규 CCode가 매달 $10 무료 크레딧 코딩 에이전트로 들어갔다", () => {
+  const t = byId.ccode;
+  assert.ok(t, "ccode 항목이 없다");
+  assert.equal(t.cat, "coding", "ccode: cat");
+  assert.equal(t.role, "code", "ccode: role");
+  assert.equal(t.free, "free", "ccode: 무료 플랜");
+  assert.equal(t.injectable, true, "ccode: 팀 투입 가능");
+  assert.match(t.scope, /매달 \$10 크레딧/, "ccode: 무료 크레딧");
+  assert.match(t.scope, /7개 오픈 모델/, "ccode: 모델 수");
+  assert.match(t.scope, /650요청/, "ccode: 요청 환산");
+  assert.match(t.scope, /카드 불필요/, "ccode: 카드 없음");
+  assert.match(t.scope, /@ccode-si\/cli/, "ccode: 설치 명령");
+  assert.equal(t.source, "https://ccode.si/", "ccode: 공식 출처");
+});
+
+test("카탈로그 — 12-06 신규 TradingAgents가 출처 붙는 금융 리서치 팀으로 들어갔다", () => {
+  const t = byId.tradingagents;
+  assert.ok(t, "tradingagents 항목이 없다");
+  assert.equal(t.cat, "local", "tradingagents: cat");
+  assert.equal(t.role, "research", "tradingagents: role");
+  assert.equal(t.free, "partial", "tradingagents: 모델·데이터 별도");
+  assert.equal(t.injectable, true, "tradingagents: 팀 투입 가능");
+  assert.match(t.scope, /Apache-2\.0/, "tradingagents: 라이선스");
+  assert.match(t.scope, /125,455/, "tradingagents: GitHub 스타");
+  assert.match(t.scope, /v1\.0\.2/, "tradingagents: 릴리스");
+  assert.match(t.scope, /Equity Research/, "tradingagents: 전문 에이전트");
+  assert.match(t.scope, /16개 내장 리서치 스킬/, "tradingagents: 스킬");
+  assert.match(t.scope, /모든 수치에 출처/, "tradingagents: 출처 표기");
+  assert.equal(t.source, "https://github.com/TauricResearch/TradingAgents", "tradingagents: 공식 출처");
+});
+
+test("카탈로그 — 12-06 갱신 5건(Antigravity 1.5.25·OpenCode 2.4.5·GAIA 0.27.2·Devin·OpenRouter)이 반영됐다", () => {
+  const ag = byId.antigravity;
+  assert.match(ag.scope, /1\.5\.25/, "antigravity: CLI 버전");
+  assert.match(ag.scope, /AGY_CLI_GRAPHICS/, "antigravity: 그래픽 환경변수");
+  assert.match(ag.scope, /autoReview/, "antigravity: ACP 메타데이터");
+  assert.match(ag.scope, /fail-open/, "antigravity: 훅 동작 변경");
+
+  const oc = byId.opencode;
+  assert.match(oc.scope, /도구 목록을 유지하고 다음 호출에 재연결/, "opencode: MCP 재연결");
+  assert.match(oc.scope, /2,048초/, "opencode: 백오프");
+  assert.match(oc.scope, /mcp_resilience/, "opencode: 플래그 제거");
+  assert.match(oc.scope, /질문 UI/, "opencode: 질문 UI");
+
+  const ga = byId.gaia;
+  assert.match(ga.scope, /v0\.27\.2/, "gaia: 릴리스");
+  assert.match(ga.scope, /Claude Code 플러그인/, "gaia: 클로드 코드 플러그인");
+  assert.match(ga.scope, /memory forget --learned/, "gaia: 기억 삭제");
+  assert.equal(ga.source, "https://github.com/amd/gaia/releases/tag/v0.27.2", "gaia: 공식 출처 갱신");
+
+  const dv = byId["devin-desktop"];
+  assert.match(dv.scope, /SWE-2 Flash 무료 종료/, "devin: 종료된 무료 모델");
+  assert.match(dv.scope, /2026-12-08/, "devin: 무료 종료일");
+
+  const or = byId.openrouter;
+  assert.match(or.scope, /tinsel-alpha/, "openrouter: Tinsel Alpha");
+  assert.match(or.scope, /1,048,576/, "openrouter: 문맥");
 });
 
 test("카탈로그 — 12-05 신규 Orca가 내 구독 CLI 에이전트 함대로 들어갔다", () => {
@@ -658,7 +750,7 @@ test("카탈로그 — 11-30 신규 AMD GAIA가 로컬 MIT 에이전트로 들�
   assert.match(t.scope, /local_ai_only/, "gaia: 클라우드 차단");
   assert.match(t.scope, /SKILL\.md/, "gaia: 스킬");
   assert.match(t.scope, /Ryzen AI 300/, "gaia: 권장 하드웨어");
-  assert.equal(t.source, "https://github.com/amd/gaia/releases/tag/v0.27.0", "gaia: 공식 출처");
+  assert.equal(t.source, "https://github.com/amd/gaia/releases/tag/v0.27.2", "gaia: 공식 출처(최신 릴리스로 갱신)");
 });
 
 test("카탈로그 — 11-30 신규 WebBrain이 브라우저형 GPL-3.0으로 들어갔다", () => {
@@ -864,7 +956,7 @@ test("카탈로그 — Google Jules 종료 표시는 그대로 유지된다", ()
 
 test("카탈로그 — agents-catalog.js 사본이 JSON 과 같다", () => {
   const out = execFileSync(process.execPath, [join(root, "scripts", "catalog.mjs"), "--check"], { encoding: "utf8" });
-  assert.match(out, /catalog in sync: 62 tools \/ 11 roles/);
+  assert.match(out, /catalog in sync: 66 tools \/ 11 roles/);
 });
 
 test("카탈로그 — 갱신일은 ISO 날짜다", () => {

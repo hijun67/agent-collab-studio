@@ -1,7 +1,7 @@
 /* 자동 생성 파일 — 원본은 free-tier-catalog.json 입니다. 직접 고치지 마세요. */
 window.ACS_FREE_TIERS = {
-  "version": "1.0.0",
-  "updated": "2026-12-05",
+  "version": "1.1.0",
+  "updated": "2026-12-06",
   "note": "무료 한도가 있는 AI 서비스 추천 목록 — 화면의 '🎁 무료 한도 추천' 메뉴와 /api/signup-requests 가 이 파일을 원본으로 쓴다. 일일 스캔은 services 배열에 항목을 추가·갱신하고 node scripts/free-tiers.mjs 로 사본을 다시 만든다.",
   "categories": [
     {
@@ -28,7 +28,7 @@ window.ACS_FREE_TIERS = {
       "cat": "api",
       "tone": "free",
       "badge": "무료 티어 · 카드 불필요",
-      "limit": "무료 티어 — 모델별 분당(RPM)·하루(RPD) 요청 한도, 프로젝트 단위 계산, 태평양시간 자정 리셋. Gemini 3.8 Flash 계열 텍스트 모델 사용 가능.",
+      "limit": "무료 티어 — 프로젝트 단위 분당(RPM)·하루(RPD) 요청 한도, 태평양시간 자정 리셋. 무료 모델은 **Gemini 4 Hydrogen·3.8 Flash·3.6 Flash·3.5 Flash-Lite·3.1 Flash-Lite·Gemma 4** 등이고 **Gemini 4 Neon·Carbon·Argon은 무료 불가**. 2026-12-01부터 `gemini-2.5-pro` 요청은 3.8 Flash로, `gemini-2.5-flash`는 3.5 Flash-Lite로 자동 라우팅됩니다.",
       "why": "이 사이트의 무료 AI 풀에 이미 연결된 기본 엔진입니다. 키 하나만 있으면 협업 턴과 앱 생성이 Gemini로 이어져, Workers AI 하루 한도를 다 써도 멈추지 않습니다.",
       "needs": [
         "Google 계정"
@@ -44,8 +44,8 @@ window.ACS_FREE_TIERS = {
         "Create API key → 프로젝트 선택",
         "키를 복사해 ACS의 🔑 API 키 → Gemini 칸에 저장"
       ],
-      "note": "무료 티어의 입력·출력은 Google 제품 개선에 사용될 수 있습니다. 결제 계정을 연결하면 유료 티어로 바뀝니다.",
-      "checked": "2026-12-05"
+      "note": "무료 티어의 입력·출력은 Google 제품 개선에 사용될 수 있습니다. Gemini 4 Argon은 2026-12-15부로 AI Studio에서 선택할 수 없고 요청이 Carbon으로 넘어가며, 3.8 Flash의 유료 가격은 2027-01-01부터 두 배가 되지만 무료 티어 이용에는 영향이 없습니다. 결제 계정을 연결하면 유료 티어로 바뀝니다.",
+      "checked": "2026-12-06"
     },
     {
       "id": "groq",
@@ -82,7 +82,7 @@ window.ACS_FREE_TIERS = {
       "cat": "api",
       "tone": "free",
       "badge": "무료 모델 25종+ · 카드 불필요",
-      "limit": "무료 변형(:free) 25종 이상 — 분당 20회 · 하루 50회. 누적 $10 이상 충전하면 같은 무료 모델이 하루 1,000회.",
+      "limit": "무료 변형(:free) 25종 이상 — 분당 20회·하루 50회, 누적 $10 이상 충전하면 하루 1,000회. 2026-12-04 공개된 `stealth/tinsel-alpha`(1,048,576 문맥, 입력·출력 $0, 도구 호출·구조화 출력) 같은 신모델이 계속 올라옵니다.",
       "why": "여러 회사의 모델을 한 키로 부르는 게이트웨이입니다. 무료 모델만 골라 두면 한 모델이 막혀도 다음 모델로 넘어가며 협업을 이어 갈 수 있습니다.",
       "needs": [
         "Google·GitHub 또는 이메일 계정"
@@ -98,8 +98,8 @@ window.ACS_FREE_TIERS = {
         "Create Key (무료 모델만 쓸 거면 크레딧 불필요)",
         "ACS 무료 AI 풀 OpenRouter 칸에 저장"
       ],
-      "note": "실패한 요청도 하루 무료 한도에 포함됩니다. 무료 모델은 학습에 쓰일 수 있어 민감한 내용은 피하세요.",
-      "checked": "2026-12-05"
+      "note": "실패한 요청도 하루 무료 한도에 포함됩니다. 무료 모델은 학습에 쓰일 수 있어 민감한 내용은 피하세요. 같은 Tinsel Alpha는 Nous Portal에서도 무료로 부를 수 있습니다.",
+      "checked": "2026-12-06"
     },
     {
       "id": "zai-glm",
@@ -127,6 +127,33 @@ window.ACS_FREE_TIERS = {
       ],
       "note": "무료는 Flash 계열만입니다. 채팅 화면(chat.z.ai)은 계정 없이도 GLM-5.3-Flash로 열립니다.",
       "checked": "2026-12-05"
+    },
+    {
+      "id": "nous-portal",
+      "name": "Nous Portal",
+      "en": "Nous Research · free models",
+      "provider": "Nous Research",
+      "cat": "api",
+      "tone": "free",
+      "badge": "무료 모델 3종 · 카드 불필요",
+      "limit": "무료 모델 — `stealth/tinsel-alpha`(1M 문맥)·`upstage/solar-mini-4-5:free`(512K)·`stepfun/step-3.7-flash:free`(250K), 입력·출력 $0. 무료 계정만 있으면 카드 없이 호출하고, 한도는 분당 50회·분당 50만 토큰(문서 기준). 무료 목록은 수시로 바뀝니다.",
+      "why": "OpenRouter 밖에 하나 더 있는 무료 문입니다. 1M 문맥 Tinsel Alpha가 코딩·도구 호출용으로 무료라, 무료 AI 풀이 막힐 때 대체 키로 쓰기 좋습니다.",
+      "needs": [
+        "이메일 또는 Google 계정"
+      ],
+      "card": false,
+      "phone": false,
+      "difficulty": "보통",
+      "access": "즉시",
+      "url": "https://portal.nousresearch.com/models",
+      "docs": "https://portal.nousresearch.com/api-docs",
+      "steps": [
+        "portal.nousresearch.com 가입(Google 또는 이메일)",
+        "Models에서 무료 표시(:free) 모델 확인 → API 키 발급",
+        "OpenAI 호환 base URL https://inference-api.nousresearch.com/v1 로 호출"
+      ],
+      "note": "무료 목록이 자주 바뀝니다 — 텐센트 Hy4는 11-30엔 무료였지만 12-02에 빠졌고, Solar Mini 4 → 4.5로 교체됐습니다. 유료 Nous 구독 없이 무료 모델만 쓸 수 있습니다.",
+      "checked": "2026-12-06"
     },
     {
       "id": "cloudflare-workers-ai",
@@ -481,6 +508,33 @@ window.ACS_FREE_TIERS = {
       ],
       "note": "무료 한도는 모델·시기에 따라 달라집니다. API로 쓰려면 Model Studio 무료 한도 항목을 보세요.",
       "checked": "2026-12-05"
+    },
+    {
+      "id": "ccode",
+      "name": "CCode",
+      "en": "CCode Free plan",
+      "provider": "CCode",
+      "cat": "app",
+      "tone": "free",
+      "badge": "매달 $10 크레딧 · 카드 불필요",
+      "limit": "Free 플랜 $0 — GitHub를 연결하면 매달 **$10 크레딧**(5시간마다 $2·매주 $5·매달 $10으로 나눠 충전). GLM 5.4·GLM 5.3·GLM 5.3 Flash·Kimi K3.1 Pro·Qwen 4 Max·Qwen 3.8 Max·DeepSeek V4.1 Flash 7개 오픈 모델에 모델 정가로 차감되고, GLM 5.4 기준 약 650요청·DeepSeek V4.1 Flash 약 23,100요청. 카드 불필요, 한 GitHub 계정이 CCode 계정 하나를 엽니다.",
+      "why": "Claude·GPT 구독 없이 터미널 코딩 에이전트를 매달 $0로 돌리는 가장 확실한 무료 경로입니다. 오픈 모델만 쓰므로 크레딧이 오래갑니다.",
+      "needs": [
+        "GitHub 계정"
+      ],
+      "card": false,
+      "phone": false,
+      "difficulty": "쉬움",
+      "access": "즉시",
+      "url": "https://ccode.si/",
+      "docs": "https://ccode.si/docs/plans/free-plan",
+      "steps": [
+        "ccode.si 에서 GitHub로 가입(또는 이메일 가입 후 GitHub 연결)",
+        "`npm i -g @ccode-si/cli` 로 설치(Node 18 이상)",
+        "터미널에서 `ccode` 실행 → Free 표시 모델 선택"
+      ],
+      "note": "무료 크레딧은 CCode 앱 안에서만 쓰입니다. Claude·GPT 같은 유료 모델은 Starter $1/월부터이고, 내 키를 붙이면 플랜 없이도 됩니다.",
+      "checked": "2026-12-06"
     }
   ]
 };

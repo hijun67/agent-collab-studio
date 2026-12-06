@@ -1,7 +1,7 @@
 {
-  "version": "3.5.0",
-  "updated": "2026-12-05",
-  "note": "무료 에이전트 가이드(GUIDE) 62개 항목과 팀 투입 역할 정의. 일일 스캔은 tools 배열에 항목을 추가하고 injectable·role을 지정하면 된다. status(tone·label·note)가 있으면 카드에 상태 띠로 표시된다.",
+  "version": "3.6.0",
+  "updated": "2026-12-06",
+  "note": "무료 에이전트 가이드(GUIDE) 66개 항목과 팀 투입 역할 정의. 일일 스캔은 tools 배열에 항목을 추가하고 injectable·role을 지정하면 된다. status(tone·label·note)가 있으면 카드에 상태 띠로 표시된다.",
   "roles": [
     {
       "id": "lead",
@@ -222,7 +222,7 @@
       "free": "partial",
       "badge": "주간 무료 할당량",
       "one": "편집기 안에서 계획·실행·검증을 나눠 돌리는 구글의 에이전트 IDE·CLI. 2026-11-30부로 무료 플랜 모델은 Gemini 4 Hydrogen 한 종만 남았다.",
-      "scope": "무료 플랜(개인 구글 계정)에 주간으로 다시 차는 기준 할당량 + 주간 한도, 할당량은 프롬프트 수가 아니라 에이전트가 한 일의 양으로 계산 · 2026-11-30부로 Free·AI Plus에서 Claude Sonnet/Opus 4.6 · GPT-OSS-120b · Gemini 4 Argon · Gemini 3.8 Flash 제거, 기본 모델 Gemini 4 Hydrogen만 남음(계획·실행 모두 Hydrogen) · 무료 플랜에도 CLI(`agy`)·예약 작업·서브에이전트·병렬 백그라운드 에이전트·브라우저 사용이 포함되고 탭 자동완성은 무제한 · 모델 선택기에서 주간·5시간 남은 한도를 보고, 무료는 한도를 더 사거나 BYOK·내 엔드포인트를 붙일 수 없음 · 워크스페이스(회사) 계정은 별도 제한 · 2026-11-26 공개된 이슈(antigravity-cli #1890)에서 `agy` 1.5.17의 `--agent`(커스텀 에이전트)가 같은 토큰에 주간·5시간 쿼터를 정확히 4.00배 소모하는 것으로 측정됐고, 저장소 협력자가 \"의도된 동작\"이라고 답변 — 기본 에이전트(`agy acp`)는 예전과 같은 비율 · 2026-12-01 앱 2.37.0: 모델 선택기가 현재 플랜에 없는 모델을 업그레이드 안내 아래로 묶고 하단에 현재 플랜·업그레이드 버튼 표시, View Usage에서 남은 할당량이 20% 이하이면 강조 · 12-01 공식 모델 문서 기준 Gemini 4 Argon·3.8 Flash는 Gemini Enterprise에만 남고 소비자 플랜(Free·Plus·Pro·Ultra)에서는 빠졌으며, Claude는 Opus 5.5·Sonnet 5.5로 바뀌어 유료 Pro·Ultra 전용 · 12-01 구글 계정 Gemini 할당량이 다시 리셋됨(규모는 비공개, 5월 이후 18번째 예고 없는 리셋) · 2026-12-02~03 **CLI 1.5.22·1.5.23**: `agy acp`가 ACP `session/fork`를 지원해 대화를 기록 재생 없이 새 세션으로 분기, `agy usage`·`agy usage --json`로 대화를 열지 않고 계정 쿼터 확인, `edit_file`이 겹치지 않는 여러 편집을 한 번에 원자 적용, 터미널 배경에 맞춰 밝/어두 테마 자동 전환, `agy plugin validate`가 Agent Plugins 1.1.0 매니페스트 검사, `--remote-agent` 세션에서 `!` bash 모드 · 2026-12-04 **CLI 1.5.24**: `/theme`로 색 구성표를 즉시 바꾸거나 미리보기, `--remote-agent` 세션에 음성 받아쓰기(`/voice`·`/record`), Rex 터미널에 Kitty 인라인 이미지·24비트 트루컬러 지원(SSH·`/swarm board` 안에서도) · 원격 세션이 슬래시 명령·스킬을 모두 원격 에이전트로 라우팅하고 `/skills`를 원격 워크스페이스·개인·클라우드 플러그인·원격·내장으로 묶어 보여줌 · **보안 수정: default·accept-edits·auto 같은 비엄격 모드에서도 `.env`·`.git`·`.vscode`·`~/.gemini` 민감 경로 보호와 명시적 Ask 규칙·`force_ask` 훅이 우회되지 않게 막음** · 문맥 예산이 찰 때 전역(`~/.gemini`) 항목을 워크스페이스보다 먼저 밀어내고 같은 이름 커스터마이징을 범위별로 격리, 긴 대화를 열고 재개할 때 메모리·반응성 개선",
+      "scope": "무료 플랜(개인 구글 계정)에 주간으로 다시 차는 기준 할당량 + 주간 한도, 할당량은 프롬프트 수가 아니라 에이전트가 한 일의 양으로 계산 · 2026-11-30부로 Free·AI Plus에서 Claude Sonnet/Opus 4.6 · GPT-OSS-120b · Gemini 4 Argon · Gemini 3.8 Flash 제거, 기본 모델 Gemini 4 Hydrogen만 남음(계획·실행 모두 Hydrogen) · 무료 플랜에도 CLI(`agy`)·예약 작업·서브에이전트·병렬 백그라운드 에이전트·브라우저 사용이 포함되고 탭 자동완성은 무제한 · 모델 선택기에서 주간·5시간 남은 한도를 보고, 무료는 한도를 더 사거나 BYOK·내 엔드포인트를 붙일 수 없음 · 워크스페이스(회사) 계정은 별도 제한 · 2026-11-26 공개된 이슈(antigravity-cli #1890)에서 `agy` 1.5.17의 `--agent`(커스텀 에이전트)가 같은 토큰에 주간·5시간 쿼터를 정확히 4.00배 소모하는 것으로 측정됐고, 저장소 협력자가 \"의도된 동작\"이라고 답변 — 기본 에이전트(`agy acp`)는 예전과 같은 비율 · 2026-12-01 앱 2.37.0: 모델 선택기가 현재 플랜에 없는 모델을 업그레이드 안내 아래로 묶고 하단에 현재 플랜·업그레이드 버튼 표시, View Usage에서 남은 할당량이 20% 이하이면 강조 · 12-01 공식 모델 문서 기준 Gemini 4 Argon·3.8 Flash는 Gemini Enterprise에만 남고 소비자 플랜(Free·Plus·Pro·Ultra)에서는 빠졌으며, Claude는 Opus 5.5·Sonnet 5.5로 바뀌어 유료 Pro·Ultra 전용 · 12-01 구글 계정 Gemini 할당량이 다시 리셋됨(규모는 비공개, 5월 이후 18번째 예고 없는 리셋) · 2026-12-02~03 **CLI 1.5.22·1.5.23**: `agy acp`가 ACP `session/fork`를 지원해 대화를 기록 재생 없이 새 세션으로 분기, `agy usage`·`agy usage --json`로 대화를 열지 않고 계정 쿼터 확인, `edit_file`이 겹치지 않는 여러 편집을 한 번에 원자 적용, 터미널 배경에 맞춰 밝/어두 테마 자동 전환, `agy plugin validate`가 Agent Plugins 1.1.0 매니페스트 검사, `--remote-agent` 세션에서 `!` bash 모드 · 2026-12-04 **CLI 1.5.24**: `/theme`로 색 구성표를 즉시 바꾸거나 미리보기, `--remote-agent` 세션에 음성 받아쓰기(`/voice`·`/record`), Rex 터미널에 Kitty 인라인 이미지·24비트 트루컬러 지원(SSH·`/swarm board` 안에서도) · 원격 세션이 슬래시 명령·스킬을 모두 원격 에이전트로 라우팅하고 `/skills`를 원격 워크스페이스·개인·클라우드 플러그인·원격·내장으로 묶어 보여줌 · **보안 수정: default·accept-edits·auto 같은 비엄격 모드에서도 `.env`·`.git`·`.vscode`·`~/.gemini` 민감 경로 보호와 명시적 Ask 규칙·`force_ask` 훅이 우회되지 않게 막음** · 문맥 예산이 찰 때 전역(`~/.gemini`) 항목을 워크스페이스보다 먼저 밀어내고 같은 이름 커스터마이징을 범위별로 격리, 긴 대화를 열고 재개할 때 메모리·반응성 개선 · 2026-12-05 **CLI 1.5.25**: tmux(3.3+ `allow-passthrough on`) 안에서 Kitty 그래픽 passthrough(`AGY_CLI_GRAPHICS=kitty`)로 아티팩트 이미지·도형·수식·`/swarm board` 이미지를 로컬·SSH에서 인라인 표시, `/projects` 클라우드 프로젝트에 Setup Script 단계(미리보기·편집), `agy acp`에 autoReview 메타데이터(자동 승인과 에스컬레이션 구분), 그래픽 환경변수 `CLI_GRAPHICS`→`AGY_CLI_GRAPHICS` 변경, PreToolUse 훅이 실행 오류에서 fail-open(안전 게이트는 `exit 0`+`{\"decision\":\"deny\"}`), `/theme` 실시간 미리보기, SSH 24비트 트루컬러 감지 15종 터미널, 사내 프록시 407로 로그아웃되던 문제 수정",
       "mission": {
         "title": "Antigravity 주간 할당량으로 뉴스 검색 앱 개선",
         "goal": "1주 안에 뉴스 검색 앱에 필터 1개를 추가하고 주간 무료 할당량 안에서 테스트까지 끝낸다",
@@ -342,7 +342,7 @@
       "free": "free",
       "badge": "오픈소스 MIT",
       "one": "터미널에서 돌리는 오픈소스 코딩 에이전트. v2.4.0은 내 브라우저 로그인을 그대로 물려받고, v2.4.3은 예약·이벤트 자동화를 데스크톱 화면에서 관리한다.",
-      "scope": "MIT 오픈소스 무료 · 계정 없이 무료 모델, 로컬 모델·다른 구독 연동 · v2.4.0 내장 데스크톱 브라우저가 Chrome·Edge·Firefox·Safari의 로그인·히스토리를 가져와 내가 열어 둔 탭을 그대로 읽고 조작(프로필 유지, 크로미움 확장 설치) · /automation으로 타이머·크론·MCP 이벤트에 프롬프트·스크립트·셸 명령 실행 · 로그인·2FA·결제는 사용자에게 넘김 · 2026-11-26 공지로 Hy4 Flash 모델이 그 주말까지 OpenCode 전용 무료(하루 10T tokens 처리량)로 제공 · 2026-11-29 v2.4.3 Automations 화면(사이드바·Home)에서 서버별 예약·이벤트 자동화의 대상 세션을 보고 일시정지·재개·삭제, 테마 11종 추가와 기존 35종 WCAG 2.2 대비 보정, 코드블록·터미널 기본 폰트 OpenMono · 2026-12-03 **v2.4.4**: 플러그인의 `session.http.request` 훅이 `event.response`로 모델 HTTP 요청을 직접 응답(맞춤 게이트웨이·모의·요청 가로채기), 설정 창을 별도 창으로 분리해 창 사이를 실시간 동기, 5색 스와치·미리보기가 있는 테마 선택, 세션 ID를 명령 팔레트에 붙여 다른 서버의 세션으로 바로 이동·`opencode://session/` 딥링크 · 2026-12-04 **v2.4.5** 핫픽스(설정이 바뀌면 TUI 텍스트영역 키바인딩을 재시작 없이 즉시 반영) · v2.4.4 추가분: 모델 선택기에 **Free 섹션**과 OpenCode 계정 전환기·Go 사용량 미터·로그인 우선 연결 흐름, 관리 정책 `experimental.tool.auto`·`experimental.permission.save`(셸 거부 정책이 켜져 있으면 해석할 수 없는 명령은 확인 요구), `models.dev` 권장 API를 기본 사용(기존 `recommended_api` 플래그 제거), `opencode machine update`로 원격 워커 업데이트, 버전이 붙은 MCP 스킬은 기본으로 묻지 않고 실행",
+      "scope": "MIT 오픈소스 무료 · 계정 없이 무료 모델, 로컬 모델·다른 구독 연동 · v2.4.0 내장 데스크톱 브라우저가 Chrome·Edge·Firefox·Safari의 로그인·히스토리를 가져와 내가 열어 둔 탭을 그대로 읽고 조작(프로필 유지, 크로미움 확장 설치) · /automation으로 타이머·크론·MCP 이벤트에 프롬프트·스크립트·셸 명령 실행 · 로그인·2FA·결제는 사용자에게 넘김 · 2026-11-26 공지로 Hy4 Flash 모델이 그 주말까지 OpenCode 전용 무료(하루 10T tokens 처리량)로 제공 · 2026-11-29 v2.4.3 Automations 화면(사이드바·Home)에서 서버별 예약·이벤트 자동화의 대상 세션을 보고 일시정지·재개·삭제, 테마 11종 추가와 기존 35종 WCAG 2.2 대비 보정, 코드블록·터미널 기본 폰트 OpenMono · 2026-12-03 **v2.4.4**: 플러그인의 `session.http.request` 훅이 `event.response`로 모델 HTTP 요청을 직접 응답(맞춤 게이트웨이·모의·요청 가로채기), 설정 창을 별도 창으로 분리해 창 사이를 실시간 동기, 5색 스와치·미리보기가 있는 테마 선택, 세션 ID를 명령 팔레트에 붙여 다른 서버의 세션으로 바로 이동·`opencode://session/` 딥링크 · 2026-12-04 **v2.4.5** 핫픽스(설정이 바뀌면 TUI 텍스트영역 키바인딩을 재시작 없이 즉시 반영) · v2.4.4 추가분: 모델 선택기에 **Free 섹션**과 OpenCode 계정 전환기·Go 사용량 미터·로그인 우선 연결 흐름, 관리 정책 `experimental.tool.auto`·`experimental.permission.save`(셸 거부 정책이 켜져 있으면 해석할 수 없는 명령은 확인 요구), `models.dev` 권장 API를 기본 사용(기존 `recommended_api` 플래그 제거), `opencode machine update`로 원격 워커 업데이트, 버전이 붙은 MCP 스킬은 기본으로 묻지 않고 실행 · 2026-12-04 **v2.4.5**: MCP 서버 연결이 끊겨도 도구 목록을 유지하고 다음 호출에 재연결, 첫 시작 실패는 백오프(2초~2,048초)로 재시도, 명령·URL이 사라진 서버(404·410)는 제거, `mcp_resilience` 플래그 제거 · 데스크톱 **질문 UI**(클릭·숫자키·직접 입력, 질문·답의 Markdown 검사) · 자동화 목록의 **Run now**로 일정을 옮기지 않고 한 번 실행",
       "mission": {
         "title": "OpenCode + Browse로 버그 2건 고치고 화면 확인",
         "goal": "1주 안에 OpenCode로 저장소 버그 2건을 고치고 OpenCode Browse로 로그인된 화면을 직접 확인해 배포한다",
@@ -365,7 +365,7 @@
       "free": "free",
       "badge": "무료 $0",
       "one": "Windsurf가 이름을 바꾼 AI 코드 에디터. Tab 자동완성은 무제한이고, 12월 8일까지 새 SWE-2.1 모델을 무료로 쓴다.",
-      "scope": "$0 Free 플랜(카드 불필요) · 무제한 Tab 자동완성·인라인 편집 + 일·주간으로 리셋되는 무료 에이전트 할당량(무료는 SWE 계열 모델만) · 2026-11-24 출시 SWE-2.1과 Cerebras 기반 SWE-2.1 Ultrafast가 2026-12-08까지 Devin Desktop과 CLI에서 무료",
+      "scope": "$0 Free 플랜(카드 불필요) · 무제한 Tab 자동완성·인라인 편집 + 일·주간으로 리셋되는 무료 에이전트 할당량(무료는 SWE 계열 모델만) · 2026-11-24 출시 SWE-2.1과 Cerebras 기반 SWE-2.1 Ultrafast가 2026-12-08까지 Devin Desktop과 CLI에서 무료 · 2026-12-04 18:00 UTC부로 **SWE-2 Flash 무료 종료**, **SWE-2.1 무료는 2026-12-08(태평양시간)까지**",
       "mission": {
         "title": "Devin Desktop 무료 할당량으로 랜딩 페이지 다듬기",
         "goal": "2주 안에 Devin Desktop Free로 랜딩 페이지 문구와 레이아웃을 다듬고 모바일 화면까지 확인한다",
@@ -478,7 +478,7 @@
       "free": "free",
       "badge": "무료 티어 · $10 충전 시 하루 1,000회",
       "one": "여러 모델을 한 API로 갈아 쓰는 라우터의 무료 모델. `openrouter/free`가 요청에 맞는 무료 모델로 알아서 보내 준다.",
-      "scope": "무료 `:free` 모델은 분당 20회·하루 50회, 계정에 한 번 $10 이상 충전하면 하루 1,000회로 올라감(실패한 요청도 일일 한도에 포함) · `openrouter/free` 라우터가 도구 호출·이미지 이해·구조화 출력처럼 요청에 필요한 기능을 갖춘 무료 모델로 골라 보내고, 막히면 무료 모델 안에서만 폴백 · 2026-12-04 기준 무료 `:free` 모델은 계속 늘어 목록에 상위 16종이 표시됨 — Nemotron 3 Ultra(1M) · ERNIE-5.5-Flash-Preview(1M) · Nemotron 3.5 Super VL(1M) · Perplexity Decider V1.3 · Particle-1(1.05M) · Nemotron 3.5 Lightning(1M) · ScaleDown Toolcall(1M, 2026-12-01) · Nemotron 3 Nano Omni(256K) · LFM3-1.7B(262K) · **Flint 1.1**(262K, 2026-12-02 Flint을 대체) · Decider Flash V1.3 등 · 쓰임도 넓어져 결정·분류용 Decider, 도구 호출만 돌려주는 Toolcall 같은 특수 모델까지 무료로 들어옴 · 무료 목록은 자주 바뀜: Ling 3.2 Flash는 2026-11-26에 무료가 끝나고 MiniMax M3.1 Flash·Dots3-Note Preview 등도 유료로 돌아섰으며 새 무료 모델이 계속 들어옴 · 폴백 배열에 유료 모델을 넣으면 무료 모델이 막힐 때 그대로 청구되니 `:free`만 넣거나 `openrouter/free` 단독으로 쓸 것 · 한국 KT의 믿:음 K 3.0 Pro(2026-11-30 프리뷰 공개)는 무료 목록에 없고 입력 $0.20·출력 $0.80(100만 토큰)의 유료 모델",
+      "scope": "무료 `:free` 모델은 분당 20회·하루 50회, 계정에 한 번 $10 이상 충전하면 하루 1,000회로 올라감(실패한 요청도 일일 한도에 포함) · `openrouter/free` 라우터가 도구 호출·이미지 이해·구조화 출력처럼 요청에 필요한 기능을 갖춘 무료 모델로 골라 보내고, 막히면 무료 모델 안에서만 폴백 · 2026-12-04 기준 무료 `:free` 모델은 계속 늘어 목록에 상위 16종이 표시됨 — Nemotron 3 Ultra(1M) · ERNIE-5.5-Flash-Preview(1M) · Nemotron 3.5 Super VL(1M) · Perplexity Decider V1.3 · Particle-1(1.05M) · Nemotron 3.5 Lightning(1M) · ScaleDown Toolcall(1M, 2026-12-01) · Nemotron 3 Nano Omni(256K) · LFM3-1.7B(262K) · **Flint 1.1**(262K, 2026-12-02 Flint을 대체) · Decider Flash V1.3 등 · 쓰임도 넓어져 결정·분류용 Decider, 도구 호출만 돌려주는 Toolcall 같은 특수 모델까지 무료로 들어옴 · 무료 목록은 자주 바뀜: Ling 3.2 Flash는 2026-11-26에 무료가 끝나고 MiniMax M3.1 Flash·Dots3-Note Preview 등도 유료로 돌아섰으며 새 무료 모델이 계속 들어옴 · 폴백 배열에 유료 모델을 넣으면 무료 모델이 막힐 때 그대로 청구되니 `:free`만 넣거나 `openrouter/free` 단독으로 쓸 것 · 한국 KT의 믿:음 K 3.0 Pro(2026-11-30 프리뷰 공개)는 무료 목록에 없고 입력 $0.20·출력 $0.80(100만 토큰)의 유료 모델 · 2026-12-05 기준 무료 목록에 **`stealth/tinsel-alpha`**(2026-12-04 공개, 1,048,576 문맥, 입력·출력 $0, 도구 호출·JSON 스키마 출력 지원)가 올라와 있고 Nous Portal도 같은 모델을 무료로 제공",
       "mission": {
         "title": "OpenRouter 무료 모델로 뉴스 요약 실험",
         "goal": "1주 안에 OpenRouter 무료 모델 2개로 뉴스 요약 품질을 비교하고 쓸 모델 1개를 고른다",
@@ -1006,7 +1006,7 @@
       "free": "free",
       "badge": "오픈소스 MIT · 로컬",
       "one": "AMD가 MIT로 공개한 PC용 에이전트 공장. 기본이 로컬 추론이라 클라우드 요금 없이 대화·문서·웹·기억·스킬을 한 에이전트로 돌린다.",
-      "scope": "MIT 오픈소스 무료(2026-11-29 v0.27.0) · 기본 로컬 추론, 클라우드는 선택이며 `gaia config set network_policy local_ai_only`로 클라우드 모델을 전면 차단 · 하네스 둘: Python `gaiapy`(모든 도구)와 네이티브 C++ `gaiacpp`(베타, 즉시 뜨고 메모리 적게 씀) · 데스크톱 앱·터미널 UI, 데스크톱의 브라우저 창에서 보는 탭을 읽고 조작 · RAG(50+ 형식 문서 인덱싱·의미 검색)·Whisper 음성·Qwen3-VL 비전·MCP 클라이언트·`SKILL.md` 스킬 · `gaia eval agent --fix`가 실패 시나리오를 고쳐 다시 돌리는 에이전트 공장, SDK로 내 하네스 제작 · v0.27에서 16GB 이하 PC는 Qwen3.5-2B 기본, 구글·마이크로소프트 계정 여러 개 연결, 자격증명 암호화 보관함, `/research` 인용, `/스킬이름` 실행 · Ryzen AI 300 이상 권장(macOS는 Apple Silicon), Windows·Linux·macOS 설치본",
+      "scope": "MIT 오픈소스 무료(2026-11-29 v0.27.0) · 기본 로컬 추론, 클라우드는 선택이며 `gaia config set network_policy local_ai_only`로 클라우드 모델을 전면 차단 · 하네스 둘: Python `gaiapy`(모든 도구)와 네이티브 C++ `gaiacpp`(베타, 즉시 뜨고 메모리 적게 씀) · 데스크톱 앱·터미널 UI, 데스크톱의 브라우저 창에서 보는 탭을 읽고 조작 · RAG(50+ 형식 문서 인덱싱·의미 검색)·Whisper 음성·Qwen3-VL 비전·MCP 클라이언트·`SKILL.md` 스킬 · `gaia eval agent --fix`가 실패 시나리오를 고쳐 다시 돌리는 에이전트 공장, SDK로 내 하네스 제작 · v0.27에서 16GB 이하 PC는 Qwen3.5-2B 기본, 구글·마이크로소프트 계정 여러 개 연결, 자격증명 암호화 보관함, `/research` 인용, `/스킬이름` 실행 · Ryzen AI 300 이상 권장(macOS는 Apple Silicon), Windows·Linux·macOS 설치본 · 2026-12-05 **v0.27.2**: **Claude Code 플러그인**이 gaiacpp를 서브 에이전트로 실행하고 첫 사용에 GAIA를 설정, gaiacpp가 MCP 번들로도 제공 · 데스크톱 앱에 터미널 탭, **OpenAI 호환 클라우드 제공자**(Venice는 키만) 추가, Fast·Full 모드가 한 기억을 공유 · `gaia memory forget --learned`로 배운 절차 삭제, 전체 접근에서도 작업 폴더 밖 셸 읽기 차단(`GAIA_ALLOWED_PATHS`가 있으면 전체 접근 거부), 채팅 제목의 비밀번호·코드·카드번호 마스킹",
       "mission": {
         "title": "GAIA 로컬 문서 비서 만들기",
         "goal": "2주 안에 GAIA 데스크톱 앱에 내 문서 폴더를 인덱싱해 오프라인에서 근거 있는 답을 받고, 스킬 하나를 `/이름`으로 실행한다",
@@ -1019,7 +1019,7 @@
       "color": "#fbbf24",
       "limit": "MIT 무료 · 로컬 추론",
       "role": "local",
-      "source": "https://github.com/amd/gaia/releases/tag/v0.27.0"
+      "source": "https://github.com/amd/gaia/releases/tag/v0.27.2"
     },
     {
       "id": "webbrain",
@@ -1572,6 +1572,98 @@
       "limit": "로컬 웨이트 · 토큰 0원",
       "role": "code",
       "source": "https://github.com/QwenLM/qwen4"
+    },
+    {
+      "id": "openclaw",
+      "cat": "assistant",
+      "name": "OpenClaw",
+      "en": "OpenClaw Foundation · MIT",
+      "free": "free",
+      "badge": "오픈소스 MIT · 내 컴퓨터",
+      "one": "내 컴퓨터에서 돌면서 왓츠앱·텔레그램·슬랙 같은 쓰던 채팅으로 부르는 무료 개인 비서. 모델만 내 키나 로컬로 연결하면 구독료가 없다.",
+      "scope": "**MIT** 오픈소스, OpenClaw Foundation(미국 501(c)(3))이 관리하며 **유료 티어·호스팅 서비스·토큰이 없음**(데스크톱 앱 무료) · **2026-12-05 v2026.12.3**: 중단된 플러그인 설치는 기능 승인 전까지 로드되지 않고, 모델이 도구 호출에서 멈추면 백업 모델로 넘어가며 레이트리밋 뒤 같은 명령을 다시 돌리지 않음 · Stop이 실행 중인 턴만 멈추고 대기 메시지는 보존 · ACP 기록 복구(Claude Code에서 넘어온 대화 포함)·긴 대화 복구·Slack·Feishu 스레드 연속성·윈도 업그레이드/재설치 복구 · Talk에 **Gemini 4 Live**(카메라가 보는 화면 기반 응답 선택)와 **Gemini 4 Live Translate** 추가 · **Gateway** 하나가 세션·도구·이벤트·채널·상태를 쥐고 Control UI·CLI/TUI·데스크톱(macOS 26.2+)·iOS·Android·웹으로 접속, Discord·iMessage·Slack·Teams·Telegram·WhatsApp·Signal·Google Chat 등 **20개 이상 채널** · MCP 서버·서브에이전트·병렬 에이전트·스크립트용 비대화형 모드 · 상태·기억·자격증명은 내 하드웨어에 남고 모델·하네스(Claude·Codex·로컬 모델)는 플러그인으로 교체 · `openclaw onboard --install-daemon` → `openclaw dashboard` · 기본 세션의 도구는 호스트에서 실행되므로 샌드박스·노출 가이드를 먼저 읽어야 함",
+      "mission": {
+        "title": "OpenClaw로 텔레그램 비서 붙이기",
+        "goal": "1주 안에 OpenClaw Gateway를 노트북에 띄우고 텔레그램에서 내 로컬 모델로 오늘 일정과 파일 요약을 받는다",
+        "context": "무료 오픈소스, 로컬 모델 또는 내 API 키, 하루 1시간, 예산 0원"
+      },
+      "agentId": "openclaw",
+      "injectable": true,
+      "self": false,
+      "initial": "Cl",
+      "color": "#5eead4",
+      "limit": "MIT · 구독료 없음",
+      "role": "exec",
+      "source": "https://openclaw.ai/"
+    },
+    {
+      "id": "openhands",
+      "cat": "coding",
+      "name": "OpenHands",
+      "en": "OpenHands · MIT · Agent Canvas",
+      "free": "partial",
+      "badge": "오픈소스 MIT · 94.9k★",
+      "one": "94,922★ 오픈소스 소프트웨어 개발 에이전트. 데스크톱 Agent Canvas나 Docker 셀프호스트로 코드를 쓰고 명령을 돌리고 자동화까지 맡긴다.",
+      "scope": "**MIT** 오픈소스, 94,922★·포크 12,741(2026-12-05, 저장소 2024-03-13 생성) · **v1.49.0**(2026-12-03 릴리스, 12-05 배포): 자동화에서 여러 이벤트를 검색 가능한 제공자 라벨로 한 번에 선택, 설정 콤보박스 UI 수정 · 데스크톱 앱 **OpenHands Agent Canvas**(macOS dmg·Windows exe·Linux deb/AppImage)와 Docker 셀프호스트·클라우드 · 자동화(예약·이벤트)와 팩토리로 에이전트 팀·반복 작업을 구성, 실행 결과를 세션에서 확인 · 애플 서명 전이라 macOS 첫 실행 때 Gatekeeper가 손상으로 표시할 수 있어 `xattr -dr com.apple.quarantine`로 한 번 풀어야 함 · 모델은 내 API 키나 로컬 모델이라 사용료 별도 → 부분 무료",
+      "mission": {
+        "title": "OpenHands로 실패 테스트 자동 수정",
+        "goal": "1주 안에 OpenHands를 Docker로 띄워 실패하는 테스트 하나를 고치는 자동화를 만들고 결과 PR을 확인한다",
+        "context": "셀프호스트 무료, 모델은 OpenRouter 무료 키, 평일 저녁 1시간, 예산 0원"
+      },
+      "agentId": "openhands",
+      "injectable": true,
+      "self": false,
+      "initial": "Oh",
+      "color": "#c4b5fd",
+      "limit": "MIT · 모델 비용 별도",
+      "role": "code",
+      "source": "https://github.com/OpenHands/OpenHands"
+    },
+    {
+      "id": "ccode",
+      "cat": "coding",
+      "name": "CCode",
+      "en": "CCode · 터미널 코딩 에이전트",
+      "free": "free",
+      "badge": "무료 $10/월 · 카드 불필요",
+      "one": "터미널 코딩 에이전트. GitHub만 연결하면 매달 $10어치 무료 크레딧으로 GLM·Kimi·Qwen·DeepSeek 7개 오픈 모델을 쓴다.",
+      "scope": "**Free 플랜 $0/월**: GitHub 계정을 연결하면 **매달 $10 크레딧**(5시간마다 $2·매주 $5·매달 $10으로 나눠 충전) — GLM 5.4·GLM 5.3·GLM 5.3 Flash·Kimi K3.1 Pro·Qwen 4 Max·Qwen 3.8 Max·DeepSeek V4.1 Flash **7개 오픈 모델**에 모델 정가로 차감(GLM 5.4 기준 약 650요청, DeepSeek V4.1 Flash 약 23,100요청), 카드 불필요 · 한 GitHub 계정이 CCode 계정 하나를 열어 줌 · 파일을 읽고 고치고 명령을 돌려 테스트까지 스스로 확인하며, 편집 전 diff를 보여 주고 예/예·다시 묻지 않음/자동/아니오로 승인 · **내 키를 붙이면(BYOK) 플랜 없이도 동작**, Starter $1/월($5 크레딧)·$10/월($70 크레딧)은 27개 모델·동시 8세션 · macOS·Linux·Windows(Intel·ARM), Node 18+, `npm i -g @ccode-si/cli`",
+      "mission": {
+        "title": "CCode 무료 크레딧으로 버그 하나 고치기",
+        "goal": "2주 안에 CCode를 GitHub로 연결해 무료 크레딧만으로 실패 테스트 1건을 고치고 크레딧 소모를 확인한다",
+        "context": "무료 플랜 $10/월, 기존 프로젝트, 평일 저녁 1시간, 결제 없음"
+      },
+      "agentId": "ccode",
+      "injectable": true,
+      "self": false,
+      "initial": "Cc",
+      "color": "#c4b5fd",
+      "limit": "$10/월 무료 크레딧",
+      "role": "code",
+      "source": "https://ccode.si/"
+    },
+    {
+      "id": "tradingagents",
+      "cat": "local",
+      "name": "TradingAgents",
+      "en": "Tauric Research · 금융 리서치 팀",
+      "free": "partial",
+      "badge": "Apache-2.0 · 125k★",
+      "one": "주식·거시·퀀트·리스크 전문 에이전트 4명이 병렬로 조사해 모든 수치에 출처를 붙여 답하는 터미널 금융 리서치 앱. 매매는 하지 않는다.",
+      "scope": "**Apache-2.0**, 125,455★·포크 23,998(2026-12-05, 저장소 2024-12-28 생성) · **v1.0.0**(2026-11-24) → **v1.0.2**(2026-12-04): 한도(시간·단계·토큰)에 닿아도 지금까지 조사로 답을 마무리하고 빠진 것을 밝힘, 전문가 보고서가 잘리지 않고 리드 에이전트에 전달, OpenAI 호환 서버의 중간 끊김 재시도, 기본 모델 Gemini 4 Carbon(폐기된 Argon 제거) · **Equity Research·Macro Strategy·Quant Research·Risk Analysis** 4개 전문 에이전트가 각자 문맥에서 병렬 조사 후 종합 · 16개 내장 리서치 스킬(실적 리뷰·공시 검토·DCF·시나리오·기술적 분석 등), 내 에이전트·스킬을 Markdown으로 추가 · Plan 모드(Shift+Tab)에서 조사 계획을 먼저 검토, 모든 수치에 출처 표기와 번호 매긴 출처 목록 · 데이터는 Tauric API 키(시세·재무제표·공시·뉴스·경제지표·예측시장 확률), 모델은 Tauric AI·OpenAI·Anthropic·Google·DeepSeek·OpenRouter·ChatGPT 구독 로그인·vLLM/Ollama · `/export`로 PDF 리포트·Markdown 저장, `tradingagents -p`·`--json`·`--limit`로 스크립트 실행 · 설치 `curl -fsSL https://tauric.ai/tradingagents/install.sh | sh` 또는 `npm i -g @tauric/tradingagents` · 앱은 무료지만 모델·데이터 비용 별도 → 부분 무료",
+      "mission": {
+        "title": "TradingAgents로 종목 리서치 리포트",
+        "goal": "2주 안에 관심 종목 1개를 TradingAgents로 분석해 출처가 붙은 PDF 리포트를 만들고 쟁점 3개를 정리한다",
+        "context": "내 OpenAI 키 또는 ChatGPT 로그인, Tauric 키 1개월, 주말 2시간, 투자 판단은 직접"
+      },
+      "agentId": "tradingagents",
+      "injectable": true,
+      "self": false,
+      "initial": "Ta",
+      "color": "#fbbf24",
+      "limit": "앱 무료 · 모델·데이터 별도",
+      "role": "research",
+      "source": "https://github.com/TauricResearch/TradingAgents"
     }
   ]
 }
