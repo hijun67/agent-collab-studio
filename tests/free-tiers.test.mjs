@@ -305,6 +305,13 @@ test("화면 — 신청 버튼이 API 로 접수하고 '신청 접수됨' 안내
   assert.match(css, /\.ctl-freetier\s*\{/);
 });
 
+test("화면 — 무료 한도 카드가 **굵게**·`코드` 표시를 글자로 노출하지 않는다", () => {
+  assert.match(app, /<div class="ft-limit"><span>무료 한도<\/span><p>' \+ scopeText\(s\.limit\)/, "한도를 scopeText 로 렌더");
+  assert.match(app, /<p class="ft-why">' \+ scopeText\(s\.why\)/, "추천 이유도 scopeText");
+  assert.match(app, /s\.steps\.map\(\(x\) => '<li>' \+ scopeText\(x\)/, "가입 절차도 scopeText");
+  assert.match(css, /\.ft-limit p code, \.ft-why code, \.ft-steps code, \.ft-note code/);
+});
+
 test("헬스 체크 — 무료 한도 메뉴와 가입 신청 기능을 알린다", () => {
   assert.match(health, /freeTierPicks: true/);
   assert.match(health, /freeTierServices: FREE_TIER_CATALOG\.services\.length/);

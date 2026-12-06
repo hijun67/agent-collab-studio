@@ -3036,17 +3036,17 @@
       : (s.phone ? '<span class="ft-need is-warn">📱 전화 인증</span>' : '<span class="ft-need is-good">카드 불필요</span>');
     const docs = s.docs ? '<a class="ft-doc" href="' + esc(s.docs) + '" target="_blank" rel="noopener noreferrer">한도·약관 ↗</a>' : '';
     const steps = (s.steps || []).length
-      ? '<ol class="ft-steps">' + s.steps.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ol>'
+      ? '<ol class="ft-steps">' + s.steps.map((x) => '<li>' + scopeText(x) + '</li>').join('') + '</ol>'
       : '';
     return '<article class="ft-card tone-' + esc(s.tone || 'free') + '" data-ft-service="' + esc(s.id) + '" style="--ftc:' + esc(cat.color) + '">' +
       '<div class="ft-top"><div class="ft-name"><b>' + esc(s.name) + '</b><span>' + esc(s.en) + ' · ' + esc(s.provider) + '</span></div>' +
       '<span class="ft-tag">' + esc(s.badge) + '</span></div>' +
-      '<div class="ft-limit"><span>무료 한도</span><p>' + esc(s.limit) + '</p></div>' +
-      '<p class="ft-why">' + esc(s.why) + '</p>' +
+      '<div class="ft-limit"><span>무료 한도</span><p>' + scopeText(s.limit) + '</p></div>' +
+      '<p class="ft-why">' + scopeText(s.why) + '</p>' +
       '<div class="ft-needs">' + needs + warn +
       '<span class="ft-need">난이도 ' + esc(s.difficulty) + '</span><span class="ft-need">' + esc(s.access) + '</span></div>' +
       steps +
-      (s.note ? '<p class="ft-note">' + esc(s.note) + '</p>' : '') +
+      (s.note ? '<p class="ft-note">' + scopeText(s.note) + '</p>' : '') +
       '<div class="ft-links"><a class="ft-signup-link" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">가입 페이지 ↗</a>' + docs + '</div>' +
       ftActionHtml(s) +
       '</article>';
