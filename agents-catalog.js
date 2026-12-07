@@ -1,8 +1,8 @@
 /* 자동 생성 파일 — 원본은 agents-catalog.json 입니다. 직접 고치지 마세요. */
 window.ACS_CATALOG = {
-  "version": "3.6.0",
-  "updated": "2026-12-06",
-  "note": "무료 에이전트 가이드(GUIDE) 66개 항목과 팀 투입 역할 정의. 일일 스캔은 tools 배열에 항목을 추가하고 injectable·role을 지정하면 된다. status(tone·label·note)가 있으면 카드에 상태 띠로 표시된다.",
+  "version": "3.7.0",
+  "updated": "2026-12-07",
+  "note": "무료 에이전트 가이드(GUIDE) 70개 항목과 팀 투입 역할 정의. 일일 스캔은 tools 배열에 항목을 추가하고 injectable·role을 지정하면 된다. status(tone·label·note)가 있으면 카드에 상태 띠로 표시된다.",
   "roles": [
     {
       "id": "lead",
@@ -1665,6 +1665,98 @@ window.ACS_CATALOG = {
       "limit": "앱 무료 · 모델·데이터 별도",
       "role": "research",
       "source": "https://github.com/TauricResearch/TradingAgents"
+    },
+    {
+      "id": "vibe",
+      "cat": "coding",
+      "name": "Mistral Vibe",
+      "en": "구 Le Chat · Vibe for work + code",
+      "free": "free",
+      "badge": "무료 $0 · 코딩 세션 제한",
+      "one": "유럽 Mistral이 Le Chat을 \"큰 코드베이스용 코딩 에이전트\"로 다시 만든 앱. 채팅·업무·코딩을 한 제품으로 묶었고, 무료 플랜에도 제한된 코딩 세션이 들어 있다.",
+      "scope": "**2026-12-05** Le Chat을 Vibe로 개명·재구성 — 한 제품이 세 모드로: **Vibe Work**(스킬·워크플로·커넥터 100+·예약 작업), **Vibe Code**(터미널 CLI·VS Code 확장·JetBrains·Zed는 Agent Client Protocol·GitHub 저장소에 묶인 관리형 클라우드 샌드박스의 웹 코딩 세션), **Vibe Chat**(기존 Le Chat) · **CLI는 Apache-2.0 오픈소스**, 에이전트는 **Mistral Large 4**로 동작 · 터미널·데스크톱(macOS·Windows, Linux 예정)·웹·iOS·Android·Slack · 팀이 오프라인일 때도 에이전트가 코드를 쓰고 테스트해 **PR을 열어 두는** 비동기 작업, 자기 추론의 빈틈을 짚는 데모(SSRF 취약점 추적) 포함 · 요금: **Free $0** — 제한된 메시지·웹 검색·**제한된 코딩 세션**, 기본 이미지 생성, 100+ 커넥터, Mistral Studio / **Pro $14.99**(종일 코딩·확장 사고·심층 리서치·CLI 전체) / Education $5.99 / Team $24.99·사용자 / Enterprise · 기존 Le Chat의 대화·설정·플랜은 그대로 이어짐(`mistral.ai/pricing`)",
+      "mission": {
+        "title": "Vibe 무료 플랜으로 큰 저장소 첫 손질",
+        "goal": "1주 안에 Vibe Code로 기존 저장소의 버그 1건을 고쳐 PR까지 열어 본다",
+        "context": "무료 코딩 세션, 하루 1시간, 예산 0원, PR은 직접 확인 후 병합"
+      },
+      "agentId": "vibe",
+      "injectable": true,
+      "self": false,
+      "initial": "Vi",
+      "color": "#c4b5fd",
+      "limit": "무료 · 코딩 세션 제한",
+      "role": "ide",
+      "source": "https://mistral.ai/products/vibe"
+    },
+    {
+      "id": "openagents-desktop",
+      "cat": "coding",
+      "name": "OpenAgents Desktop",
+      "en": "Apache-2.0 · 로컬 Qwen4 코딩 에이전트",
+      "free": "free",
+      "badge": "Apache-2.0 · 로컬 Qwen4",
+      "one": "로그인도 결제도 없이 내 컴퓨터에서 Qwen4로 코드를 쓰는 오픈소스 데스크톱 에이전트. 모델 파일은 BitTorrent로 나눠 받는다.",
+      "scope": "**Apache-2.0**(저장소 2023-11-07 생성, 2026-12-06 기준 474★) · **v1.0.0-rc11**(2026-12-06): `/tbench`로 Harbor Terminal-Bench **155개 과제**를 격리 컨테이너에서 풀고 새 컨테이너에서 채점, **Agent Q Q0~Q6** 기호 런타임(문법 제약·예측 후 검증·권한 오염 추적), 데스크톱을 프로그램으로 몰고 가는 **`/v1` REST+SSE·OpenAI 호환 `/v1/chat/completions`·MCP 서버·`oa-desktop` CLI**, 팀 초대와 Managed Agents Protocol v1 · **2026-12-05 rc8에서 로컬 Qwen 4 코딩 에이전트 추가** — 로그인·결제 불필요, 데이터는 내 컴퓨터, 오프라인 동작, M5 Max·RTX 4080에서 초당 약 60토큰(최적화판은 100+ 예고) · **모델 토렌트**: BitTorrent v1+v2(BEP 52)로 Qwen4 GGUF 같은 모델 스웜을 나눠 받고 NAT 뒤에서도 시드(`openagents-swarm`) · 설치본: macOS arm64 서명·공증 dmg, Windows x64 CUDA·arm64, Linux x86_64·arm64 AppImage/deb, iOS TestFlight, Android APK · 내 Claude Code·Codex 구독이나 API 키도 붙일 수 있음(임베디드 하네스)",
+      "mission": {
+        "title": "OpenAgents로 오프라인 코딩 첫 실행",
+        "goal": "1주 안에 OpenAgents Desktop에 로컬 Qwen4를 받아 작은 저장소의 테스트 실패 1건을 고친다",
+        "context": "맥(애플 실리콘)·윈도 PC, 로그인 없음, 예산 0원, 네트워크는 모델 내려받을 때만"
+      },
+      "agentId": "openagents-desktop",
+      "injectable": true,
+      "self": false,
+      "initial": "Op",
+      "color": "#c4b5fd",
+      "limit": "무료 · 로컬 Qwen4",
+      "role": "code",
+      "source": "https://openagents.com"
+    },
+    {
+      "id": "friday",
+      "cat": "local",
+      "name": "Friday",
+      "en": "MIT · 내 CLI 에이전트 함대 지휘",
+      "free": "free",
+      "badge": "MIT · 계정 불필요",
+      "one": "이미 쓰는 Claude Code·Codex·Cursor 등 20여 코딩 에이전트에게 일 하나를 맡기면, 계획을 나눠 각자 고치고 서로 검토하며 끝낼 때까지 이어 가는 데스크톱 오케스트레이터.",
+      "scope": "**MIT** 오픈소스, 계정 불필요, 자체 모델 없음(내 구독·키로만 동작), `127.0.0.1`에만 열림(익명 사용 카운트는 끌 수 있음) · **v0.4.12**(2026-12-06), 그 전날 **v0.4.11**: 코딩 스레드가 **탭 그룹**(채팅·파일·Changes·브라우저·터미널·PR·검사)으로 나뉘고, 파일을 바꾼 모든 실행에 **Verified / Not proven / Failed / Needs you** 판정과 그 근거 표시(실패는 최대 3회 재시도, 다른 에이전트 리뷰 1클릭), 프로젝트마다 **Captain**을 두고 목표만 주면 계획·실행·승인 대기, Changes에서 커밋→Push→PR 생성, 결정은 입력창 위에 고정 · **에이전트 20여 종**: Claude Code·Codex·Cursor·GitHub Copilot 포함, ACP를 따르는 에이전트면 무엇이든 · **한도에 걸리면** 다른 에이전트가 진행 기록을 이어받고, 끝난 작업은 다른 모델이 검토 · **Crew**: 역할·기억·루틴을 가진 상주 팀원이 GitHub 이슈·메일 도착에 깨어남, **Friday IDE**(에디터 옆에 에이전트), 목업·페이지·시안 3안을 채팅에 그림 · 에이전트마다 별도 worktree·브랜치, 위험한 실행은 **Docker 샌드박스** · macOS·Windows·Linux(서명된 맥 빌드·윈도 설치본·AppImage), 1,000+ 다운로드, 혼자 만드는 초기 프로젝트라 빠르게 바뀜 · 호스팅 \"Friday Team\"은 유료, 앱은 무료",
+      "mission": {
+        "title": "Friday로 내 CLI 에이전트 3명 지휘",
+        "goal": "2주 안에 Friday에 저장소 작업 하나를 맡겨 3개 에이전트가 나눠 끝낸 PR을 받아 본다",
+        "context": "이미 쓰는 Claude Code·Codex 구독, 주말 2시간, 예산 0원, 병합은 직접"
+      },
+      "agentId": "friday",
+      "injectable": true,
+      "self": false,
+      "initial": "Fr",
+      "color": "#fbbf24",
+      "limit": "오픈소스 MIT · 내 구독",
+      "role": "local",
+      "source": "https://www.tryfridaywork.com/"
+    },
+    {
+      "id": "opsh",
+      "cat": "local",
+      "name": "opsh",
+      "en": "Operator Shell · SSH 서버 운영 에이전트",
+      "free": "partial",
+      "badge": "MIT · SSH 운영",
+      "one": "리눅스 서버에 SSH로 붙어 명령을 짜고 실행하는 터미널 에이전트. 건드려도 되는 호스트를 먼저 고르게 하고, 안전하다고 증명되지 않은 명령은 실행 전에 물어본다.",
+      "scope": "**MIT**(2026-12-06 Show HN 공개), 단일 바이너리 · 호스트 목록을 **엔진이 강제**해 모델이 말로 무시할 수 없게 하고, 명령을 실행 전에 읽어 **읽기 전용임을 증명할 때만 자동 실행**, 수정·파괴 명령은 승인, Plan 모드는 차단 · 한 대 또는 여러 호스트에 동시 실행(호스트별 출력·타임아웃), **Plan / Build** 두 모드, 반복 작업은 **runbook**으로 저장 · Anthropic·OpenAI·Gemini·OpenAI 호환·로컬 엔드포인트의 내 키로 동작(모델 비용 별도 → 부분 무료) · 설치: `curl -fsSL https://opsh.dev/install.sh | sh`(Node 불필요) 또는 `npm i -g @opsh-dev/opsh`(Node 26.4+), Windows는 `install.ps1`, 실행 후 `/models`로 제공자 선택 · 원격 사용자의 권한 그대로 실제 명령을 실행하므로 계획·승인을 직접 확인",
+      "mission": {
+        "title": "opsh로 서버 점검 절차 표준화",
+        "goal": "2주 안에 opsh runbook 1개로 정기 점검 5단계를 자동화하고, 파괴 명령은 승인 대기로 남긴다",
+        "context": "테스트 서버 2대, 내 OpenAI 또는 로컬 모델 키, 주 1시간, 운영 서버는 Plan 모드만"
+      },
+      "agentId": "opsh",
+      "injectable": true,
+      "self": false,
+      "initial": "Os",
+      "color": "#fbbf24",
+      "limit": "오픈소스 MIT · 내 모델 키",
+      "role": "exec",
+      "source": "https://opsh.dev/"
     }
   ]
 };

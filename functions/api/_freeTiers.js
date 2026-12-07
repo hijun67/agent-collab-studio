@@ -1,7 +1,7 @@
 /* 자동 생성 파일 — 원본은 free-tier-catalog.json 입니다. 직접 고치지 마세요. */
 export const FREE_TIER_CATALOG = {
-  "version": "1.1.0",
-  "updated": "2026-12-06",
+  "version": "1.2.0",
+  "updated": "2026-12-07",
   "note": "무료 한도가 있는 AI 서비스 추천 목록 — 화면의 '🎁 무료 한도 추천' 메뉴와 /api/signup-requests 가 이 파일을 원본으로 쓴다. 일일 스캔은 services 배열에 항목을 추가·갱신하고 node scripts/free-tiers.mjs 로 사본을 다시 만든다.",
   "categories": [
     {
@@ -82,7 +82,7 @@ export const FREE_TIER_CATALOG = {
       "cat": "api",
       "tone": "free",
       "badge": "무료 모델 25종+ · 카드 불필요",
-      "limit": "무료 변형(:free) 25종 이상 — 분당 20회·하루 50회, 누적 $10 이상 충전하면 하루 1,000회. 2026-12-04 공개된 `stealth/tinsel-alpha`(1,048,576 문맥, 입력·출력 $0, 도구 호출·구조화 출력) 같은 신모델이 계속 올라옵니다.",
+      "limit": "무료 변형(:free) 25종 이상 — 분당 20회·하루 50회, 누적 $10 이상 충전하면 하루 1,000회. 2026-12-07 확인한 무료 목록에는 `stealth/tinsel-alpha`(1.05M 문맥, 스텔스 모델), `recursive/flint-v1.1:free`(262K), Nemotron 3.5 Embed 1B·8B, ScaleDown Toolcall, Perplexity Decider 1.3·Flash, Baidu ERNIE-5.5-Flash-Preview, Liquid LFM3-1.7B, Particle-1, HeyGen Voice 1 Turbo, Fish Audio S3 Pro·Transcribe 2 Pro 등이 입력·출력 $0로 올라와 있습니다.",
       "why": "여러 회사의 모델을 한 키로 부르는 게이트웨이입니다. 무료 모델만 골라 두면 한 모델이 막혀도 다음 모델로 넘어가며 협업을 이어 갈 수 있습니다.",
       "needs": [
         "Google·GitHub 또는 이메일 계정"
@@ -98,8 +98,8 @@ export const FREE_TIER_CATALOG = {
         "Create Key (무료 모델만 쓸 거면 크레딧 불필요)",
         "ACS 무료 AI 풀 OpenRouter 칸에 저장"
       ],
-      "note": "실패한 요청도 하루 무료 한도에 포함됩니다. 무료 모델은 학습에 쓰일 수 있어 민감한 내용은 피하세요. 같은 Tinsel Alpha는 Nous Portal에서도 무료로 부를 수 있습니다.",
-      "checked": "2026-12-06"
+      "note": "실패한 요청도 하루 무료 한도에 포함됩니다. Tinsel Alpha 같은 스텔스 모델은 무료 기간에 프롬프트·응답이 보관될 수 있어 민감한 내용은 피하세요. 같은 Tinsel Alpha는 Nous Portal·OpenCode에서도 무료로 부를 수 있습니다.",
+      "checked": "2026-12-07"
     },
     {
       "id": "zai-glm",
@@ -463,8 +463,8 @@ export const FREE_TIER_CATALOG = {
       "cat": "app",
       "tone": "free",
       "badge": "앱 무료 · API는 유료",
-      "limit": "Free 모드 — Vibe·Studio 월 사용 예산과 제한된 메시지·검색·코딩 세션. API 키를 만들어도 결제 활성화 전에는 402가 납니다.",
-      "why": "유럽산 모델과 Vibe 코딩 에이전트를 무료로 맛볼 수 있습니다. 다만 API 자동화에 쓰려면 유료 전환이 필요합니다.",
+      "limit": "Vibe Free $0 — 제한된 메시지·웹 검색·**제한된 코딩 세션**, 기본 이미지 생성, 커넥터 100+, Mistral Studio 접근. Pro $14.99는 종일 코딩·확장 사고·심층 리서치, 학생 $5.99, Team $24.99·사용자. API는 유료라 키를 만들어도 결제 활성화 전에는 402가 납니다.",
+      "why": "2026-12-05 Le Chat이 Vibe로 바뀌면서 채팅·업무·코딩이 한 앱이 됐습니다. 무료 플랜에서도 Mistral Large 4 기반 Vibe for code를 터미널에서 제한적으로 써 볼 수 있습니다.",
       "needs": [
         "이메일 계정"
       ],
@@ -472,15 +472,15 @@ export const FREE_TIER_CATALOG = {
       "phone": false,
       "difficulty": "보통",
       "access": "즉시",
-      "url": "https://chat.mistral.ai/",
+      "url": "https://mistral.ai/products/vibe",
       "docs": "https://docs.mistral.ai/admin/billing-usage/usage-limits/",
       "steps": [
-        "chat.mistral.ai 가입",
-        "Free 모드로 Vibe 채팅·코딩",
-        "API가 필요하면 결제 활성화"
+        "vibe.mistral.ai 또는 앱에서 가입(기존 Le Chat 계정은 그대로 이어짐)",
+        "Free 플랜으로 채팅·Vibe for code 체험",
+        "API가 필요하면 결제를 활성화해야 함"
       ],
-      "note": "Free 모드에서 만든 API 키는 결제 활성화 전까지 모델 호출이 실패합니다(HTTP 402).",
-      "checked": "2026-12-05"
+      "note": "Free·Pro 모두 공정 사용 한도가 있고 Mistral은 무료 메시지 수를 공개하지 않습니다. Free 모드에서 만든 API 키는 결제 활성화 전까지 모델 호출이 실패합니다(HTTP 402).",
+      "checked": "2026-12-07"
     },
     {
       "id": "qwen-chat",
@@ -535,6 +535,60 @@ export const FREE_TIER_CATALOG = {
       ],
       "note": "무료 크레딧은 CCode 앱 안에서만 쓰입니다. Claude·GPT 같은 유료 모델은 Starter $1/월부터이고, 내 키를 붙이면 플랜 없이도 됩니다.",
       "checked": "2026-12-06"
+    },
+    {
+      "id": "fortytwo",
+      "name": "Fortytwo",
+      "en": "Fortytwo Engine · 무료 DeepSeek V4.1 Flash",
+      "provider": "Fortytwo",
+      "cat": "api",
+      "tone": "free",
+      "badge": "무료 모델 · 카드 없이",
+      "limit": "`:free`가 붙은 모델은 잔액과 상관없이 무료 — `deepseek/deepseek-v4.1-flash-1017:free`(문맥 1,048,576·최대 출력 262,144, 도구 호출·구조화 출력)를 무료 등급에서 **분당 10회·시간 250회, 시간당 미캐시 입력 50만·출력 10만, 하루 미캐시 입력 300만·출력 100만 토큰**까지. 한도는 계정의 모든 키가 나눠 쓰고, 넘으면 429와 `Retry-After`.",
+      "why": "OpenAI 호환이라 ACS 무료 AI 풀에 키만 넣으면 100만 문맥 작업의 보조 엔진으로 바로 쓸 수 있습니다. 무료 모델은 요청 내용이 서비스 개선에 쓰이므로 민감한 자료는 피하세요.",
+      "needs": [
+        "이메일 계정"
+      ],
+      "card": false,
+      "phone": false,
+      "difficulty": "보통",
+      "access": "즉시",
+      "url": "https://platform.fortytwo.network/",
+      "docs": "https://docs.fortytwo.network/docs/limits",
+      "steps": [
+        "platform.fortytwo.network 가입",
+        "API keys → Create API key (키는 한 번만 보임)",
+        "base URL `https://api.fortytwo.network/v1` 에 키를 넣어 호출"
+      ],
+      "note": "공식 문서의 키 발급 절차는 크레딧 구매 화면을 먼저 안내하지만, 무료 모델은 **잔액 0에서도** 호출됩니다. 무료 모델 요청은 수집돼 모델 개선에 쓰일 수 있고, 예고 없이 바뀌거나 내려갈 수 있습니다.",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "dl-new",
+      "name": "dl.new",
+      "en": "Directionally Local · 코딩 에이전트 라우터",
+      "provider": "Directionally Local",
+      "cat": "api",
+      "tone": "trial",
+      "badge": "무료 10M 토큰/주 · 카드 불필요",
+      "limit": "GitHub 로그인만 하면 **주당 10M DeepSeek V4.1 Flash 토큰**(95.5% 캐시 가정)이 무료이고 카드가 필요 없습니다. 첫 한도를 다 쓰면 50M 토큰을 한 번 더 채워 주고, 주간 예산은 월요일 00:00 UTC에 다시 찹니다. 넘으면 요청이 멈출 뿐 초과 요금은 없습니다. 유료는 Starter $7·Plus $20·Max $60.",
+      "why": "Claude Code·OpenCode·Codex·Pi·T3 Code·Cline·Zed에 `dl claude` 한 줄로 붙여, 내 구독이 막혔을 때 DeepSeek V4.1 Flash로 코딩을 이어 갈 수 있습니다.",
+      "needs": [
+        "GitHub 계정(가입 기간 확인)"
+      ],
+      "card": false,
+      "phone": false,
+      "difficulty": "쉬움",
+      "access": "즉시",
+      "url": "https://dl.new/pricing",
+      "docs": "https://dl.new/",
+      "steps": [
+        "`curl -fsSL https://dl.new | sh` 로 설치",
+        "`dl` 실행 → 브라우저에서 GitHub 로그인",
+        "쓸 에이전트 선택 (`dl claude`·`dl opencode`·`dl codex` …)"
+      ],
+      "note": "무료분은 체험 성격이라 언제든 중단될 수 있고, 새로 만들었거나 신고된 GitHub 계정은 거절될 수 있습니다. 토큰 수는 95.5% 캐시를 가정한 값이라 세션이 캐시를 덜 쓰면 더 빨리 줄어듭니다.",
+      "checked": "2026-12-07"
     }
   ]
 };

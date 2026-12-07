@@ -1,4 +1,4 @@
-/* Agent Collab Studio v3.6.0 — 🎁 무료 한도 AI 추천 · 가입 신청 검증 (의존성 없음)
+/* Agent Collab Studio v3.7.0 — 🎁 무료 한도 AI 추천 · 가입 신청 검증 (의존성 없음)
  *
  *   실행: node --test tests/
  *
@@ -63,20 +63,50 @@ async function read(res) {
   return JSON.parse(await res.text());
 }
 
-test("무료 한도 카탈로그 — v1.1.0 · 2026-12-06 · 19곳(API 11 · 앱 8)", () => {
-  assert.equal(catalog.version, "1.1.0");
-  assert.equal(catalog.updated, "2026-12-06");
-  assert.equal(catalog.services.length, 19);
+test("무료 한도 카탈로그 — v1.2.0 · 2026-12-07 · 21곳(API 13 · 앱 8)", () => {
+  assert.equal(catalog.version, "1.2.0");
+  assert.equal(catalog.updated, "2026-12-07");
+  assert.equal(catalog.services.length, 21);
   assert.deepEqual(catalog.categories.map((c) => c.id), ["api", "app"]);
   const count = (cat) => catalog.services.filter((s) => s.cat === cat).length;
-  assert.equal(count("api"), 11);
+  assert.equal(count("api"), 13);
   assert.equal(count("app"), 8);
-  for (const id of ["gemini-api", "groq", "openrouter", "cloudflare-workers-ai", "vercel-ai-gateway", "cerebras", "zai-glm", "cohere", "nvidia-nim", "alibaba-qwen", "nous-portal"]) {
+  for (const id of ["gemini-api", "groq", "openrouter", "cloudflare-workers-ai", "vercel-ai-gateway", "cerebras", "zai-glm", "cohere", "nvidia-nim", "alibaba-qwen", "nous-portal", "fortytwo", "dl-new"]) {
     assert.ok(byId[id], id + " 항목이 없다");
   }
   for (const id of ["gemini-app", "chatgpt", "claude", "perplexity", "kimi", "mistral", "qwen-chat", "ccode"]) {
     assert.ok(byId[id], id + " 항목이 없다");
   }
+});
+
+test("무료 한도 카탈로그 — 12-07 추가(Fortytwo·dl.new)와 갱신(Mistral Vibe·OpenRouter)", () => {
+  const ft = byId.fortytwo;
+  assert.equal(ft.cat, "api", "fortytwo: 분류");
+  assert.equal(ft.tone, "free", "fortytwo: tone");
+  assert.equal(ft.card, false, "fortytwo: 카드 불필요");
+  assert.match(ft.limit, /deepseek-v4\.1-flash-1017:free/, "fortytwo: 무료 모델 ID");
+  assert.match(ft.limit, /하루 미캐시 입력 300만/, "fortytwo: 하루 입력 한도");
+  assert.match(ft.limit, /분당 10회/, "fortytwo: 분당 요청");
+  assert.equal(ft.url, "https://platform.fortytwo.network/", "fortytwo: 공식 링크");
+  assert.equal(ft.checked, "2026-12-07", "fortytwo: 확인일");
+
+  const dl = byId["dl-new"];
+  assert.equal(dl.cat, "api", "dl.new: 분류");
+  assert.equal(dl.tone, "trial", "dl.new: 체험성 무료");
+  assert.equal(dl.card, false, "dl.new: 카드 불필요");
+  assert.match(dl.limit, /10M DeepSeek V4\.1 Flash/, "dl.new: 주당 무료 토큰");
+  assert.match(dl.limit, /월요일 00:00 UTC/, "dl.new: 리셋");
+  assert.equal(dl.checked, "2026-12-07", "dl.new: 확인일");
+
+  const ms = byId.mistral;
+  assert.match(ms.limit, /제한된 코딩 세션/, "mistral: 무료 코딩 세션");
+  assert.match(ms.limit, /\$14\.99/, "mistral: Pro 가격");
+  assert.equal(ms.url, "https://mistral.ai/products/vibe", "mistral: Vibe 공식 링크");
+  assert.equal(ms.checked, "2026-12-07", "mistral: 확인일");
+
+  assert.match(byId.openrouter.limit, /tinsel-alpha/, "openrouter: Tinsel Alpha");
+  assert.match(byId.openrouter.limit, /flint-v1\.1:free/, "openrouter: Flint 1.1");
+  assert.equal(byId.openrouter.checked, "2026-12-07", "openrouter: 확인일");
 });
 
 test("무료 한도 카탈로그 — 12-06 추가·갱신(Nous Portal·CCode·Gemini API·OpenRouter)", () => {
@@ -101,7 +131,7 @@ test("무료 한도 카탈로그 — 12-06 추가·갱신(Nous Portal·CCode·Ge
   assert.equal(byId["gemini-api"].checked, "2026-12-06", "gemini-api: 확인일");
 
   assert.match(byId.openrouter.limit, /tinsel-alpha/, "openrouter: Tinsel Alpha");
-  assert.equal(byId.openrouter.checked, "2026-12-06", "openrouter: 확인일");
+  assert.equal(byId.openrouter.checked, "2026-12-07", "openrouter: 확인일(12-07 갱신)");
 });
 
 test("무료 한도 카탈로그 — 필수 필드·고유 ID·https 링크·무료 한도 문장", () => {
@@ -129,7 +159,7 @@ test("무료 한도 카탈로그 — 필수 필드·고유 ID·https 링크·무
 
 test("무료 한도 카탈로그 — 사본 2개(브라우저·Functions)가 원본과 같다", () => {
   const out = execFileSync(process.execPath, [join(root, "scripts", "free-tiers.mjs"), "--check"], { encoding: "utf8" });
-  assert.match(out, /free-tier in sync: 19 services/);
+  assert.match(out, /free-tier in sync: 21 services/);
   const browser = readFileSync(join(root, "free-tier-catalog.js"), "utf8");
   assert.match(browser, /window\.ACS_FREE_TIERS = \{/);
   const fn = readFileSync(join(root, "functions/api/_freeTiers.js"), "utf8");
