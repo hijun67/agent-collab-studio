@@ -1,8 +1,10 @@
-/* Agent Collab Studio v3.7.0 — 무료 에이전트 카탈로그 검증 (의존성 없음)
+/* Agent Collab Studio v3.8.0 — 무료 에이전트 카탈로그 검증 (의존성 없음)
  *
  *   실행: node --test tests/
  *
  *  검증 범위
+ *   0) 버전·갱신일·도구 수(72)와 팀 투입 가능 수(68)
+ *   0-1) 12-08 신규 2종(ScoutCode Scout·Dial)과 갱신 2건(Devin SWE-2.1 무료 종료·Copilot Fusion)
  *   1) 버전·갱신일·도구 수(70)와 팀 투입 가능 수(66)
  *   1-1) 12-07 신규 4종(Mistral Vibe·OpenAgents Desktop·Friday·opsh)과 갱신 없음
  *   1-2) 12-06 신규 4종(OpenClaw·OpenHands·CCode·TradingAgents)과 갱신 5건(Antigravity 1.5.25·OpenCode 2.4.5·GAIA 0.27.2·Devin SWE-2.1·OpenRouter Tinsel Alpha)
@@ -28,23 +30,23 @@ const byId = Object.fromEntries(catalog.tools.map((t) => [t.id, t]));
 const CATS = ["assistant", "coding", "browser", "local"];
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
 
-test("카탈로그 — v3.7.0 · 2026-12-07 · 70종(팀 투입 66종)", () => {
-  assert.equal(catalog.version, "3.7.0");
-  assert.equal(catalog.updated, "2026-12-07");
-  assert.equal(catalog.tools.length, 70);
-  assert.equal(catalog.tools.filter((t) => t.injectable).length, 66);
+test("카탈로그 — v3.8.0 · 2026-12-08 · 72종(팀 투입 68종)", () => {
+  assert.equal(catalog.version, "3.8.0");
+  assert.equal(catalog.updated, "2026-12-08");
+  assert.equal(catalog.tools.length, 72);
+  assert.equal(catalog.tools.filter((t) => t.injectable).length, 68);
   assert.equal(catalog.tools.filter((t) => !t.injectable).length, 4);
-  assert.match(catalog.note, /70개/);
+  assert.match(catalog.note, /72개/);
 });
 
-test("카탈로그 — 유형 분포 개인비서 11 · 코딩 22 · 브라우저 11 · 로컬·멀티 26", () => {
+test("카탈로그 — 유형 분포 개인비서 11 · 코딩 24 · 브라우저 11 · 로컬·멀티 26", () => {
   const count = (cat) => catalog.tools.filter((t) => t.cat === cat).length;
   assert.deepEqual({
     assistant: count("assistant"),
     coding: count("coding"),
     browser: count("browser"),
     local: count("local"),
-  }, { assistant: 11, coding: 22, browser: 11, local: 26 });
+  }, { assistant: 11, coding: 24, browser: 11, local: 26 });
   assert.equal(catalog.tools.filter((t) => t.free === "partial").length, 23, "무료 범위 제한 23개");
 });
 
@@ -66,7 +68,7 @@ test("카탈로그 — id 중복 없고 필수 필드·유형·역할이 맞는�
     if (t.source) assert.match(t.source, /^https:\/\//, t.id + ": source");
     if (t.status) assert.ok(t.status.tone && t.status.label, t.id + ": status");
   }
-  const newIds = ["junie", "omi-cli", "aira", "qm", "gaia", "webbrain", "agentiloop", "aigo", "mingent", "janus", "symphony", "octop", "cubebot", "seira", "dr-tulu2", "molmoweb2", "freehand", "resident", "uniemployee", "rex", "cindy", "dulus", "strands-harness", "vercel-ai-gateway", "orca", "openworker", "soduwork", "otari", "qwen-code", "openclaw", "openhands", "ccode", "tradingagents", "vibe", "openagents-desktop", "friday", "opsh"];
+  const newIds = ["junie", "omi-cli", "aira", "qm", "gaia", "webbrain", "agentiloop", "aigo", "mingent", "janus", "symphony", "octop", "cubebot", "seira", "dr-tulu2", "molmoweb2", "freehand", "resident", "uniemployee", "rex", "cindy", "dulus", "strands-harness", "vercel-ai-gateway", "orca", "openworker", "soduwork", "otari", "qwen-code", "openclaw", "openhands", "ccode", "tradingagents", "vibe", "openagents-desktop", "friday", "opsh", "scoutcode", "dial"];
   const newInitials = newIds.map((id) => byId[id].initial);
   assert.equal(new Set(newInitials).size, newInitials.length, "신규 종의 initial 은 서로 달라야 한다");
   const oldInitials = catalog.tools.filter((t) => !newIds.includes(t.id)).map((t) => t.initial);
@@ -162,6 +164,60 @@ test("카탈로그 — 12-06 갱신 5건(Antigravity 1.5.25·OpenCode 2.4.5·GAI
   const or = byId.openrouter;
   assert.match(or.scope, /tinsel-alpha/, "openrouter: Tinsel Alpha");
   assert.match(or.scope, /1,048,576/, "openrouter: 문맥");
+});
+
+test("카탈로그 — 12-08 신규 ScoutCode Scout가 계정 없이 하루 200회 쓰는 무료 코딩 앱으로 들어갔다", () => {
+  const t = byId.scoutcode;
+  assert.ok(t, "scoutcode 항목이 없다");
+  assert.equal(t.cat, "coding", "scoutcode: cat");
+  assert.equal(t.role, "code", "scoutcode: role");
+  assert.equal(t.free, "free", "scoutcode: 무료 등급");
+  assert.equal(t.injectable, true, "scoutcode: 팀 투입");
+  assert.equal(t.initial, "Sc", "scoutcode: 초기값");
+  assert.equal(t.source, "https://scoutcode.dev", "scoutcode: 공식 출처");
+  assert.match(t.scope, /MIT/, "scoutcode: 라이선스");
+  assert.match(t.scope, /계정 없이 하루 200회/, "scoutcode: 비회원 한도");
+  assert.match(t.scope, /하루 400회/, "scoutcode: 계정 한도");
+  assert.match(t.scope, /Qwen 3\.8 27B/, "scoutcode: 무료 모델");
+  assert.match(t.scope, /Claude Haiku 5\.5/, "scoutcode: 무료 모델 2");
+  assert.match(t.scope, /9개/, "scoutcode: 모델 수");
+  assert.match(t.scope, /Accept edits/, "scoutcode: 승인 모드");
+  assert.match(t.scope, /\.scout\/memory\.md/, "scoutcode: 프로젝트 기억");
+  assert.match(t.scope, /WebView2/, "scoutcode: 창 엔진");
+});
+
+test("카탈로그 — 12-08 신규 Dial이 증거를 남기는 로컬 우선 Rust 에이전트로 들어갔다", () => {
+  const t = byId.dial;
+  assert.ok(t, "dial 항목이 없다");
+  assert.equal(t.cat, "coding", "dial: cat");
+  assert.equal(t.role, "code", "dial: role");
+  assert.equal(t.free, "free", "dial: 로컬 모델 무료 경로");
+  assert.equal(t.injectable, true, "dial: 팀 투입");
+  assert.equal(t.initial, "Di", "dial: 초기값");
+  assert.equal(t.source, "https://github.com/KiidxAtlas/dial", "dial: 공식 출처");
+  assert.match(t.scope, /MIT/, "dial: 라이선스");
+  assert.match(t.scope, /Rust/, "dial: 구현 언어");
+  assert.match(t.scope, /\/review files/, "dial: 변경 검토");
+  assert.match(t.scope, /bubblewrap/, "dial: 샌드박스");
+  assert.match(t.scope, /MLX/, "dial: 로컬 추론");
+  assert.match(t.scope, /LoRA/, "dial: 로컬 학습");
+  assert.match(t.scope, /ACP/, "dial: 에디터 연결");
+});
+
+test("카탈로그 — 12-08 갱신 2건(Devin SWE-2.1 무료 종료·Copilot Fusion 정식 출시)이 반영됐다", () => {
+  const dv = byId["devin-desktop"];
+  assert.match(dv.scope, /2026-12-09부터 SWE-2\.1은/, "devin: 유료 전환");
+  assert.match(dv.scope, /\$0\.50/, "devin: 입력 단가");
+  assert.match(dv.scope, /2027-01-30/, "devin: 할인 종료일");
+  assert.match(dv.one, /12월 8일\(태평양시간\)에 끝난다/, "devin: 한 줄 갱신");
+
+  const cp = byId.copilot;
+  assert.match(cp.scope, /2026-12-07 Copilot Fusion 정식 출시/, "copilot: Fusion GA");
+  assert.match(cp.scope, /Fusion Standard·High·Max/, "copilot: 노력 단계");
+  assert.match(cp.scope, /Cascade/, "copilot: 워크플로");
+  assert.match(cp.scope, /17개 에이전트 중 1위/, "copilot: 순위");
+  assert.match(cp.scope, /30% 할인/, "copilot: 유료 할인");
+  assert.equal(cp.source, "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/", "copilot: 공식 출처");
 });
 
 test("카탈로그 — 12-07 신규 Mistral Vibe가 Le Chat을 코딩 에이전트로 다시 만든 카드로 들어갔다", () => {
@@ -1025,7 +1081,7 @@ test("카탈로그 — Google Jules 종료 표시는 그대로 유지된다", ()
 
 test("카탈로그 — agents-catalog.js 사본이 JSON 과 같다", () => {
   const out = execFileSync(process.execPath, [join(root, "scripts", "catalog.mjs"), "--check"], { encoding: "utf8" });
-  assert.match(out, /catalog in sync: 70 tools \/ 11 roles/);
+  assert.match(out, /catalog in sync: 72 tools \/ 11 roles/);
 });
 
 test("카탈로그 — 갱신일은 ISO 날짜다", () => {

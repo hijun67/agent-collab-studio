@@ -1,7 +1,7 @@
 {
-  "version": "3.7.0",
-  "updated": "2026-12-07",
-  "note": "무료 에이전트 가이드(GUIDE) 70개 항목과 팀 투입 역할 정의. 일일 스캔은 tools 배열에 항목을 추가하고 injectable·role을 지정하면 된다. status(tone·label·note)가 있으면 카드에 상태 띠로 표시된다.",
+  "version": "3.8.0",
+  "updated": "2026-12-08",
+  "note": "무료 에이전트 가이드(GUIDE) 72개 항목과 팀 투입 역할 정의. 일일 스캔은 tools 배열에 항목을 추가하고 injectable·role을 지정하면 된다. status(tone·label·note)가 있으면 카드에 상태 띠로 표시된다.",
   "roles": [
     {
       "id": "lead",
@@ -273,7 +273,7 @@
       "free": "free",
       "badge": "무료 티어",
       "one": "편집기 자동완성과 제한된 에이전트에, 크롬 확장으로 내 브라우저까지 조종하는 무료 티어.",
-      "scope": "월 2,000회 자동완성 + 제한된 에이전트 사용 · 카드 등록 없이 시작 · 2026-11-17부터 Chrome 확장 연동 Browser Use(브라우저 제어) 퍼블릭 프리뷰 · 2026-11-30 JetBrains용 Copilot에 자동 작업을 만들어 정해진 일정으로 돌리는 Automation(미리보기)이 추가되고, Copilot 에이전트에서 Microsoft Foundry·Azure OpenAI 모델과 사고 강도(thinking effort)를 고를 수 있게 됨 · JetBrains 2025.2 지원은 끝나 2025.3 이상으로 올려야 계속 업데이트됨",
+      "scope": "월 2,000회 자동완성 + 제한된 에이전트 사용 · 카드 등록 없이 시작 · 2026-11-17부터 Chrome 확장 연동 Browser Use(브라우저 제어) 퍼블릭 프리뷰 · 2026-11-30 JetBrains용 Copilot에 자동 작업을 만들어 정해진 일정으로 돌리는 Automation(미리보기)이 추가되고, Copilot 에이전트에서 Microsoft Foundry·Azure OpenAI 모델과 사고 강도(thinking effort)를 고를 수 있게 됨 · JetBrains 2025.2 지원은 끝나 2025.3 이상으로 올려야 계속 업데이트됨 · **2026-12-07 Copilot Fusion 정식 출시(모든 Copilot 플랜)** — 모델을 하나 고르는 대신 턴마다 모델·워크플로(Single·Cascade·Critique)·추론 강도를 고르는 라우터이고, 노력 단계는 Fusion Standard·High·Max, Artificial Analysis Coding Agent Index에서 17개 에이전트 중 1위(60점)·Terminal-Bench 4.1 71.2%, 유료 플랜은 12-31까지 모델 비용 30% 할인, MAI Code 1.1 Flash·Qwen3.8 Flash Next 로컬 모델 자동 라우팅은 퍼블릭 프리뷰",
       "mission": {
         "title": "Copilot 무료로 블로그 도구 리팩토링",
         "goal": "2주 안에 블로그 이전 도구의 중복 코드 3곳을 정리하고 자동완성 월 한도 안에서 마무리한다",
@@ -286,7 +286,7 @@
       "color": "#c4b5fd",
       "limit": "월 2,000회 자동완성",
       "role": "code",
-      "source": "https://github.blog/changelog/2026-11-17-let-github-copilot-interact-with-your-browser/"
+      "source": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
     },
     {
       "id": "cursor",
@@ -364,8 +364,8 @@
       "en": "구 Windsurf",
       "free": "free",
       "badge": "무료 $0",
-      "one": "Windsurf가 이름을 바꾼 AI 코드 에디터. Tab 자동완성은 무제한이고, 12월 8일까지 새 SWE-2.1 모델을 무료로 쓴다.",
-      "scope": "$0 Free 플랜(카드 불필요) · 무제한 Tab 자동완성·인라인 편집 + 일·주간으로 리셋되는 무료 에이전트 할당량(무료는 SWE 계열 모델만) · 2026-11-24 출시 SWE-2.1과 Cerebras 기반 SWE-2.1 Ultrafast가 2026-12-08까지 Devin Desktop과 CLI에서 무료 · 2026-12-04 18:00 UTC부로 **SWE-2 Flash 무료 종료**, **SWE-2.1 무료는 2026-12-08(태평양시간)까지**",
+      "one": "Windsurf가 이름을 바꾼 AI 코드 에디터. Tab 자동완성은 무제한이고 무료 에이전트 할당량이 있으며, 새 SWE-2.1 무료 기간은 12월 8일(태평양시간)에 끝난다.",
+      "scope": "$0 Free 플랜(카드 불필요) · 무제한 Tab 자동완성·인라인 편집 + 일·주간으로 리셋되는 무료 에이전트 할당량(무료는 SWE 계열 모델만) · 2026-11-24 출시 SWE-2.1과 Cerebras 기반 SWE-2.1 Ultrafast가 2026-12-08까지 Devin Desktop과 CLI에서 무료 · 2026-12-04 18:00 UTC부로 **SWE-2 Flash 무료 종료**, **SWE-2.1 무료는 2026-12-08(태평양시간)까지** · **2026-12-09부터 SWE-2.1은 1M 입력 $0.50·출력 $2.50·캐시 읽기 $0.05**(2027-01-30까지), 그 뒤 정가는 입력 $2·출력 $10·캐시 $0.20이고 SWE-2.1 Ultrafast는 처음부터 할인 대상이 아님 — Free 플랜에는 SWE-2 Flash Medium이 남아 무료 에이전트 할당량으로 계속 쓸 수 있고, 이 무료는 Devin 클라우드 세션에는 적용되지 않음",
       "mission": {
         "title": "Devin Desktop 무료 할당량으로 랜딩 페이지 다듬기",
         "goal": "2주 안에 Devin Desktop Free로 랜딩 페이지 문구와 레이아웃을 다듬고 모바일 화면까지 확인한다",
@@ -1756,6 +1756,52 @@
       "limit": "오픈소스 MIT · 내 모델 키",
       "role": "exec",
       "source": "https://opsh.dev/"
+    },
+    {
+      "id": "scoutcode",
+      "cat": "coding",
+      "name": "ScoutCode Scout",
+      "en": "Scout · ScoutCode",
+      "free": "free",
+      "badge": "무료 · 계정 없이 하루 200회",
+      "one": "무료 모델 9개를 내장하고 한도에 걸리면 다음 모델로 넘겨 가며 코드를 고치는 데스크톱 코딩 에이전트. 계정과 카드 없이 하루 200회로 시작한다.",
+      "scope": "**MIT**(저장소 gentraxyz/scoutcode, 2026-11-02 생성) · Rust + Tauri 단일 실행 파일, 창은 React + WebView2 — Windows 10/11(x64·ARM64)·macOS(Apple silicon·Intel)·Linux(x64·ARM64), 관리자 권한 없이 사용자 폴더에 설치하고 서명된 업데이트를 스스로 받음 · **무료 등급: 계정 없이 하루 200회(분당 10회), 무료 계정 확인(Discord·Google·GitHub·PC) 시 하루 400회(분당 15회, 확인 전에는 300회)** — 에이전트가 밟는 단계마다(도구 호출 포함) 1회로 세므로 한 작업이 여러 회를 씀 · 내장 무료 모델 **Qwen 3.8 27B·GPT 6 Luna·Nemotron 3 Ultra·Nemotron 3.5 Super VL·MiniMax M3.1 Flash·Agnes 3.0 Flash·DeepSeek V4.1 Flash·Claude Haiku 5.5** 등 9개, 한 모델이 한도에 걸리면 같은 대화·같은 파일 그대로 다음 모델이 이어받음 · 다섯 승인 모드(Ask first·Accept edits·Plan·Auto·Yolo), 편집·명령마다 diff 카드, `\u002fundo`·이전 메시지 편집으로 파일 되돌리기, 위험 명령·프로젝트 밖 편집은 Auto에서도 대기 · 파일 검색·읽기·편집·명령·테스트·개발 서버 실행, 서브에이전트·백그라운드 셸·대화 되감기, xterm.js 터미널·변경 파일 diff·파일 트리 편집기 · `.scout/memory.md` 프로젝트 기억(커밋 가능)·`~/.scoutcode/memory.md` 개인 기억, `SCOUT.md`·`AGENTS.md`·`CLAUDE.md` 읽음 · 스킬·MCP(stdio·Streamable HTTP), 첨부 파일·이미지 · 내 Claude Code·Codex 구독이나 GitHub Copilot·OpenRouter·NVIDIA NIM·Nous Portal·Devin·Kiro·Antigravity·Mistral Vibe 계정도 연결 · 읽은 파일·명령 출력은 고른 모델 제공자에게 가고 ScoutCode는 요청 내용을 DB에 쓰지 않고 10분만 메모리에 둠, 설치 파일은 아직 코드 서명 전이라 SmartScreen 경고",
+      "mission": {
+        "title": "Scout로 무료 모델 한도 안에서 버그 3건 고치기",
+        "goal": "일주일 안에 Scout 무료 모델만으로 내 프로젝트 버그 3건을 고치고, 단계별 요청 수를 재어 하루 400회가 어디까지 가는지 확인한다",
+        "context": "Windows 데스크톱, 계정 없이 시작, 평일 저녁 하루 40분, 예산 0원"
+      },
+      "agentId": "scoutcode",
+      "injectable": true,
+      "self": false,
+      "initial": "Sc",
+      "color": "#c4b5fd",
+      "limit": "하루 200~400회 · 카드 불필요",
+      "role": "code",
+      "source": "https://scoutcode.dev"
+    },
+    {
+      "id": "dial",
+      "cat": "coding",
+      "name": "Dial",
+      "en": "Dial · 로컬 우선 코딩 에이전트",
+      "free": "free",
+      "badge": "오픈소스 MIT · 로컬 모델",
+      "one": "편집마다 체크포인트를 남기고 '끝났다'고 말하기 전에 테스트 증거를 보여 주는 Rust 코딩 에이전트. 로컬 모델로도, 내 Claude·ChatGPT 구독으로도 돌린다.",
+      "scope": "**MIT**(KiidxAtlas/dial, 2026-10-04 생성, Show HN 2026-12-02, v0.4.x) · Rust TUI(`dial`)와 Dial Desktop(macOS·그래픽 Linux) — macOS 13+·Linux(x86-64·arm64)·WSL2는 `curl -fsSL https://dial.rootatlas.dev/install | sh`, Windows는 PowerShell 설치 스크립트(CLI만), Homebrew·Nix·Docker·소스 빌드도 지원, `dial update`로 갱신 · **도구는 무료, 모델은 내 것** — MLX(Apple silicon)·GGUF(llama.cpp)·LM Studio·Ollama·OpenAI 호환 엔드포인트·호스팅 API 키·Claude 또는 ChatGPT(Codex) 구독. 이미 켜 둔 로컬 서버를 찾으면 API 키 없이 시작 · 편집마다 체크포인트, `/review files`로 바뀐 파일을 검사하며 파일 단위로 유지·되돌리기, `/undo files`는 대화를 되감지 않고 복원(재시작 뒤에도) · 변경 뒤 관련 테스트를 실제로 돌려 명령과 결과를 보여 주고, 실패하는 테스트를 고치기 전에는 실패·고친 뒤에는 통과하는 재현으로 등록 · 선택형 OS 샌드박스 `sandbox.mode = dev 또는 strict` — macOS sandbox-exec·Linux/WSL2 bubblewrap·Windows는 Low integrity/AppContainer, 네트워크 도메인 규칙, 샌드박스가 없으면 명령을 거부하고 서브에이전트의 `reset --hard`·`clean -f`를 막는 git 가드 · 승인 모드 ask·write·readonly·auto·yolo, 작업 중에 메시지로 방향 전환·대기열, F1 액션 검색·F2 모델 전환 · Apple silicon에서는 내 세션으로 LoRA 어댑터 학습(홀드아웃 검사 통과한 후보만 유지), 에디터·스크립트는 RPC 또는 ACP로 연결 · 7B 미만 작은 모델은 도구 호출이 깨지기 쉬움",
+      "mission": {
+        "title": "Dial로 테스트가 증명하는 수정 습관 만들기",
+        "goal": "2주 안에 Dial 로컬 모델로 실패하는 테스트 하나를 재현 등록하고, 고친 뒤 증거까지 남기는 흐름을 내 저장소에 정착시킨다",
+        "context": "macOS 노트북, Ollama 로컬 모델, 평일 저녁 하루 1시간, 예산 0원"
+      },
+      "agentId": "dial",
+      "injectable": true,
+      "self": false,
+      "initial": "Di",
+      "color": "#c4b5fd",
+      "limit": "MIT · 모델 별도",
+      "role": "code",
+      "source": "https://github.com/KiidxAtlas/dial"
     }
   ]
 }

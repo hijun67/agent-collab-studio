@@ -1,7 +1,7 @@
 /* 자동 생성 파일 — 원본은 free-tier-catalog.json 입니다. 직접 고치지 마세요. */
 window.ACS_FREE_TIERS = {
-  "version": "1.2.0",
-  "updated": "2026-12-07",
+  "version": "1.3.0",
+  "updated": "2026-12-08",
   "note": "무료 한도가 있는 AI 서비스 추천 목록 — 화면의 '🎁 무료 한도 추천' 메뉴와 /api/signup-requests 가 이 파일을 원본으로 쓴다. 일일 스캔은 services 배열에 항목을 추가·갱신하고 node scripts/free-tiers.mjs 로 사본을 다시 만든다.",
   "categories": [
     {
@@ -589,6 +589,60 @@ window.ACS_FREE_TIERS = {
       ],
       "note": "무료분은 체험 성격이라 언제든 중단될 수 있고, 새로 만들었거나 신고된 GitHub 계정은 거절될 수 있습니다. 토큰 수는 95.5% 캐시를 가정한 값이라 세션이 캐시를 덜 쓰면 더 빨리 줄어듭니다.",
       "checked": "2026-12-07"
+    },
+    {
+      "id": "subq",
+      "name": "SubQ Savant 1.4",
+      "en": "Subquadratic · 4M 문맥 추론 모델",
+      "provider": "Subquadratic",
+      "cat": "api",
+      "tone": "trial",
+      "badge": "12/13까지 무료 · 카드 없이",
+      "limit": "`subq-savant-1.4`(별칭 `subq-savant-latest`)가 **2026-12-13까지** 공식 API에서 입력·이미지 입력·캐시 입력·출력 모두 $0(추론 토큰은 출력으로 계산돼 무료). 한 요청에 **최대 4M 토큰**을 넣을 수 있고, 추론 강도·파일/이미지 입력·함수 호출·구조화 출력을 OpenAI 호환 Chat Completions·Responses로 제공. 12-14부터는 입력 $0.10·캐시 $0.01·출력 $0.50/1M이고, 같은 콘솔의 결정 모델 SubQ Snap 1.3도 현재 무료.",
+      "why": "저장소 전체·긴 에이전트 기록·수백 개 문서를 쪼개거나 요약하지 않고 한 번에 넣어 조사·리뷰할 수 있습니다. ACS 무료 AI 풀에 키만 넣으면 긴 문맥 보조 엔진이 됩니다.",
+      "needs": [
+        "이메일 계정"
+      ],
+      "card": false,
+      "phone": false,
+      "difficulty": "쉬움",
+      "access": "즉시",
+      "url": "https://www.subq.ai/",
+      "docs": "https://www.subq.ai/",
+      "steps": [
+        "SubQ 콘솔에서 가입 후 API 키 생성",
+        "base URL `https://api.subq.ai/v1` 에 키를 넣기",
+        "model `subq-savant-1.4`로 호출(4M 토큰까지 한 요청)"
+      ],
+      "note": "공식 페이지에 'Free until December 13 · ends December 13'으로 종료일이 명시돼 있습니다. 무료 기간이 끝나면 키를 쓰지 않는 한 청구는 없고 유료 단가로 바뀝니다.",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "scoutcode",
+      "name": "ScoutCode Scout",
+      "en": "Scout · 무료 데스크톱 코딩 에이전트",
+      "provider": "ScoutCode",
+      "cat": "app",
+      "tone": "free",
+      "badge": "하루 400회 · 카드·계정 없이",
+      "limit": "Scout 데스크톱 앱에 내장된 무료 모델(Qwen 3.8 27B·GPT 6 Luna·Nemotron 3 Ultra·Nemotron 3.5 Super VL·MiniMax M3.1 Flash·Agnes 3.0 Flash·DeepSeek V4.1 Flash·Claude Haiku 5.5 등 9개)로 **계정 없이 하루 200회(분당 10회), 무료 계정 확인(Discord·Google·GitHub·PC) 시 하루 400회(분당 15회, 확인 전 300회)**. 회수는 에이전트가 밟는 단계(도구 호출 포함)마다 1회로 세므로 한 작업이 여러 회를 쓰고, 한 모델이 한도에 걸리면 같은 대화·파일로 다음 무료 모델이 이어받습니다. 카드·체험·API 키 없음.",
+      "why": "구독 없이 코드 읽기·수정·테스트 실행을 맡길 수 있는 가장 단순한 무료 경로입니다. Windows·macOS·Linux 데스크톱 앱 하나로 끝납니다.",
+      "needs": [
+        "없음 — 계정 없이 시작(선택: Discord·Google·GitHub·PC 확인)"
+      ],
+      "card": false,
+      "phone": false,
+      "difficulty": "쉬움",
+      "access": "즉시",
+      "url": "https://scoutcode.dev",
+      "docs": "https://github.com/gentraxyz/scoutcode",
+      "steps": [
+        "scoutcode.dev에서 Windows·macOS·Linux 설치 파일 내려받기(SmartScreen 경고는 More info → Run anyway)",
+        "프로젝트 폴더 열기 — `SCOUT.md`·`AGENTS.md`·`CLAUDE.md`가 있으면 읽음",
+        "요청을 쓰고 편집·명령은 diff 카드에서 승인"
+      ],
+      "note": "읽은 파일·명령 출력은 고른 모델 제공자에게 전송되고 ScoutCode는 요청 내용을 DB에 쓰지 않고 10분만 메모리에 둡니다. 설치 파일은 아직 코드 서명 전입니다.",
+      "checked": "2026-12-08"
     }
   ]
 };

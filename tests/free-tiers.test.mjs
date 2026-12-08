@@ -1,4 +1,4 @@
-/* Agent Collab Studio v3.7.0 — 🎁 무료 한도 AI 추천 · 가입 신청 검증 (의존성 없음)
+/* Agent Collab Studio v3.8.0 — 🎁 무료 한도 AI 추천 · 가입 신청 검증 (의존성 없음)
  *
  *   실행: node --test tests/
  *
@@ -63,20 +63,41 @@ async function read(res) {
   return JSON.parse(await res.text());
 }
 
-test("무료 한도 카탈로그 — v1.2.0 · 2026-12-07 · 21곳(API 13 · 앱 8)", () => {
-  assert.equal(catalog.version, "1.2.0");
-  assert.equal(catalog.updated, "2026-12-07");
-  assert.equal(catalog.services.length, 21);
+test("무료 한도 카탈로그 — v1.3.0 · 2026-12-08 · 23곳(API 14 · 앱 9)", () => {
+  assert.equal(catalog.version, "1.3.0");
+  assert.equal(catalog.updated, "2026-12-08");
+  assert.equal(catalog.services.length, 23);
   assert.deepEqual(catalog.categories.map((c) => c.id), ["api", "app"]);
   const count = (cat) => catalog.services.filter((s) => s.cat === cat).length;
-  assert.equal(count("api"), 13);
-  assert.equal(count("app"), 8);
-  for (const id of ["gemini-api", "groq", "openrouter", "cloudflare-workers-ai", "vercel-ai-gateway", "cerebras", "zai-glm", "cohere", "nvidia-nim", "alibaba-qwen", "nous-portal", "fortytwo", "dl-new"]) {
+  assert.equal(count("api"), 14);
+  assert.equal(count("app"), 9);
+  for (const id of ["gemini-api", "groq", "openrouter", "cloudflare-workers-ai", "vercel-ai-gateway", "cerebras", "zai-glm", "cohere", "nvidia-nim", "alibaba-qwen", "nous-portal", "fortytwo", "dl-new", "subq"]) {
     assert.ok(byId[id], id + " 항목이 없다");
   }
-  for (const id of ["gemini-app", "chatgpt", "claude", "perplexity", "kimi", "mistral", "qwen-chat", "ccode"]) {
+  for (const id of ["gemini-app", "chatgpt", "claude", "perplexity", "kimi", "mistral", "qwen-chat", "ccode", "scoutcode"]) {
     assert.ok(byId[id], id + " 항목이 없다");
   }
+});
+
+test("무료 한도 카탈로그 — 12-08 추가(SubQ Savant 1.4·ScoutCode Scout)", () => {
+  const sq = byId.subq;
+  assert.equal(sq.cat, "api", "subq: 분류");
+  assert.equal(sq.tone, "trial", "subq: 기간 한정 무료");
+  assert.equal(sq.card, false, "subq: 카드 불필요");
+  assert.match(sq.limit, /2026-12-13까지/, "subq: 무료 종료일");
+  assert.match(sq.limit, /4M 토큰/, "subq: 문맥");
+  assert.match(sq.limit, /subq-savant-1\.4/, "subq: 모델 ID");
+  assert.equal(sq.url, "https://www.subq.ai/", "subq: 공식 링크");
+  assert.equal(sq.checked, "2026-12-08", "subq: 확인일");
+
+  const sc = byId.scoutcode;
+  assert.equal(sc.cat, "app", "scoutcode: 분류");
+  assert.equal(sc.tone, "free", "scoutcode: 상시 무료");
+  assert.equal(sc.card, false, "scoutcode: 카드 불필요");
+  assert.match(sc.limit, /계정 없이 하루 200회/, "scoutcode: 비회원 한도");
+  assert.match(sc.limit, /하루 400회/, "scoutcode: 계정 한도");
+  assert.equal(sc.url, "https://scoutcode.dev", "scoutcode: 공식 링크");
+  assert.equal(sc.checked, "2026-12-08", "scoutcode: 확인일");
 });
 
 test("무료 한도 카탈로그 — 12-07 추가(Fortytwo·dl.new)와 갱신(Mistral Vibe·OpenRouter)", () => {
@@ -159,7 +180,7 @@ test("무료 한도 카탈로그 — 필수 필드·고유 ID·https 링크·무
 
 test("무료 한도 카탈로그 — 사본 2개(브라우저·Functions)가 원본과 같다", () => {
   const out = execFileSync(process.execPath, [join(root, "scripts", "free-tiers.mjs"), "--check"], { encoding: "utf8" });
-  assert.match(out, /free-tier in sync: 21 services/);
+  assert.match(out, /free-tier in sync: 23 services/);
   const browser = readFileSync(join(root, "free-tier-catalog.js"), "utf8");
   assert.match(browser, /window\.ACS_FREE_TIERS = \{/);
   const fn = readFileSync(join(root, "functions/api/_freeTiers.js"), "utf8");
