@@ -1,9 +1,10 @@
-/* Agent Collab Studio v3.8.0 — 무료 에이전트 카탈로그 검증 (의존성 없음)
+/* Agent Collab Studio v3.9.0 — 무료 에이전트 카탈로그 검증 (의존성 없음)
  *
  *   실행: node --test tests/
  *
  *  검증 범위
- *   0) 버전·갱신일·도구 수(72)와 팀 투입 가능 수(68)
+ *   0) 버전·갱신일·도구 수(76)와 팀 투입 가능 수(72)
+ *   0-0) 12-09 신규 4종(Openpals·OpenBorg·Hotline·Vesper)
  *   0-1) 12-08 신규 2종(ScoutCode Scout·Dial)과 갱신 2건(Devin SWE-2.1 무료 종료·Copilot Fusion)
  *   1) 버전·갱신일·도구 수(70)와 팀 투입 가능 수(66)
  *   1-1) 12-07 신규 4종(Mistral Vibe·OpenAgents Desktop·Friday·opsh)과 갱신 없음
@@ -30,24 +31,24 @@ const byId = Object.fromEntries(catalog.tools.map((t) => [t.id, t]));
 const CATS = ["assistant", "coding", "browser", "local"];
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
 
-test("카탈로그 — v3.8.0 · 2026-12-08 · 72종(팀 투입 68종)", () => {
-  assert.equal(catalog.version, "3.8.0");
-  assert.equal(catalog.updated, "2026-12-08");
-  assert.equal(catalog.tools.length, 72);
-  assert.equal(catalog.tools.filter((t) => t.injectable).length, 68);
+test("카탈로그 — v3.9.0 · 2026-12-09 · 76종(팀 투입 72종)", () => {
+  assert.equal(catalog.version, "3.9.0");
+  assert.equal(catalog.updated, "2026-12-09");
+  assert.equal(catalog.tools.length, 76);
+  assert.equal(catalog.tools.filter((t) => t.injectable).length, 72);
   assert.equal(catalog.tools.filter((t) => !t.injectable).length, 4);
-  assert.match(catalog.note, /72개/);
+  assert.match(catalog.note, /76개/);
 });
 
-test("카탈로그 — 유형 분포 개인비서 11 · 코딩 24 · 브라우저 11 · 로컬·멀티 26", () => {
+test("카탈로그 — 유형 분포 개인비서 13 · 코딩 25 · 브라우저 11 · 로컬·멀티 27", () => {
   const count = (cat) => catalog.tools.filter((t) => t.cat === cat).length;
   assert.deepEqual({
     assistant: count("assistant"),
     coding: count("coding"),
     browser: count("browser"),
     local: count("local"),
-  }, { assistant: 11, coding: 24, browser: 11, local: 26 });
-  assert.equal(catalog.tools.filter((t) => t.free === "partial").length, 23, "무료 범위 제한 23개");
+  }, { assistant: 13, coding: 25, browser: 11, local: 27 });
+  assert.equal(catalog.tools.filter((t) => t.free === "partial").length, 24, "무료 범위 제한 24개");
 });
 
 test("카탈로그 — id 중복 없고 필수 필드·유형·역할이 맞는다", () => {
@@ -68,7 +69,7 @@ test("카탈로그 — id 중복 없고 필수 필드·유형·역할이 맞는�
     if (t.source) assert.match(t.source, /^https:\/\//, t.id + ": source");
     if (t.status) assert.ok(t.status.tone && t.status.label, t.id + ": status");
   }
-  const newIds = ["junie", "omi-cli", "aira", "qm", "gaia", "webbrain", "agentiloop", "aigo", "mingent", "janus", "symphony", "octop", "cubebot", "seira", "dr-tulu2", "molmoweb2", "freehand", "resident", "uniemployee", "rex", "cindy", "dulus", "strands-harness", "vercel-ai-gateway", "orca", "openworker", "soduwork", "otari", "qwen-code", "openclaw", "openhands", "ccode", "tradingagents", "vibe", "openagents-desktop", "friday", "opsh", "scoutcode", "dial"];
+  const newIds = ["junie", "omi-cli", "aira", "qm", "gaia", "webbrain", "agentiloop", "aigo", "mingent", "janus", "symphony", "octop", "cubebot", "seira", "dr-tulu2", "molmoweb2", "freehand", "resident", "uniemployee", "rex", "cindy", "dulus", "strands-harness", "vercel-ai-gateway", "orca", "openworker", "soduwork", "otari", "qwen-code", "openclaw", "openhands", "ccode", "tradingagents", "vibe", "openagents-desktop", "friday", "opsh", "scoutcode", "dial", "openpals", "openborg", "hotline", "vesper"];
   const newInitials = newIds.map((id) => byId[id].initial);
   assert.equal(new Set(newInitials).size, newInitials.length, "신규 종의 initial 은 서로 달라야 한다");
   const oldInitials = catalog.tools.filter((t) => !newIds.includes(t.id)).map((t) => t.initial);
@@ -1079,9 +1080,68 @@ test("카탈로그 — Google Jules 종료 표시는 그대로 유지된다", ()
   assert.match(jules.scope, /읽기 전용/);
 });
 
+test("카탈로그 — 12-09 신규 Openpals가 연락처마다 AI 봇을 두는 셀프호스트 채팅 앱으로 들어갔다", () => {
+  const t = byId.openpals;
+  assert.ok(t, "openpals 항목이 없다");
+  assert.equal(t.cat, "assistant", "openpals: cat");
+  assert.equal(t.role, "exec", "openpals: role");
+  assert.equal(t.free, "free", "openpals: 오픈소스 무료");
+  assert.equal(t.injectable, true, "openpals: 팀 투입 가능");
+  assert.match(t.scope, /Apache-2\.0/, "openpals: 라이선스");
+  assert.match(t.scope, /2026-12-07 1\.0 공개/, "openpals: 공개일");
+  assert.match(t.scope, /Claude Code·Codex/, "openpals: 엔진");
+  assert.match(t.scope, /Composio/, "openpals: 앱 연결");
+  assert.match(t.scope, /agent-steps/, "openpals: 작업 반복");
+  assert.equal(t.source, "https://github.com/borjasolerme/Openpals", "openpals: 공식 출처");
+});
+
+test("카탈로그 — 12-09 신규 OpenBorg가 에이전트마다 리눅스 데스크톱을 주는 셀프호스트로 들어갔다", () => {
+  const t = byId.openborg;
+  assert.ok(t, "openborg 항목이 없다");
+  assert.equal(t.cat, "local", "openborg: cat");
+  assert.equal(t.role, "local", "openborg: role");
+  assert.equal(t.free, "partial", "openborg: 모델 비용 별도");
+  assert.equal(t.injectable, true, "openborg: 팀 투입 가능");
+  assert.match(t.scope, /MIT/, "openborg: 라이선스");
+  assert.match(t.scope, /v1\.9\.0 2026-12-08/, "openborg: 릴리스");
+  assert.match(t.scope, /Docker Compose/, "openborg: 설치");
+  assert.match(t.scope, /noVNC/, "openborg: 화면 인계");
+  assert.match(t.scope, /\$49\/월/, "openborg: 클라우드 가격");
+  assert.equal(t.source, "https://openborg.org/", "openborg: 공식 출처");
+});
+
+test("카탈로그 — 12-09 신규 Hotline이 폰에서 부르는 셀프호스트 에이전트 팀으로 들어갔다", () => {
+  const t = byId.hotline;
+  assert.ok(t, "hotline 항목이 없다");
+  assert.equal(t.cat, "assistant", "hotline: cat");
+  assert.equal(t.role, "exec", "hotline: role");
+  assert.equal(t.free, "free", "hotline: 오픈소스 무료(Ollama 경로)");
+  assert.equal(t.injectable, true, "hotline: 팀 투입 가능");
+  assert.match(t.scope, /Apache-2\.0/, "hotline: 라이선스");
+  assert.match(t.scope, /v0\.51\.2 2026-12-07/, "hotline: 릴리스");
+  assert.match(t.scope, /ACP/, "hotline: ACP 하네스");
+  assert.match(t.scope, /Ollama/, "hotline: 로컬 모델");
+  assert.equal(t.source, "https://github.com/1broseidon/hotline", "hotline: 공식 출처");
+});
+
+test("카탈로그 — 12-09 신규 Vesper가 계획·테스트·되돌리기를 갖춘 코딩 에이전트로 들어갔다", () => {
+  const t = byId.vesper;
+  assert.ok(t, "vesper 항목이 없다");
+  assert.equal(t.cat, "coding", "vesper: cat");
+  assert.equal(t.role, "code", "vesper: role");
+  assert.equal(t.free, "free", "vesper: 오픈소스 무료");
+  assert.equal(t.injectable, true, "vesper: 팀 투입 가능");
+  assert.match(t.scope, /MIT/, "vesper: 라이선스");
+  assert.match(t.scope, /v0\.47\.0 2026-12-07/, "vesper: 릴리스");
+  assert.match(t.scope, /\/plan/, "vesper: 계획 모드");
+  assert.match(t.scope, /\/undo/, "vesper: 되돌리기");
+  assert.match(t.scope, /vesper\.db/, "vesper: 세션 저장");
+  assert.equal(t.source, "https://github.com/Kernel-Hunter/vesper", "vesper: 공식 출처");
+});
+
 test("카탈로그 — agents-catalog.js 사본이 JSON 과 같다", () => {
   const out = execFileSync(process.execPath, [join(root, "scripts", "catalog.mjs"), "--check"], { encoding: "utf8" });
-  assert.match(out, /catalog in sync: 72 tools \/ 11 roles/);
+  assert.match(out, /catalog in sync: 76 tools \/ 11 roles/);
 });
 
 test("카탈로그 — 갱신일은 ISO 날짜다", () => {

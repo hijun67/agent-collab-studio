@@ -1,4 +1,4 @@
-/* Agent Collab Studio v3.8.0 — 🎁 무료 한도 AI 추천 · 가입 신청 검증 (의존성 없음)
+/* Agent Collab Studio v3.9.0 — 🎁 무료 한도 AI 추천 · 가입 신청 검증 (의존성 없음)
  *
  *   실행: node --test tests/
  *
@@ -63,9 +63,9 @@ async function read(res) {
   return JSON.parse(await res.text());
 }
 
-test("무료 한도 카탈로그 — v1.3.0 · 2026-12-08 · 23곳(API 14 · 앱 9)", () => {
-  assert.equal(catalog.version, "1.3.0");
-  assert.equal(catalog.updated, "2026-12-08");
+test("무료 한도 카탈로그 — v1.4.0 · 2026-12-09 · 23곳(API 14 · 앱 9)", () => {
+  assert.equal(catalog.version, "1.4.0");
+  assert.equal(catalog.updated, "2026-12-09");
   assert.equal(catalog.services.length, 23);
   assert.deepEqual(catalog.categories.map((c) => c.id), ["api", "app"]);
   const count = (cat) => catalog.services.filter((s) => s.cat === cat).length;
@@ -149,7 +149,7 @@ test("무료 한도 카탈로그 — 12-06 추가·갱신(Nous Portal·CCode·Ge
 
   assert.match(byId["gemini-api"].limit, /Gemini 4 Neon·Carbon·Argon은 무료 불가/, "gemini-api: 무료 모델 경계");
   assert.match(byId["gemini-api"].limit, /2026-12-01/, "gemini-api: 자동 라우팅");
-  assert.equal(byId["gemini-api"].checked, "2026-12-06", "gemini-api: 확인일");
+  assert.equal(byId["gemini-api"].checked, "2026-12-09", "gemini-api: 확인일(12-09 갱신)");
 
   assert.match(byId.openrouter.limit, /tinsel-alpha/, "openrouter: Tinsel Alpha");
   assert.equal(byId.openrouter.checked, "2026-12-07", "openrouter: 확인일(12-07 갱신)");
@@ -176,6 +176,13 @@ test("무료 한도 카탈로그 — 필수 필드·고유 ID·https 링크·무
   }
   assert.ok(catalog.services.filter((s) => !s.card).length >= 12, "카드 없이 시작할 수 있는 곳이 충분해야 한다");
   assert.ok(catalog.services.filter((s) => s.difficulty === "쉬움").length >= 8, "바로 시작할 수 있는 곳이 충분해야 한다");
+});
+
+test("무료 한도 카탈로그 — 12-09 Gemini API 레이트리밋 3배는 Decision 1 유료 티어만", () => {
+  const g = byId["gemini-api"];
+  assert.equal(g.checked, "2026-12-09", "gemini-api: 확인일");
+  assert.match(g.note, /Decisions API/, "gemini-api: 적용 범위");
+  assert.match(g.note, /무료 티어\(200 RPM·50,000 TPM·하루 10,000회\)/, "gemini-api: 무료 한도 그대로");
 });
 
 test("무료 한도 카탈로그 — 사본 2개(브라우저·Functions)가 원본과 같다", () => {

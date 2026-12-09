@@ -1,8 +1,8 @@
 /* 자동 생성 파일 — 원본은 agents-catalog.json 입니다. 직접 고치지 마세요. */
 window.ACS_CATALOG = {
-  "version": "3.8.0",
-  "updated": "2026-12-08",
-  "note": "무료 에이전트 가이드(GUIDE) 72개 항목과 팀 투입 역할 정의. 일일 스캔은 tools 배열에 항목을 추가하고 injectable·role을 지정하면 된다. status(tone·label·note)가 있으면 카드에 상태 띠로 표시된다.",
+  "version": "3.9.0",
+  "updated": "2026-12-09",
+  "note": "무료 에이전트 가이드(GUIDE) 76개 항목과 팀 투입 역할 정의. 일일 스캔은 tools 배열에 항목을 추가하고 injectable·role을 지정하면 된다. status(tone·label·note)가 있으면 카드에 상태 띠로 표시된다.",
   "roles": [
     {
       "id": "lead",
@@ -1803,6 +1803,98 @@ window.ACS_CATALOG = {
       "limit": "MIT · 모델 별도",
       "role": "code",
       "source": "https://github.com/KiidxAtlas/dial"
+    },
+    {
+      "id": "openpals",
+      "cat": "assistant",
+      "name": "Openpals",
+      "en": "Openpals · 내 컴퓨터의 AI 팀",
+      "free": "free",
+      "badge": "오픈소스 Apache-2.0 · 내 구독",
+      "one": "연락처마다 AI 봇을 두고 메신저처럼 대화하는 셀프호스트 채팅 앱. 이미 쓰는 Claude Code·Codex 구독으로 돌아 새 청구서가 없다.",
+      "scope": "**Apache-2.0**(저장소 borjasolerme/Openpals, 2026-11-04 생성, **2026-12-07 1.0 공개**, OpenMausBot 포크) · macOS 애플 실리콘 앱(Apple 자격증명이 있으면 공증)과 Linux 소스 빌드(베타), Node 24+·pnpm 10.33.0 · 봇마다 대화·기억·스킬·자동화·연결 앱·마스코트(행성·달·혜성 등 10종)를 갖고, 여러 봇을 그룹 채팅에 넣으면 차례로 답하며 서로 일을 넘기고 질문(봇 추가·팀 구성·그룹 채팅은 내 승인) · 자동화는 매일·매주·몇 시간마다·크론(시간대 지정), 웹훅, 앱 이벤트(GitHub PR·Slack 메시지·Gmail·Linear)로 돌고 결과가 봇 채팅으로 옴 — 앱 이벤트는 Composio 라이브 채널이라 서버에 공개 주소 불필요 · 뇌(기억·대화·루틴)는 내 컴퓨터나 상시 서버(VPS·Boat·집 맥)에, 작업 컴퓨터는 봇마다 골라 일회용 링크로 연결(맥은 손쉬운 사용·화면 기록 허용), 여러 사람이 같은 컴퓨터를 각자 서버에 빌려 주고 봇이 순서대로 화면을 씀 · Gmail·캘린더·Slack·GitHub·Notion 등 수백 앱을 Composio로, 내 MCP 서버도 연결하고 봇별 사용 권한 선택 · PDF·Word·Excel을 채팅에서 바로 열기 · 한 번 가르친 컴퓨터 작업은 기록해 다음부터 AI 없이 요소를 '무엇인지'로 찾아 반복(agent-steps) · Grok Bot에서 봇을 옮겨 오면 지침·스킬·루틴·기억을 적어 재구성(루틴은 일시정지 상태로 도착) · 자체 클라우드·계정·텔레메트리 없음, 업데이트는 이 저장소 릴리스에서만 · 주 엔진은 Claude Code·Codex, Cursor·OpenCode·Gemini·GitHub Copilot도 같은 방식으로 연결 · 초기 프로젝트(★7, 2026-12-08 푸시)",
+      "mission": {
+        "title": "Openpals로 내 AI 팀 3명 쓰기",
+        "goal": "주말에 Openpals를 맥에 깔고 조사·글쓰기·메일 봇 3명을 만들어 평일 아침 브리핑 자동화까지 붙인다",
+        "context": "이미 쓰는 Claude Code 구독, 맥미니 상시 서버, 예산 0원, 결제·발송은 봇이 나에게 확인"
+      },
+      "agentId": "openpals",
+      "injectable": true,
+      "self": false,
+      "initial": "Pl",
+      "color": "#5eead4",
+      "limit": "오픈소스 · 내 구독",
+      "role": "exec",
+      "source": "https://github.com/borjasolerme/Openpals"
+    },
+    {
+      "id": "openborg",
+      "cat": "local",
+      "name": "OpenBorg",
+      "en": "OpenBorg · 에이전트별 리눅스 데스크톱",
+      "free": "partial",
+      "badge": "오픈소스 MIT · 내 키",
+      "one": "에이전트마다 자기 리눅스 데스크톱을 하나씩 주고, 일하는 화면을 지켜보다가 필요할 때 키보드·마우스를 넘겨받아 로그인을 대신하는 셀프호스트 워크스페이스.",
+      "scope": "**MIT**(저장소 ktamas77/openborg, 2026-11-29 생성, **v1.9.0 2026-12-08**, Product Hunt 2026-12-08) · Docker Compose(Engine 28+, Chromium 호환 user namespace) — 에이전트마다 전용 데비안 컨테이너에 XFCE·Xvfb·x11vnc·헤드리스 Chromium·git·비루트 셸을 띄우고 홈·워크스페이스·Chromium 프로필은 에이전트별 볼륨에 둠, 재시작해도 대화·브라우저 세션·파일 유지, 한 에이전트 안에서 이름 붙인 Chromium 프로필로 업무/개인 로그인 분리(CI가 격리·재시작 유지 검증) · 실시간 데스크톱(noVNC)으로 지켜보다 키보드·마우스 인계, 클립보드 주고받기, 같은 파일시스템의 xterm.js 터미널, **Emergency stop**으로 에이전트와 자동화를 멈춤 · 사이드바 섹션·코디네이터, 에이전트끼리 메시지·위임 권한, 파일 업로드·다운로드(에이전트별 사본) · 모델은 에이전트마다 Claude·적격 GPT·Codex·Grok·Gemini·OpenRouter·OpenAI 호환 엔드포인트를 골라 **내 키**로 부르므로 모델 비용 별도, 로컬 추론은 호환 엔드포인트로 · 브라우저·데스크톱 입력·스크린샷·제한된 셸, Claude for Chrome·ChatGPT 확장을 에이전트 브라우저에 설치하는 애드온 폴더 · 데스크톱 앱 macOS·Linux·Windows(서버 HTTPS 주소 입력), 패스키 로그인, Docker Hub 이미지·`bin/openborg install`, `bin/openborg deploy droplet/ec2` 배포(데스크톱 1개 2vCPU·4GiB·50GiB부터) · 1인 소유자용 신뢰 모델(runc 공유 커널, 적대적 멀티테넌트용 아님)이라 맡겨도 되는 계정만 사용 · 호스팅 OpenBorg Cloud는 $49/월부터(모델 키 별도)로 무료 아님",
+      "mission": {
+        "title": "OpenBorg로 에이전트 두 명 따로 쓰기",
+        "goal": "2주 안에 집 서버에 OpenBorg를 띄워 업무·개인 계정을 쓰는 에이전트 두 명을 동시에 돌리고, 로그인만 직접 인계한다",
+        "context": "리눅스 홈서버, Docker, Gemini·OpenRouter 키, 주말 2시간, 예산 0원"
+      },
+      "agentId": "openborg",
+      "injectable": true,
+      "self": false,
+      "initial": "Ob",
+      "color": "#fbbf24",
+      "limit": "MIT · 모델 비용 별도",
+      "role": "local",
+      "source": "https://openborg.org/"
+    },
+    {
+      "id": "hotline",
+      "cat": "assistant",
+      "name": "Hotline",
+      "en": "Hotline · 폰에서 부르는 에이전트 팀",
+      "free": "free",
+      "badge": "오픈소스 · 내 키/Ollama",
+      "one": "내 기계에서 도는 에이전트 팀에게 문자나 전화로 일을 맡기는 셀프호스트 공간. 팀원마다 프로젝트 폴더·대화·리눅스 데스크톱을 따로 갖는다.",
+      "scope": "**MIT 또는 Apache-2.0**(내 선택, 저장소 1broseidon/hotline 2026-08-19 생성, 0.13.0까지 'Toad'였다가 0.14.0에서 Hotline으로 개명, 데스크톱 **v0.51.2 2026-12-07**, Show HN 2026-12-08) · Rust + Tauri 데스크톱(macOS·Windows·Linux), 헤드리스 서버 모드, 폰 앱(베타)과 페어링 · 팀원마다 이름·프로젝트 폴더·계속 이어지는 대화를 갖고, 누가 무엇을 하는지 보며 직접 메시지·리뷰 요청·일 넘기기 · 모델은 Anthropic·OpenAI·Google·OpenRouter 또는 Ollama(내 키·구독), Claude Code·Codex·opencode·ACP 에이전트를 팀원으로 나란히 배치 · 스위치 하나로 팀원에게 리눅스 데스크톱(화면·브라우저·셸)을 주고 지켜보거나 요청하면 조작 인계(Docker·Podman·Apple container) · 텍스트·이미지·음성, 전화로 부르기, 여러 데스크(노트북+서버)를 연결해 팀원끼리 같은 방처럼 일하고 권한은 데스크별로 유지 · 대화·파일은 내 디스크, 계정·클라우드 없음, 모델 제공자에게만 지불 · 설치 `curl -fsSL https://hotline.dev/install | sh`(`--server`로 헤드리스), Windows·.deb·.rpm은 릴리스에서",
+      "mission": {
+        "title": "Hotline으로 폰에서 에이전트 부르기",
+        "goal": "주말에 Hotline을 리눅스 서버에 깔고 코딩 에이전트 둘을 팀으로 묶어, 외출 중 폰 문자로 테스트 수정과 리뷰를 시켜 본다",
+        "context": "리눅스 서버, Claude 구독, 예산 0원, 배포·결제는 내가 확인"
+      },
+      "agentId": "hotline",
+      "injectable": true,
+      "self": false,
+      "initial": "Ho",
+      "color": "#5eead4",
+      "limit": "오픈소스 · 내 키",
+      "role": "exec",
+      "source": "https://github.com/1broseidon/hotline"
+    },
+    {
+      "id": "vesper",
+      "cat": "coding",
+      "name": "Vesper",
+      "en": "Vesper · 터미널+데스크톱",
+      "free": "free",
+      "badge": "오픈소스 MIT · Ollama",
+      "one": "계획을 세우고, 고치고, 스스로 테스트해 확인한 뒤 되돌릴 수 있는 터미널·데스크톱 코딩 에이전트. 17개 모델 제공자나 Ollama로 오프라인 실행.",
+      "scope": "**MIT**(저장소 Kernel-Hunter/vesper, 2026-11-10 생성, **v0.47.0 2026-12-07**, Show HN 2026-12-08) · Python(`vesper-agent`, pip·uv) 터미널 TUI + Electron 데스크톱(애플 실리콘 맥·x86_64 리눅스·윈도), `install.sh`/`install.ps1`이 uv를 자동 설치하고 관리자 권한 불필요, 하루 한 번 자체 업데이트(SHA256 검증) · 기본 ask 모드에서 편집마다 diff·명령마다 정확한 명령줄을 보여 주고 승인 전에는 아무것도 하지 않음, `/plan`(Shift+Tab) 계획 모드에서는 읽기·검색·읽기 전용 명령만 하고 번호 붙은 계획 뒤 'Carry out this plan?' 확인 · 다단계 작업은 할 일 목록으로 진행을 표시, 편집 전 옛 내용을 저장해 `/undo`로 마지막 편집 묶음 복원(파일만 — 이미 실행한 명령·마이그레이션은 되돌리지 않고, 선택적 자동 git 커밋은 최신 커밋일 때만) · `auto-edit`에서 규칙에 없는 명령은 macOS Seatbelt·Linux bubblewrap 샌드박스에서 실행(프로젝트·임시 폴더만 쓰기, 인터넷 차단), 실패하면 밖에서 실행할지 물음 · 대화·도구 호출·오류·토큰을 `~/.vesper/vesper.db` SQLite 4개 표에 저장, 터미널에서 시작한 대화를 데스크톱에서 이어 쓰고 이름 변경·삭제가 양쪽에 반영, 단계마다 즉시 저장 · 17개 모델 제공자 또는 Ollama 오프라인(첫 사용 때 약 500MB 모델 내려받기), 키는 내 컴퓨터에만 저장 · MCP·스킬, 파일·폴더·이미지 첨부·스크린샷 붙여넣기, PDF 요약, `/cd`로 세션 폴더 이동 · 자체 벤치마크는 5개 과제 5/5(개발자 제시, 독립 검증 없음)",
+      "mission": {
+        "title": "Vesper로 계획→수정→증거 남기기",
+        "goal": "일주일 안에 Vesper 계획 모드로 버그 하나를 고치고, 테스트 결과와 되돌리기까지 한 흐름으로 익힌다",
+        "context": "맥 노트북, Ollama 로컬 모델, 평일 저녁 40분, 예산 0원"
+      },
+      "agentId": "vesper",
+      "injectable": true,
+      "self": false,
+      "initial": "Vs",
+      "color": "#c4b5fd",
+      "limit": "MIT · 모델 별도",
+      "role": "code",
+      "source": "https://github.com/Kernel-Hunter/vesper"
     }
   ]
 };
