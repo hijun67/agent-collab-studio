@@ -1,9 +1,10 @@
-/* Agent Collab Studio v3.9.0 — 무료 에이전트 카탈로그 검증 (의존성 없음)
+/* Agent Collab Studio v3.10.0 — 무료 에이전트 카탈로그 검증 (의존성 없음)
  *
  *   실행: node --test tests/
  *
  *  검증 범위
- *   0) 버전·갱신일·도구 수(76)와 팀 투입 가능 수(72)
+ *   0) 버전·갱신일·도구 수(80)와 팀 투입 가능 수(76)
+ *   0-A) 12-10 신규 4종(Meta Muse·Freebuff Buffy·Hermes Agent·Domyn Agents)과 갱신 3건(Antigravity 1.5.26·OpenCode 2.4.6·OpenRouter Muse Ember 1.1)
  *   0-0) 12-09 신규 4종(Openpals·OpenBorg·Hotline·Vesper)
  *   0-1) 12-08 신규 2종(ScoutCode Scout·Dial)과 갱신 2건(Devin SWE-2.1 무료 종료·Copilot Fusion)
  *   1) 버전·갱신일·도구 수(70)와 팀 투입 가능 수(66)
@@ -31,24 +32,24 @@ const byId = Object.fromEntries(catalog.tools.map((t) => [t.id, t]));
 const CATS = ["assistant", "coding", "browser", "local"];
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
 
-test("카탈로그 — v3.9.0 · 2026-12-09 · 76종(팀 투입 72종)", () => {
-  assert.equal(catalog.version, "3.9.0");
-  assert.equal(catalog.updated, "2026-12-09");
-  assert.equal(catalog.tools.length, 76);
-  assert.equal(catalog.tools.filter((t) => t.injectable).length, 72);
+test("카탈로그 — v3.10.0 · 2026-12-10 · 80종(팀 투입 76종)", () => {
+  assert.equal(catalog.version, "3.10.0");
+  assert.equal(catalog.updated, "2026-12-10");
+  assert.equal(catalog.tools.length, 80);
+  assert.equal(catalog.tools.filter((t) => t.injectable).length, 76);
   assert.equal(catalog.tools.filter((t) => !t.injectable).length, 4);
-  assert.match(catalog.note, /76개/);
+  assert.match(catalog.note, /80개/);
 });
 
-test("카탈로그 — 유형 분포 개인비서 13 · 코딩 25 · 브라우저 11 · 로컬·멀티 27", () => {
+test("카탈로그 — 유형 분포 개인비서 16 · 코딩 26 · 브라우저 11 · 로컬·멀티 27", () => {
   const count = (cat) => catalog.tools.filter((t) => t.cat === cat).length;
   assert.deepEqual({
     assistant: count("assistant"),
     coding: count("coding"),
     browser: count("browser"),
     local: count("local"),
-  }, { assistant: 13, coding: 25, browser: 11, local: 27 });
-  assert.equal(catalog.tools.filter((t) => t.free === "partial").length, 24, "무료 범위 제한 24개");
+  }, { assistant: 16, coding: 26, browser: 11, local: 27 });
+  assert.equal(catalog.tools.filter((t) => t.free === "partial").length, 25, "무료 범위 제한 25개");
 });
 
 test("카탈로그 — id 중복 없고 필수 필드·유형·역할이 맞는다", () => {
@@ -69,7 +70,7 @@ test("카탈로그 — id 중복 없고 필수 필드·유형·역할이 맞는�
     if (t.source) assert.match(t.source, /^https:\/\//, t.id + ": source");
     if (t.status) assert.ok(t.status.tone && t.status.label, t.id + ": status");
   }
-  const newIds = ["junie", "omi-cli", "aira", "qm", "gaia", "webbrain", "agentiloop", "aigo", "mingent", "janus", "symphony", "octop", "cubebot", "seira", "dr-tulu2", "molmoweb2", "freehand", "resident", "uniemployee", "rex", "cindy", "dulus", "strands-harness", "vercel-ai-gateway", "orca", "openworker", "soduwork", "otari", "qwen-code", "openclaw", "openhands", "ccode", "tradingagents", "vibe", "openagents-desktop", "friday", "opsh", "scoutcode", "dial", "openpals", "openborg", "hotline", "vesper"];
+  const newIds = ["junie", "omi-cli", "aira", "qm", "gaia", "webbrain", "agentiloop", "aigo", "mingent", "janus", "symphony", "octop", "cubebot", "seira", "dr-tulu2", "molmoweb2", "freehand", "resident", "uniemployee", "rex", "cindy", "dulus", "strands-harness", "vercel-ai-gateway", "orca", "openworker", "soduwork", "otari", "qwen-code", "openclaw", "openhands", "ccode", "tradingagents", "vibe", "openagents-desktop", "friday", "opsh", "scoutcode", "dial", "openpals", "openborg", "hotline", "vesper", "muse", "freebuff", "hermes", "domyn"];
   const newInitials = newIds.map((id) => byId[id].initial);
   assert.equal(new Set(newInitials).size, newInitials.length, "신규 종의 initial 은 서로 달라야 한다");
   const oldInitials = catalog.tools.filter((t) => !newIds.includes(t.id)).map((t) => t.initial);
@@ -1139,9 +1140,99 @@ test("카탈로그 — 12-09 신규 Vesper가 계획·테스트·되돌리기를
   assert.equal(t.source, "https://github.com/Kernel-Hunter/vesper", "vesper: 공식 출처");
 });
 
+test("카탈로그 — 12-10 신규 Meta Muse가 한국에 출시된 무료 개인 에이전트로 들어갔다", () => {
+  const t = byId.muse;
+  assert.ok(t, "muse 항목이 없다");
+  assert.equal(t.cat, "assistant", "muse: cat");
+  assert.equal(t.role, "exec", "muse: role");
+  assert.equal(t.free, "free", "muse: 무료 플랜");
+  assert.equal(t.injectable, true, "muse: 팀 투입 가능");
+  assert.equal(t.initial, "Mu", "muse: 초기값");
+  assert.equal(t.source, "https://muse.ai/", "muse: 공식 출처");
+  assert.match(t.scope, /2026-12-10 한국 정식 출시/, "muse: 한국 출시일");
+  assert.match(t.scope, /한국어/, "muse: 한국어 지원");
+  assert.match(t.scope, /Muse Secure VM/, "muse: 전용 클라우드 컴퓨터");
+  assert.match(t.scope, /Sentinel/, "muse: 보안 에이전트");
+  assert.match(t.scope, /Power \$20\/월/, "muse: 유료 플랜");
+  assert.match(t.scope, /주 500M 토큰/, "muse: 토큰 한도");
+  assert.match(t.scope, /한도 크기는 공개하지 않으며/, "muse: 무료 한도 비공개");
+});
+
+test("카탈로그 — 12-10 신규 Freebuff Buffy가 광고로 무료인 개인비서로 들어갔다", () => {
+  const t = byId.freebuff;
+  assert.ok(t, "freebuff 항목이 없다");
+  assert.equal(t.cat, "assistant", "freebuff: cat");
+  assert.equal(t.role, "exec", "freebuff: role");
+  assert.equal(t.free, "free", "freebuff: 무료");
+  assert.equal(t.injectable, true, "freebuff: 팀 투입 가능");
+  assert.equal(t.initial, "Bu", "freebuff: 초기값");
+  assert.equal(t.source, "https://freebuff.com/buffy", "freebuff: 공식 출처");
+  assert.match(t.scope, /무료·무제한/, "freebuff: 무제한 표기");
+  assert.match(t.scope, /광고/, "freebuff: 광고 기반");
+  assert.match(t.scope, /자기 클라우드 컴퓨터/, "freebuff: 클라우드 컴퓨터");
+  assert.match(t.scope, /Claude Code·Codex/, "freebuff: 코딩 작업 위임");
+  assert.match(t.scope, /내가 승인한 건만/, "freebuff: 결제 승인");
+});
+
+test("카탈로그 — 12-10 신규 Hermes Agent가 스스로 스킬을 쌓는 무료 에이전트로 들어갔다", () => {
+  const t = byId.hermes;
+  assert.ok(t, "hermes 항목이 없다");
+  assert.equal(t.cat, "assistant", "hermes: cat");
+  assert.equal(t.role, "exec", "hermes: role");
+  assert.equal(t.free, "free", "hermes: MIT·무료 플랜");
+  assert.equal(t.injectable, true, "hermes: 팀 투입 가능");
+  assert.equal(t.initial, "He", "hermes: 초기값");
+  assert.equal(t.source, "https://hermesagent.com", "hermes: 공식 출처");
+  assert.match(t.scope, /MIT/, "hermes: 라이선스");
+  assert.match(t.scope, /2026-12-09 v1\.0\.0 canary/, "hermes: 릴리스");
+  assert.match(t.scope, /무료 플랜 \$0/, "hermes: 무료 플랜");
+  assert.match(t.scope, /agentskills\.io/, "hermes: 스킬 표준");
+  assert.match(t.scope, /Honcho/, "hermes: 사용자 모델");
+  assert.match(t.scope, /Singularity/, "hermes: 터미널 백엔드");
+  assert.match(t.scope, /OpenClaw/, "hermes: 이사 도구");
+});
+
+test("카탈로그 — 12-10 신규 Domyn Agents가 컨테이너 격리 하네스로 들어갔다", () => {
+  const t = byId.domyn;
+  assert.ok(t, "domyn 항목이 없다");
+  assert.equal(t.cat, "coding", "domyn: cat");
+  assert.equal(t.role, "code", "domyn: role");
+  assert.equal(t.free, "partial", "domyn: 모델 비용 별도");
+  assert.equal(t.injectable, true, "domyn: 팀 투입 가능");
+  assert.equal(t.initial, "Do", "domyn: 초기값");
+  assert.equal(t.source, "https://github.com/DomynAI/domyn-agents", "domyn: 공식 출처");
+  assert.match(t.scope, /Apache-2\.0/, "domyn: 라이선스");
+  assert.match(t.scope, /2026-12-09 공개/, "domyn: 공개일");
+  assert.match(t.scope, /domyn run/, "domyn: 실행 명령");
+  assert.match(t.scope, /컨테이너에서 실행/, "domyn: 컨테이너 격리");
+  assert.match(t.scope, /72\.0%/, "domyn: 평가 점수");
+  assert.match(t.scope, /\$0\.060/, "domyn: 시험당 비용");
+});
+
+test("카탈로그 — 12-10 갱신 3건(Antigravity 1.5.26·OpenCode 2.4.6·OpenRouter Muse Ember 1.1)이 반영됐다", () => {
+  const ag = byId.antigravity;
+  assert.match(ag.scope, /1\.5\.26/, "antigravity: CLI 버전");
+  assert.match(ag.scope, /mcpCapabilities\.http/, "antigravity: HTTP MCP");
+  assert.match(ag.scope, /\/credentials/, "antigravity: 자격증명 패널");
+  assert.match(ag.scope, /call_mcp_tool/, "antigravity: 지연 MCP 로드");
+  assert.match(ag.scope, /always-proceed \(turbo\)/, "antigravity: 권한 프리셋 정리");
+
+  const oc = byId.opencode;
+  assert.match(oc.scope, /v2\.4\.6/, "opencode: 버전");
+  assert.match(oc.scope, /오디오·영상 15개 형식/, "opencode: 미디어 읽기");
+  assert.match(oc.scope, /experimental\.server\.pair/, "opencode: 원격 접속 차단 정책");
+  assert.match(oc.scope, /psychoscript/, "opencode: Code Mode 엔진");
+  assert.match(oc.one, /v2\.4\.6/, "opencode: 한 줄 갱신");
+
+  const or = byId.openrouter;
+  assert.match(or.scope, /muse-ember-1\.1:free/, "openrouter: Muse Ember 무료 라우트");
+  assert.match(or.scope, /2026-12-15/, "openrouter: 무료 종료일");
+  assert.match(or.scope, /\$0\.07/, "openrouter: 이후 단가");
+});
+
 test("카탈로그 — agents-catalog.js 사본이 JSON 과 같다", () => {
   const out = execFileSync(process.execPath, [join(root, "scripts", "catalog.mjs"), "--check"], { encoding: "utf8" });
-  assert.match(out, /catalog in sync: 76 tools \/ 11 roles/);
+  assert.match(out, /catalog in sync: 80 tools \/ 11 roles/);
 });
 
 test("카탈로그 — 갱신일은 ISO 날짜다", () => {

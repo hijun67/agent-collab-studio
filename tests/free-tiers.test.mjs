@@ -1,4 +1,4 @@
-/* Agent Collab Studio v3.9.0 — 🎁 무료 한도 AI 추천 · 가입 신청 검증 (의존성 없음)
+/* Agent Collab Studio v3.10.0 — 🎁 무료 한도 AI 추천 · 가입 신청 검증 (의존성 없음)
  *
  *   실행: node --test tests/
  *
@@ -63,20 +63,69 @@ async function read(res) {
   return JSON.parse(await res.text());
 }
 
-test("무료 한도 카탈로그 — v1.4.0 · 2026-12-09 · 23곳(API 14 · 앱 9)", () => {
-  assert.equal(catalog.version, "1.4.0");
-  assert.equal(catalog.updated, "2026-12-09");
-  assert.equal(catalog.services.length, 23);
+test("무료 한도 카탈로그 — v1.5.0 · 2026-12-10 · 27곳(API 15 · 앱 12)", () => {
+  assert.equal(catalog.version, "1.5.0");
+  assert.equal(catalog.updated, "2026-12-10");
+  assert.equal(catalog.services.length, 27);
   assert.deepEqual(catalog.categories.map((c) => c.id), ["api", "app"]);
   const count = (cat) => catalog.services.filter((s) => s.cat === cat).length;
-  assert.equal(count("api"), 14);
-  assert.equal(count("app"), 9);
-  for (const id of ["gemini-api", "groq", "openrouter", "cloudflare-workers-ai", "vercel-ai-gateway", "cerebras", "zai-glm", "cohere", "nvidia-nim", "alibaba-qwen", "nous-portal", "fortytwo", "dl-new", "subq"]) {
+  assert.equal(count("api"), 15);
+  assert.equal(count("app"), 12);
+  for (const id of ["gemini-api", "groq", "openrouter", "cloudflare-workers-ai", "vercel-ai-gateway", "cerebras", "zai-glm", "cohere", "nvidia-nim", "alibaba-qwen", "nous-portal", "fortytwo", "dl-new", "subq", "requesty"]) {
     assert.ok(byId[id], id + " 항목이 없다");
   }
-  for (const id of ["gemini-app", "chatgpt", "claude", "perplexity", "kimi", "mistral", "qwen-chat", "ccode", "scoutcode"]) {
+  for (const id of ["gemini-app", "chatgpt", "claude", "perplexity", "kimi", "mistral", "qwen-chat", "ccode", "scoutcode", "muse", "freebuff", "hermes"]) {
     assert.ok(byId[id], id + " 항목이 없다");
   }
+});
+
+test("무료 한도 카탈로그 — 12-10 추가(Requesty·Meta Muse·Freebuff·Hermes)와 갱신(OpenRouter·Vercel)", () => {
+  const rq = byId.requesty;
+  assert.equal(rq.cat, "api", "requesty: 분류");
+  assert.equal(rq.tone, "free", "requesty: tone");
+  assert.equal(rq.card, false, "requesty: 카드 불필요");
+  assert.match(rq.limit, /하루 200회·분당 20회/, "requesty: 요청 한도");
+  assert.match(rq.limit, /nemotron-3-ultra-550b-a55b/, "requesty: 무료 모델");
+  assert.match(rq.limit, /router\.requesty\.ai\/v1/, "requesty: OpenAI 호환 주소");
+  assert.equal(rq.url, "https://www.requesty.ai/free-models", "requesty: 공식 링크");
+  assert.equal(rq.checked, "2026-12-10", "requesty: 확인일");
+
+  const mu = byId.muse;
+  assert.equal(mu.cat, "app", "muse: 분류");
+  assert.equal(mu.tone, "free", "muse: tone");
+  assert.equal(mu.card, false, "muse: 카드 불필요");
+  assert.match(mu.limit, /Power \$20\/월/, "muse: 유료 플랜");
+  assert.match(mu.limit, /주 500M Muse 토큰/, "muse: 토큰 한도");
+  assert.match(mu.limit, /크기는 공개되지 않으며/, "muse: 무료 한도 비공개");
+  assert.match(mu.badge, /2026-12-10 한국 출시/, "muse: 한국 출시 배지");
+  assert.equal(mu.url, "https://muse.ai/", "muse: 공식 링크");
+  assert.equal(mu.checked, "2026-12-10", "muse: 확인일");
+
+  const fb = byId.freebuff;
+  assert.equal(fb.cat, "app", "freebuff: 분류");
+  assert.equal(fb.tone, "free", "freebuff: tone");
+  assert.equal(fb.card, false, "freebuff: 카드 불필요");
+  assert.match(fb.limit, /무료·무제한/, "freebuff: 무제한");
+  assert.match(fb.limit, /광고/, "freebuff: 광고 기반");
+  assert.equal(fb.url, "https://freebuff.com/buffy", "freebuff: 공식 링크");
+  assert.equal(fb.checked, "2026-12-10", "freebuff: 확인일");
+
+  const hm = byId.hermes;
+  assert.equal(hm.cat, "app", "hermes: 분류");
+  assert.equal(hm.tone, "free", "hermes: tone");
+  assert.match(hm.limit, /Free \$0/, "hermes: 무료 플랜");
+  assert.match(hm.limit, /Plus \$20\/월/, "hermes: Plus 가격");
+  assert.match(hm.limit, /MIT로 무료/, "hermes: 직접 설치 무료");
+  assert.equal(hm.url, "https://hermesagent.com", "hermes: 공식 링크");
+  assert.equal(hm.checked, "2026-12-10", "hermes: 확인일");
+
+  assert.match(byId.openrouter.limit, /meta\/muse-ember-1\.1:free/, "openrouter: Muse Ember 무료 라우트");
+  assert.match(byId.openrouter.limit, /2026-12-15/, "openrouter: 무료 종료일");
+  assert.equal(byId.openrouter.checked, "2026-12-10", "openrouter: 확인일");
+
+  assert.match(byId["vercel-ai-gateway"].limit, /meta\/muse-ember-1\.1/, "vercel: Muse Ember 무료");
+  assert.match(byId["vercel-ai-gateway"].limit, /2026-12-15/, "vercel: 무료 종료일");
+  assert.equal(byId["vercel-ai-gateway"].checked, "2026-12-10", "vercel: 확인일");
 });
 
 test("무료 한도 카탈로그 — 12-08 추가(SubQ Savant 1.4·ScoutCode Scout)", () => {
@@ -127,7 +176,7 @@ test("무료 한도 카탈로그 — 12-07 추가(Fortytwo·dl.new)와 갱신(Mi
 
   assert.match(byId.openrouter.limit, /tinsel-alpha/, "openrouter: Tinsel Alpha");
   assert.match(byId.openrouter.limit, /flint-v1\.1:free/, "openrouter: Flint 1.1");
-  assert.equal(byId.openrouter.checked, "2026-12-07", "openrouter: 확인일");
+  assert.equal(byId.openrouter.checked, "2026-12-10", "openrouter: 확인일(12-10 갱신)");
 });
 
 test("무료 한도 카탈로그 — 12-06 추가·갱신(Nous Portal·CCode·Gemini API·OpenRouter)", () => {
@@ -152,7 +201,7 @@ test("무료 한도 카탈로그 — 12-06 추가·갱신(Nous Portal·CCode·Ge
   assert.equal(byId["gemini-api"].checked, "2026-12-09", "gemini-api: 확인일(12-09 갱신)");
 
   assert.match(byId.openrouter.limit, /tinsel-alpha/, "openrouter: Tinsel Alpha");
-  assert.equal(byId.openrouter.checked, "2026-12-07", "openrouter: 확인일(12-07 갱신)");
+  assert.equal(byId.openrouter.checked, "2026-12-10", "openrouter: 확인일(12-10 갱신)");
 });
 
 test("무료 한도 카탈로그 — 필수 필드·고유 ID·https 링크·무료 한도 문장", () => {
@@ -187,7 +236,7 @@ test("무료 한도 카탈로그 — 12-09 Gemini API 레이트리밋 3배는 De
 
 test("무료 한도 카탈로그 — 사본 2개(브라우저·Functions)가 원본과 같다", () => {
   const out = execFileSync(process.execPath, [join(root, "scripts", "free-tiers.mjs"), "--check"], { encoding: "utf8" });
-  assert.match(out, /free-tier in sync: 23 services/);
+  assert.match(out, /free-tier in sync: 27 services/);
   const browser = readFileSync(join(root, "free-tier-catalog.js"), "utf8");
   assert.match(browser, /window\.ACS_FREE_TIERS = \{/);
   const fn = readFileSync(join(root, "functions/api/_freeTiers.js"), "utf8");

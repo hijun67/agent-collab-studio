@@ -1,6 +1,6 @@
 {
-  "version": "1.4.0",
-  "updated": "2026-12-09",
+  "version": "1.5.0",
+  "updated": "2026-12-10",
   "note": "무료 한도가 있는 AI 서비스 추천 목록 — 화면의 '🎁 무료 한도 추천' 메뉴와 /api/signup-requests 가 이 파일을 원본으로 쓴다. 일일 스캔은 services 배열에 항목을 추가·갱신하고 node scripts/free-tiers.mjs 로 사본을 다시 만든다.",
   "categories": [
     {
@@ -81,7 +81,7 @@
       "cat": "api",
       "tone": "free",
       "badge": "무료 모델 25종+ · 카드 불필요",
-      "limit": "무료 변형(:free) 25종 이상 — 분당 20회·하루 50회, 누적 $10 이상 충전하면 하루 1,000회. 2026-12-07 확인한 무료 목록에는 `stealth/tinsel-alpha`(1.05M 문맥, 스텔스 모델), `recursive/flint-v1.1:free`(262K), Nemotron 3.5 Embed 1B·8B, ScaleDown Toolcall, Perplexity Decider 1.3·Flash, Baidu ERNIE-5.5-Flash-Preview, Liquid LFM3-1.7B, Particle-1, HeyGen Voice 1 Turbo, Fish Audio S3 Pro·Transcribe 2 Pro 등이 입력·출력 $0로 올라와 있습니다.",
+      "limit": "무료 변형(:free) 25종 이상 — 분당 20회·하루 50회, 누적 $10 이상 충전하면 하루 1,000회. 2026-12-10 확인한 무료 목록에는 **`meta/muse-ember-1.1:free`**(메타 Muse Ember 1.1, 2026-12-08 공개, 1,048,576 문맥·최대 출력 524,288, Meta·Google 제공, 도구 호출·구조화 출력·추론 6단계 — **2026-12-15 23:59 PT까지 무료** 뒤 입력 $0.07·출력 $0.35), `recursive/flint-v1.1:free`(262K), Nemotron 3.5 Embed 1B·8B, ScaleDown Toolcall, Perplexity Decider 1.3·Flash, Baidu ERNIE-5.5-Flash-Preview, Liquid LFM3-1.7B, Particle-1, HeyGen Voice 1 Turbo, Fish Audio S3 Pro·Transcribe 2 Pro 등이 입력·출력 $0. 앞서 `stealth/tinsel-alpha`로 숨어 있던 모델이 Muse Ember 1.1로 밝혀졌습니다.",
       "why": "여러 회사의 모델을 한 키로 부르는 게이트웨이입니다. 무료 모델만 골라 두면 한 모델이 막혀도 다음 모델로 넘어가며 협업을 이어 갈 수 있습니다.",
       "needs": [
         "Google·GitHub 또는 이메일 계정"
@@ -97,8 +97,8 @@
         "Create Key (무료 모델만 쓸 거면 크레딧 불필요)",
         "ACS 무료 AI 풀 OpenRouter 칸에 저장"
       ],
-      "note": "실패한 요청도 하루 무료 한도에 포함됩니다. Tinsel Alpha 같은 스텔스 모델은 무료 기간에 프롬프트·응답이 보관될 수 있어 민감한 내용은 피하세요. 같은 Tinsel Alpha는 Nous Portal·OpenCode에서도 무료로 부를 수 있습니다.",
-      "checked": "2026-12-07"
+      "note": "실패한 요청도 하루 무료 한도에 포함됩니다. Muse Ember 1.1(구 Tinsel Alpha)은 무료 기간이 2026-12-15(태평양시간)까지이고, 무료 슬러그가 닫히면 유료 슬러그로 바꿔야 합니다. 같은 모델을 Nous Portal·Vercel AI Gateway·OpenCode Zen·Kilo Gateway·AIHubMix·AnyRouter에서도 무료로 부를 수 있습니다.",
+      "checked": "2026-12-10"
     },
     {
       "id": "zai-glm",
@@ -190,8 +190,8 @@
       "cat": "api",
       "tone": "free",
       "badge": "매달 무료 크레딧 + 무료 모델",
-      "limit": "Vercel 팀마다 매달 무료 크레딧 + 무료 모델 서브셋. 2026-12 기준 Flint v1.1(262K)·Beam 1.0 Contributor·Nemotron 3.5 Lightning 등 23개 프로모션이 $0.",
-      "why": "262K 문맥의 Flint v1.1을 $0으로 쓸 수 있어 코딩 에이전트·앱 생성에 좋습니다. Claude Code·Codex·Cursor에 바로 연결됩니다.",
+      "limit": "Vercel 팀마다 매달 무료 크레딧 + 무료 모델 서브셋. 2026-12-10 기준 **`meta/muse-ember-1.1`**(구 `stealth/tinsel-alpha`, 1,048,576 문맥, 텍스트·이미지·오디오·영상 입력)이 **2026-12-15(태평양시간)까지 $0**이고 표준 과금은 그 뒤 자동 시작, Flint v1.1(262K)·Beam 1.0 Contributor·Nemotron 3.5 Lightning 등 프로모션 모델도 $0.",
+      "why": "1M 문맥의 Muse Ember 1.1을 12-15까지 $0으로 쓸 수 있고, ZDR·프롬프트 미학습이 무료 기간에도 적용됩니다. Claude Code·Codex·Cursor에 명령 한 줄로 붙습니다.",
       "needs": [
         "Vercel 계정(GitHub·이메일)"
       ],
@@ -206,8 +206,8 @@
         "API 키 생성",
         "모델 ID(예: recursive/flint-v1.1)로 호출"
       ],
-      "note": "무료 크레딧은 첫 요청부터 시작됩니다. 크레딧을 구매하면 무료 티어가 끝나고 유료 티어로 바뀝니다.",
-      "checked": "2026-12-05"
+      "note": "무료 크레딧은 첫 요청부터 시작됩니다. 크레딧을 구매하면 무료 티어가 끝나고 유료 티어로 바뀝니다. 12-15 뒤에도 계속 쓰려면 `meta/muse-ember-1.1`을 그대로 두면 표준 단가로 청구됩니다.",
+      "checked": "2026-12-10"
     },
     {
       "id": "cohere",
@@ -642,6 +642,115 @@
       ],
       "note": "읽은 파일·명령 출력은 고른 모델 제공자에게 전송되고 ScoutCode는 요청 내용을 DB에 쓰지 않고 10분만 메모리에 둡니다. 설치 파일은 아직 코드 서명 전입니다.",
       "checked": "2026-12-08"
+    },
+    {
+      "id": "requesty",
+      "name": "Requesty",
+      "en": "Requesty :free 게이트웨이",
+      "provider": "Requesty",
+      "cat": "api",
+      "tone": "free",
+      "badge": "무료 모델 13종 · 하루 200회 · 카드 불필요",
+      "limit": "Free $0 — **모든 무료 모델**을 OpenAI 호환 게이트웨이(`https://router.requesty.ai/v1`)로, **하루 200회·분당 20회**(유료 전환 시 하루 1,000회·분당 60회, 한도는 무료 모델 전체 합산). 2026-12-10 문서 기준 무료 모델 13종 — `nvidia/nemotron-3-ultra-550b-a55b`·`nvidia/nemotron-3-super-120b-a12b`·`nvidia/nemotron-3-nano-30b-a3b`(1M 문맥), `nemotron-3-nano-omni-30b-a3b-reasoning`(131K), `poolside/laguna-xs.2`·`laguna-m.1`, `google/gemma-4-31b-it`(262K), `mistral/leanstral-1-5`, `nvidia/muse-glimmer-30b`, `novita/ling-3.1-flash` 등 입력·출력 $0. 라우팅·캐시·폴백·지출 추적·EU 데이터 거주지까지 무료 티어에 포함, 카드 불필요.",
+      "why": "무료 모델만 골라 쓰는 두 번째 게이트웨이입니다. OpenRouter 하루 한도가 막히면 키 하나 더로 같은 OpenAI 호환 코드에서 넘어갈 수 있습니다.",
+      "needs": [
+        "이메일 계정"
+      ],
+      "card": false,
+      "phone": false,
+      "difficulty": "쉬움",
+      "access": "즉시",
+      "url": "https://www.requesty.ai/free-models",
+      "docs": "https://docs.requesty.ai/features/free-models",
+      "steps": [
+        "requesty.ai에서 무료 계정 만들기(카드 없음)",
+        "API 키 생성 → `https://router.requesty.ai/v1` OpenAI 호환 주소로 호출",
+        "모델 ID를 무료 모델 중에서 고르기(무료 표시 확인)"
+      ],
+      "note": "무료 모델 목록은 제공자가 바꾸면 함께 바뀝니다(문서에는 13종, 사이트 요약에는 4종만 노출). 유료 모델은 제공자 정가에 5%를 더하지만 무료 티어에는 해당하지 않습니다. 무료 모델은 예고 없이 유료로 바뀔 수 있다고 문서에 적혀 있습니다.",
+      "checked": "2026-12-10"
+    },
+    {
+      "id": "muse",
+      "name": "Meta Muse",
+      "en": "뮤즈 · 메타의 개인 AI 에이전트",
+      "provider": "Meta",
+      "cat": "app",
+      "tone": "free",
+      "badge": "무료 사용 한도 · 2026-12-10 한국 출시",
+      "limit": "**무료 $0** — 사용 한도가 있고 크기는 공개되지 않으며, 리셋되면 다시 사용합니다. Power $20/월(주 500M Muse 토큰+하루 전화 10회), Maximum $100/월(주 3B+하루 20회). 한도에 닿으면 기다리거나 추가 토큰을 사면 되고 추가분은 만료되지 않습니다. iOS·안드로이드·웹·왓츠앱에서 사용, 한국어 지원.",
+      "why": "한국어로 쓰는 메타의 개인 에이전트입니다. 무료 한도 안에서 메일 정리·예약·쇼핑을 맡기고 결제·발송만 직접 승인하는 방식으로 먼저 써 볼 수 있습니다.",
+      "needs": [
+        "메타 계정(페이스북·인스타그램 또는 이메일·전화)",
+        "18세 이상"
+      ],
+      "card": false,
+      "phone": false,
+      "difficulty": "쉬움",
+      "access": "즉시",
+      "url": "https://muse.ai/",
+      "docs": "https://www.meta.com/help/subscriptions/1021145227643680/",
+      "steps": [
+        "앱스토어·플레이스토어에서 Meta Muse 설치(또는 muse.ai 접속)",
+        "메타 계정으로 로그인 — 한국은 2026-12-10부터",
+        "이메일·캘린더 등 연결 앱과 권한을 고르고 첫 목표 지정"
+      ],
+      "note": "구독 혜택과 가용 범위는 지역·계정에 따라 다르고, 무료 사용 한도의 크기는 메타가 공개하지 않습니다. 실행은 사람마다 주는 Muse Secure VM에서 이뤄지고, 보내기·결제 전 승인과 감사 기록이 기본입니다.",
+      "checked": "2026-12-10"
+    },
+    {
+      "id": "freebuff",
+      "name": "Freebuff (Buffy)",
+      "en": "Buffy · 광고로 무료인 개인비서",
+      "provider": "Freebuff",
+      "cat": "app",
+      "tone": "free",
+      "badge": "무료·무제한 · 광고 기반",
+      "limit": "**무료·무제한**(제작사 표기) — 구독·크레딧 없이 방해가 적은 광고로 운영합니다. 자기 클라우드 컴퓨터와 브라우저, 수천 앱 연결(Gmail·캘린더·Slack·Notion·Linear·Stripe 등), 예약 실행, 결제는 승인한 건만. 웹·데스크톱·iOS·안드로이드·터미널.",
+      "why": "개인비서를 돈 들이지 않고 오래 써 보고 싶을 때 부담이 가장 적습니다. 코딩 작업은 Freebuff 코딩 에이전트나 내 Claude Code·Codex로 넘겨 처리합니다.",
+      "needs": [
+        "Freebuff 계정(이메일)"
+      ],
+      "card": false,
+      "phone": false,
+      "difficulty": "쉬움",
+      "access": "즉시",
+      "url": "https://freebuff.com/buffy",
+      "docs": "https://freebuff.com/docs/buffy",
+      "steps": [
+        "freebuff.com에서 계정 만들기",
+        "웹·데스크톱·폰 앱 중 하나로 Buffy 스레드 열기",
+        "Gmail·캘린더 등 연결하고 첫 잡일을 맡기기"
+      ],
+      "note": "무료·무제한은 제작사의 주장이고 화면에 광고가 붙습니다. 결제 카드는 승인용으로만 쓰이고, 사이트 로그인은 Buffy의 브라우저에서 이뤄집니다.",
+      "checked": "2026-12-10"
+    },
+    {
+      "id": "hermes",
+      "name": "Hermes Agent",
+      "en": "Hermes · Nous Research",
+      "provider": "Nous Research",
+      "cat": "app",
+      "tone": "free",
+      "badge": "MIT · 무료 플랜",
+      "limit": "Nous Portal **Free $0**(pay as you go) — 무료 모델만, 표준 레이트리밋, 클라우드 머신 없음, 호스팅 도구(웹 검색·이미지·음성·클라우드 브라우저) 없음. Plus $20/월은 공유 사용량+4GB·25GB 클라우드 머신, Super $100(4GB·100GB), Ultra $200(8GB·100GB). 직접 설치하면 **MIT로 무료**이고 모델은 내 키·내 엔드포인트.",
+      "why": "무료 모델만으로도 기억·스킬이 쌓이는 에이전트를 써 볼 수 있고, 텔레그램·슬랙·왓츠앱에서 부르는 용도로 특히 편합니다.",
+      "needs": [
+        "Nous Portal 계정 또는 모델 제공자 키"
+      ],
+      "card": false,
+      "phone": false,
+      "difficulty": "보통",
+      "access": "즉시",
+      "url": "https://hermesagent.com",
+      "docs": "https://hermes-agent.nousresearch.com/docs",
+      "steps": [
+        "hermesagent.com에서 무료로 시작(클라우드 머신은 Plus부터) 또는 `curl -fsSL https://hermesagent.com/install.sh | bash`로 직접 설치",
+        "`hermes model`로 무료 모델 또는 내 키 모델 선택",
+        "텔레그램·슬랙 등 채널을 붙이고 첫 작업 맡기기"
+      ],
+      "note": "무료 플랜은 무료 모델만 쓰고 클라우드 머신·호스팅 도구가 빠집니다. 사용량은 하루·주·월 단위로 리셋됩니다. 학습 루프·벤치마크 수치는 제작사 주장입니다.",
+      "checked": "2026-12-10"
     }
   ]
 }
