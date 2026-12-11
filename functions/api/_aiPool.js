@@ -238,7 +238,7 @@ export function buildAttempts({ keys, skip, prefer, models, env, includeWorkersA
   const chosen = models && typeof models === "object" ? models : {};
   const preferId = String(prefer || "").toLowerCase();
   const preferDef = preferId && preferId !== "auto" ? providerById(preferId) : null;
-  const mode = profile === "collab" ? "collab" : "build";
+  const mode = profile === "collab" ? "collab" : profile === "content" ? "content" : "build";
 
   const perProviderLimit = Math.max(0, Number(maxModelsPerProvider) || 0);
   const modelList = (provider, forcedModel) => {
@@ -284,7 +284,8 @@ export function buildAttempts({ keys, skip, prefer, models, env, includeWorkersA
     add(providerById("workers-ai"));
     for (const provider of AI_POOL) add(provider);
   } else {
-    /* 협업: 사용자 무료 키를 먼저 쓰고, Workers AI 는 경량 모델로 마지막에 — 빌드 몫을 남긴다. */
+    /* 협업·콘텐츠: 사용자·서버 무료 키를 먼저 쓰고 Workers AI 는 마지막에 — 빌드/콘텐츠 품질을 위해
+       Gemini·OpenRouter 같은 고품질 무료 키를 우선하고, Workers AI 는 큰 모델로 받쳐 준다. */
     for (const provider of AI_POOL) if (provider.id !== "workers-ai") add(provider);
     add(providerById("workers-ai"));
   }

@@ -126,8 +126,10 @@ export function recommendMessages(input) {
         "카드 수: " + count + "개\n" +
         "조건:\n" +
         "- 서로 확실히 다른 각도(실용 정보 / 비교·정리 / 이야기·사례 / 초보자 안내 / 최신 흐름)로 만든다.\n" +
-        "- title 은 60자 이내로 클릭하고 싶게, summary 는 140자 이내로 무엇을 어떻게 다루는지 구체적으로.\n" +
+        "- title 은 28~55자. 구체적인 대상·상황·숫자를 넣고, '새로운 시작'·'기술의 발전' 같은 추상 제목은 금지.\n" +
+        "- summary 는 60~140자, 무엇을 누구에게 어떤 방식으로 다루는지 구체적으로. '~에 대한 이야기' 같은 빈 문장 금지.\n" +
         "- audience 는 40자 이내(누구를 위한 글인지), angle 은 100자 이내(차별화 포인트).\n" +
+        (format === "all" ? "- format 은 최소 3가지 종류를 섞는다(같은 포맷으로만 채우지 않는다).\n" : "") +
         "- engine 은 gemini, workers-ai, openrouter, groq, cerebras, mistral 중 하나로 적는다.\n" +
         '- 출력 형식: {"cards":[{"title":"...","summary":"...","format":"blog","audience":"...","angle":"...","engine":"gemini"}]}',
     },
@@ -143,6 +145,10 @@ export function normalizeCards(parsed, forcedFormat) {
     if (!title) continue;
     /* 한국어 콘텐츠 사이트 — 한자·가나·베트남어가 섞인 카드는 쓰지 않는다(수리 요청으로 다시 묻는다). */
     if (!hasHangul(title) || hasNonKoreanScript([title, item.summary, item.angle, item.audience].map((v) => String(v || "")).join(" "))) continue;
+    const summary = cleanLine(item.summary || item.one || item.description, 200);
+    /* 품질 가드 — 너무 짧은 제목이나 "~에 대한 이야기" 같은 빈 요약은 다시 묻는다. */
+    if (title.length < 8) continue;
+    if (summary.length < 12 || /에\s*대한\s*(이야기|설명)\s*\.?$/.test(summary)) continue;
     const rawFormat = normalizeFormat(item.format);
     const format = normalizeFormat(forcedFormat) && normalizeFormat(forcedFormat) !== "all"
       ? normalizeFormat(forcedFormat)
@@ -150,7 +156,7 @@ export function normalizeCards(parsed, forcedFormat) {
     out.push({
       id: "c" + (out.length + 1),
       title,
-      summary: cleanLine(item.summary || item.one || item.description, 200),
+      summary,
       format,
       audience: cleanLine(item.audience || item.target, 60),
       angle: cleanLine(item.angle || item.point, 140),
@@ -167,7 +173,9 @@ export function recommendRepair() {
     {
       role: "user",
       content:
-        '위 응답이 JSON 형식이 아니었습니다. 아래 형식 그대로, 카드 5개를 다시 출력하세요. ' +
+        '위 응답이 형식이나 품질 조건을 만족하지 못했습니다. 아래 조건으로 카드 6개를 다시 출력하세요. ' +
+        'title 은 28~55자로 구체적으로("새로운 시작" 같은 추상 제목 금지), summary 는 60~140자로 무엇을 어떻게 다루는지 구체적으로, ' +
+        '포맷은 blog·cardnews·shorts·sns·webapp 중 최소 3가지를 섞으세요. ' +
         '{"cards":[{"title":"...","summary":"...","format":"blog","audience":"...","angle":"...","engine":"gemini"}]}',
     },
   ];

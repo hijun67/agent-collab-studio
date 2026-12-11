@@ -239,7 +239,7 @@ test("/api/produce — AI 키가 하나도 없으면 503 · 가짜 결과물 없
 });
 
 test("normalizeCards — 포맷 오타는 blog 로, 카드 6개까지만", () => {
-  const cards = normalizeCards({ cards: Array.from({ length: 9 }, (_, i) => ({ title: "제목" + i, format: "이상한포맷" })) }, "all");
+  const cards = normalizeCards({ cards: Array.from({ length: 9 }, (_, i) => ({ title: "테스트 기획 제목 " + i, summary: "구체적인 요약 문장을 넣어 품질 검사를 통과합니다.", format: "이상한포맷" })) }, "all");
   assert.equal(cards.length, 6);
   assert.ok(cards.every((c) => c.format === "blog"));
 });
@@ -255,12 +255,12 @@ test("buildMarkdown — 쇼츠 표·SNS 해시태그", () => {
 test("normalizeCards — 한자·일본어가 섞인 카드는 걸러낸다", () => {
   const cards = normalizeCards({
     cards: [
-      { title: "정상 카드 하나", summary: "한국어 요약입니다.", format: "blog" },
-      { title: "정상 카드 둘", summary: "한국어 요약입니다.", format: "sns" },
+      { title: "정상 카드 하나입니다", summary: "한국어 요약을 충분히 길게 적습니다.", format: "blog" },
+      { title: "정상 카드 둘입니다", summary: "한국어 요약을 충분히 길게 적습니다.", format: "sns" },
       { title: "중국어 카드", summary: "법적 Updates를介绍합니다.", format: "blog" },
       { title: "러시아어 카드", summary: "초보자 위한 пошаг 가이드", format: "shorts" },
-      { title: "정상 카드 셋", summary: "한국어 요약입니다.", format: "shorts" },
-      { title: "정상 카드 넷", summary: "한국어 요약입니다.", format: "webapp" },
+      { title: "정상 카드 셋입니다", summary: "한국어 요약을 충분히 길게 적습니다.", format: "shorts" },
+      { title: "정상 카드 넷입니다", summary: "한국어 요약을 충분히 길게 적습니다.", format: "webapp" },
     ],
   }, "all");
   assert.equal(cards.length, 4);

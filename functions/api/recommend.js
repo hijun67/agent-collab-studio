@@ -94,7 +94,7 @@ export async function onRequest(context) {
     models: model ? { [prefer]: model } : {},
     env,
     includeWorkersAi: true,
-    profile: "build",
+    profile: "content",
   });
   if (!attempts.length) {
     return json({
@@ -125,6 +125,11 @@ export async function onRequest(context) {
       const parsed = parseJsonObject(text);
       const cards = normalizeCards(parsed, format);
       if (cards.length < 4) return { ok: false, reason: "카드 부족(" + cards.length + ")" };
+      /* 전체 포맷을 요청했는데 한 포맷만 4개 이상이면 다시 묻는다. */
+      if (format === "all" && cards.length >= 4) {
+        const kinds = new Set(cards.map((card) => card.format));
+        if (kinds.size < 2) return { ok: false, reason: "포맷 다양성 부족" };
+      }
       return { ok: true, data: cards };
     },
     repair: () => recommendRepair(),

@@ -93,7 +93,7 @@ export async function onRequest(context) {
     models: model && prefer !== "auto" ? { [prefer]: model } : {},
     env,
     includeWorkersAi: true,
-    profile: "build",
+    profile: "content",
   });
   if (!attempts.length) {
     return json({
