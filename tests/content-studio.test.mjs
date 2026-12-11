@@ -251,6 +251,36 @@ test("buildMarkdown — 쇼츠 표·SNS 해시태그", () => {
   assert.ok(sns.includes("#a #b"));
 });
 
+
+test("normalizeCards — 한자·일본어가 섞인 카드는 걸러낸다", () => {
+  const cards = normalizeCards({
+    cards: [
+      { title: "정상 카드 하나", summary: "한국어 요약입니다.", format: "blog" },
+      { title: "정상 카드 둘", summary: "한국어 요약입니다.", format: "sns" },
+      { title: "중국어 카드", summary: "법적 Updates를介绍합니다.", format: "blog" },
+      { title: "정상 카드 셋", summary: "한국어 요약입니다.", format: "shorts" },
+      { title: "정상 카드 넷", summary: "한국어 요약입니다.", format: "webapp" },
+    ],
+  }, "all");
+  assert.equal(cards.length, 4);
+  assert.ok(!cards.some((c) => c.summary.includes("介绍")));
+});
+
+test("normalizeProduction — 한자·일본어가 섞인 본문은 결과물로 쓰지 않는다", () => {
+  const bad = normalizeProduction({
+    title: "한국어 제목",
+    sections: [
+      { heading: "첫째", body: "한국어 본문입니다. 충분히 긴 문장을 넣어 검사를 통과하도록 만듭니다. 仔细하게 봅니다." },
+      { heading: "둘째", body: "한국어 본문입니다. 충분히 긴 문장을 넣어 검사 조건인 마흔 글자를 넘기도록 문장을 더 길게 작성합니다." },
+      { heading: "셋째", body: "한국어 본문입니다. 충분히 긴 문장을 넣어 검사 조건인 마흔 글자를 넘기도록 문장을 더 길게 작성합니다." },
+    ],
+    conclusion: "맺음말",
+    tags: ["태그"],
+  }, "blog");
+  assert.equal(bad.ok, false);
+  assert.equal(bad.reason, "외국어 섞임");
+});
+
 /* ── 3. 내 제작함 ── */
 
 test("내 제작함 — 저장·목록·열기·삭제(사용자별 KV)", async () => {

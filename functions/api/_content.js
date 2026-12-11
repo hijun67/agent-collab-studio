@@ -7,6 +7,7 @@
  *  - 사용자 키 우선순위: 요청 본문 키 > KV 에 암호화 저장된 키 > 서버 환경변수 키.
  */
 import { collectKeys, providerById, providerLabel } from "./_aiPool.js";
+import { hasForeignScript, hasHangul } from "./_collab.js";
 import { storedKeys } from "./_vault.js";
 
 export const FORMATS = {
@@ -104,7 +105,7 @@ export function recommendMessages(input) {
       role: "system",
       content:
         "너는 한국어 콘텐츠 기획자다. 실제로 바로 제작할 수 있는 구체적인 기획만 낸다. " +
-        "설명·인사·머리말 없이 JSON 하나만 출력한다. 모든 문장은 한국어로 쓴다.",
+        "설명·인사·머리말 없이 JSON 하나만 출력한다. 모든 문장은 한국어로 쓴다. 한자·중국어·일본어·베트남어 글자를 섞지 않는다.",
     },
     {
       role: "user",
@@ -132,6 +133,8 @@ export function normalizeCards(parsed, forcedFormat) {
     if (!item || typeof item !== "object") continue;
     const title = cleanLine(item.title || item.name, 90);
     if (!title) continue;
+    /* 한국어 콘텐츠 사이트 — 한자·가나·베트남어가 섞인 카드는 쓰지 않는다(수리 요청으로 다시 묻는다). */
+    if (!hasHangul(title) || hasForeignScript([title, item.summary, item.angle, item.audience].map((v) => String(v || "")).join(" "))) continue;
     const rawFormat = normalizeFormat(item.format);
     const format = normalizeFormat(forcedFormat) && normalizeFormat(forcedFormat) !== "all"
       ? normalizeFormat(forcedFormat)
@@ -249,10 +252,13 @@ export function normalizeProduction(parsed, format) {
       }))
       .filter((s) => s.heading && s.body.length >= 40);
     if (sections.length < 3) return { ok: false, reason: "본문 섹션 부족" };
+    const title = cleanLine(data.title, 140) || "제목 없음";
+    const joined = title + " " + sections.map((s) => s.heading + " " + s.body).join(" ") + " " + (data.conclusion || "");
+    if (hasForeignScript(joined)) return { ok: false, reason: "외국어 섞임" };
     return {
       ok: true,
       data: {
-        title: cleanLine(data.title, 140) || "제목 없음",
+        title,
         subtitle: cleanLine(data.subtitle || data.lead, 200),
         sections: sections.slice(0, 8),
         conclusion: cleanText(data.conclusion || data.outro, 3000),
@@ -271,6 +277,8 @@ export function normalizeProduction(parsed, format) {
       }))
       .filter((s) => s.headline && s.body.length >= 10);
     if (slides.length < 4) return { ok: false, reason: "슬라이드 부족" };
+    const joined = cleanLine(data.title, 120) + " " + slides.map((s) => s.headline + " " + s.body).join(" ") + " " + String(data.caption || "");
+    if (hasForeignScript(joined)) return { ok: false, reason: "외국어 섞임" };
     return {
       ok: true,
       data: {
@@ -292,6 +300,8 @@ export function normalizeProduction(parsed, format) {
       }))
       .filter((s) => (s.narration && s.narration.length >= 8) || (s.scene && s.caption));
     if (scenes.length < 4) return { ok: false, reason: "장면 부족" };
+    const joined = cleanLine(data.title, 140) + " " + scenes.map((s) => s.scene + " " + s.narration + " " + s.caption).join(" ");
+    if (hasForeignScript(joined)) return { ok: false, reason: "외국어 섞임" };
     return {
       ok: true,
       data: {
@@ -307,6 +317,7 @@ export function normalizeProduction(parsed, format) {
   if (id === "sns") {
     const body = cleanText(data.body || data.text, 4000);
     if (body.length < 60) return { ok: false, reason: "본문 부족" };
+    if (hasForeignScript(body)) return { ok: false, reason: "외국어 섞임" };
     const hashtags = (Array.isArray(data.hashtags) ? data.hashtags : String(data.hashtags || "").split(/[\s,]+/))
       .map((t) => cleanLine(t, 30))
       .map((t) => (t && t[0] !== "#" ? "#" + t.replace(/^#+/, "") : t))
@@ -326,6 +337,9 @@ export function normalizeProduction(parsed, format) {
   const features = (Array.isArray(data.features) ? data.features : []).map((f) => cleanLine(f, 80)).filter(Boolean).slice(0, 8);
   const title = cleanLine(data.title || data.name, 120);
   if (!title || features.length < 2) return { ok: false, reason: "앱 기획 부족" };
+  if (hasForeignScript([title, data.summary, data.goal, data.context, features.join(" ")].map((v) => String(v || "")).join(" "))) {
+    return { ok: false, reason: "외국어 섞임" };
+  }
   return {
     ok: true,
     data: {
