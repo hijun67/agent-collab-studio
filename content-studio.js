@@ -1094,13 +1094,26 @@
     });
     wrap.innerHTML = list.map((t) => {
       const src = t.source ? esc(t.source) : '';
+      /* 카탈로그 항목 중 이 사이트 실행 엔진과 같은 서비스는 엔진으로 바로 쓸 수 있다. */
+      const engineId = t.id === 'openrouter' || t.id === 'ollama' ? t.id : '';
+      const engineDef = engineId ? state.poolById[engineId] : null;
+      const engineReady = engineDef ? engineState(engineDef).tone === 'ok' : false;
+      const statusBadge = engineId === 'ollama'
+        ? '<span class="v4-state local">로컬 · 서버 미지원</span>'
+        : engineId
+          ? '<span class="v4-state ' + (engineReady ? 'ok' : 'warn') + '">' + (engineReady ? '실행 가능 · 엔진' : '키 필요') + '</span>'
+          : '<span class="v4-state off">공식 로그인·설치 필요</span>';
+      const engineBtn = engineId && engineId !== 'ollama'
+        ? '<button type="button" class="btn btn-sm" data-tool-engine="' + esc(engineId) + '">이 AI로 추천받기</button>'
+        : '<button type="button" class="btn btn-sm" data-tool-rec="' + esc(t.id) + '">이 도구로 추천받기</button>';
       return '<article class="v4-tool">' +
         '<div class="v4-tool-top"><div class="v4-tool-name">' + esc(t.name) + '<span class="v4-tool-en">' + esc(t.en || '') + '</span></div>' +
         '<span class="v4-badge is-tool">' + esc(t.badge || '무료') + '</span></div>' +
+        '<div class="v4-tool-scope" style="border-top:0;padding-top:0">' + statusBadge + '</div>' +
         '<p class="v4-tool-one">' + esc(t.one || '') + '</p>' +
         '<div class="v4-tool-scope">' + esc(String(t.scope || '').slice(0, 160)) + '</div>' +
         '<div class="v4-tool-actions">' +
-          '<button type="button" class="btn btn-sm" data-tool-rec="' + esc(t.id) + '">이 도구로 추천받기</button>' +
+          engineBtn +
           (src ? '<a class="btn btn-sm ghost" href="' + src + '" target="_blank" rel="noopener noreferrer">공식 사이트 ↗</a>' : '') +
         '</div>' +
         '</article>';
@@ -1305,6 +1318,14 @@
     });
     const tools = $('#v4ToolList');
     if (tools) tools.addEventListener('click', (event) => {
+      const engineBtn = event.target.closest('[data-tool-engine]');
+      if (engineBtn) {
+        pickEngine(engineBtn.getAttribute('data-tool-engine'));
+        switchView('studio');
+        markFlow(2);
+        setTimeout(() => { const t = $('#v4Topic'); if (t) t.focus(); }, 200);
+        return;
+      }
       const btn = event.target.closest('[data-tool-rec]');
       if (btn) recommendWithTool(btn.getAttribute('data-tool-rec'));
     });
