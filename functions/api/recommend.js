@@ -82,7 +82,7 @@ export async function onRequest(context) {
   const format = normalizeFormat(body.format) || "all";
   const topic = cleanText(body.topic, 160);
   const tool = cleanText(body.tool, 60);
-  const count = Math.max(4, Math.min(6, Number(body.count) || 5));
+  const count = Math.max(4, Math.min(6, Number(body.count) || 6));
   const prefer = String(body.prefer || "auto").toLowerCase();
   const skip = normalizeSkip(body.skip);
   const model = String(body.model || "").slice(0, 80);
@@ -117,7 +117,7 @@ export async function onRequest(context) {
     messages,
     deadline: started + TOTAL_BUDGET,
     perAttemptMs: PER_ATTEMPT,
-    maxTokens: 1800,
+    maxTokens: 2200,
     temperature: 0.75,
     fetchImpl: typeof fetch === "function" ? fetch : null,
     env,

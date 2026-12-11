@@ -98,7 +98,7 @@ export function recommendMessages(input) {
   const topic = cleanLine(input && input.topic, 160);
   const format = normalizeFormat(input && input.format) || "all";
   const tool = cleanLine(input && input.tool, 60);
-  const count = Math.max(4, Math.min(6, Number(input && input.count) || 5));
+  const count = Math.max(4, Math.min(6, Number(input && input.count) || 6));
   const now = new Date();
   const dateText = now.getFullYear() + "년 " + (now.getMonth() + 1) + "월 " + now.getDate() + "일";
   const seeds = topic ? [] : seasonSeeds(now);
