@@ -1,4 +1,4 @@
-/* Agent Collab Studio v3.10.0 — 🎁 무료 한도 AI 추천 · 가입 신청 검증 (의존성 없음)
+/* Agent Collab Studio v3.11.0 — 🎁 무료 한도 AI 추천 · 가입 신청 검증 (의존성 없음)
  *
  *   실행: node --test tests/
  *
@@ -63,14 +63,14 @@ async function read(res) {
   return JSON.parse(await res.text());
 }
 
-test("무료 한도 카탈로그 — v1.5.0 · 2026-12-10 · 27곳(API 15 · 앱 12)", () => {
-  assert.equal(catalog.version, "1.5.0");
-  assert.equal(catalog.updated, "2026-12-10");
-  assert.equal(catalog.services.length, 27);
+test("무료 한도 카탈로그 — v1.6.0 · 2026-12-11 · 28곳(API 15 · 앱 13)", () => {
+  assert.equal(catalog.version, "1.6.0");
+  assert.equal(catalog.updated, "2026-12-11");
+  assert.equal(catalog.services.length, 28);
   assert.deepEqual(catalog.categories.map((c) => c.id), ["api", "app"]);
   const count = (cat) => catalog.services.filter((s) => s.cat === cat).length;
   assert.equal(count("api"), 15);
-  assert.equal(count("app"), 12);
+  assert.equal(count("app"), 13);
   for (const id of ["gemini-api", "groq", "openrouter", "cloudflare-workers-ai", "vercel-ai-gateway", "cerebras", "zai-glm", "cohere", "nvidia-nim", "alibaba-qwen", "nous-portal", "fortytwo", "dl-new", "subq", "requesty"]) {
     assert.ok(byId[id], id + " 항목이 없다");
   }
@@ -96,10 +96,10 @@ test("무료 한도 카탈로그 — 12-10 추가(Requesty·Meta Muse·Freebuff�
   assert.equal(mu.card, false, "muse: 카드 불필요");
   assert.match(mu.limit, /Power \$20\/월/, "muse: 유료 플랜");
   assert.match(mu.limit, /주 500M Muse 토큰/, "muse: 토큰 한도");
-  assert.match(mu.limit, /크기는 공개되지 않으며/, "muse: 무료 한도 비공개");
+  assert.match(mu.limit, /숫자를 공개하지 않으며/, "muse: 무료 한도 비공개");
   assert.match(mu.badge, /2026-12-10 한국 출시/, "muse: 한국 출시 배지");
   assert.equal(mu.url, "https://muse.ai/", "muse: 공식 링크");
-  assert.equal(mu.checked, "2026-12-10", "muse: 확인일");
+  assert.equal(mu.checked, "2026-12-11", "muse: 확인일");
 
   const fb = byId.freebuff;
   assert.equal(fb.cat, "app", "freebuff: 분류");
@@ -234,9 +234,31 @@ test("무료 한도 카탈로그 — 12-09 Gemini API 레이트리밋 3배는 De
   assert.match(g.note, /무료 티어\(200 RPM·50,000 TPM·하루 10,000회\)/, "gemini-api: 무료 한도 그대로");
 });
 
+test("무료 한도 카탈로그 — 12-11 Lumo(Proton)가 카드 없이 쓰는 프라이버시 AI로 들어갔다", () => {
+  const l = byId["lumo"];
+  assert.ok(l, "lumo 항목이 없다");
+  assert.equal(l.cat, "app", "lumo: cat");
+  assert.equal(l.tone, "free", "lumo: 무료 플랜");
+  assert.equal(l.card, false, "lumo: 카드 불필요");
+  assert.equal(l.checked, "2026-12-11", "lumo: 확인일");
+  assert.equal(l.url, "https://lumo.proton.me/", "lumo: 공식 링크");
+  assert.match(l.limit, /Free \$0/, "lumo: 무료 플랜");
+  assert.match(l.limit, /Lumo Code/, "lumo: Lumo Code 포함");
+  assert.match(l.limit, /내 API 키가 필요/, "lumo: 키 조건");
+  assert.match(l.note, /GPL-3\.0/, "lumo: 도구 라이선스");
+});
+
+test("무료 한도 카탈로그 — 12-11 Meta Muse 무료 한도 보강(보도 기준 주당 1억 토큰·추천 코드 10억)", () => {
+  const m = byId["muse"];
+  assert.equal(m.checked, "2026-12-11", "muse: 확인일");
+  assert.match(m.limit, /주당 1억 토큰/, "muse: 보도된 무료 한도");
+  assert.match(m.note, /추천 코드/, "muse: 추천 코드");
+  assert.match(m.note, /10억 토큰/, "muse: 추천 코드 보너스");
+});
+
 test("무료 한도 카탈로그 — 사본 2개(브라우저·Functions)가 원본과 같다", () => {
   const out = execFileSync(process.execPath, [join(root, "scripts", "free-tiers.mjs"), "--check"], { encoding: "utf8" });
-  assert.match(out, /free-tier in sync: 27 services/);
+  assert.match(out, /free-tier in sync: 28 services/);
   const browser = readFileSync(join(root, "free-tier-catalog.js"), "utf8");
   assert.match(browser, /window\.ACS_FREE_TIERS = \{/);
   const fn = readFileSync(join(root, "functions/api/_freeTiers.js"), "utf8");

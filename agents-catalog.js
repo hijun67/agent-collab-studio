@@ -1,8 +1,8 @@
 /* 자동 생성 파일 — 원본은 agents-catalog.json 입니다. 직접 고치지 마세요. */
 window.ACS_CATALOG = {
-  "version": "3.10.0",
-  "updated": "2026-12-10",
-  "note": "무료 에이전트 가이드(GUIDE) 80개 항목과 팀 투입 역할 정의. 일일 스캔은 tools 배열에 항목을 추가하고 injectable·role을 지정하면 된다. status(tone·label·note)가 있으면 카드에 상태 띠로 표시된다.",
+  "version": "3.11.0",
+  "updated": "2026-12-11",
+  "note": "무료 에이전트 가이드(GUIDE) 83개 항목과 팀 투입 역할 정의. 일일 스캔은 tools 배열에 항목을 추가하고 injectable·role을 지정하면 된다. status(tone·label·note)가 있으면 카드에 상태 띠로 표시된다.",
   "roles": [
     {
       "id": "lead",
@@ -223,7 +223,7 @@ window.ACS_CATALOG = {
       "free": "partial",
       "badge": "주간 무료 할당량",
       "one": "편집기 안에서 계획·실행·검증을 나눠 돌리는 구글의 에이전트 IDE·CLI. 2026-11-30부로 무료 플랜 모델은 Gemini 4 Hydrogen 한 종만 남았다.",
-      "scope": "무료 플랜(개인 구글 계정)에 주간으로 다시 차는 기준 할당량 + 주간 한도, 할당량은 프롬프트 수가 아니라 에이전트가 한 일의 양으로 계산 · 2026-11-30부로 Free·AI Plus에서 Claude Sonnet/Opus 4.6 · GPT-OSS-120b · Gemini 4 Argon · Gemini 3.8 Flash 제거, 기본 모델 Gemini 4 Hydrogen만 남음(계획·실행 모두 Hydrogen) · 무료 플랜에도 CLI(`agy`)·예약 작업·서브에이전트·병렬 백그라운드 에이전트·브라우저 사용이 포함되고 탭 자동완성은 무제한 · 모델 선택기에서 주간·5시간 남은 한도를 보고, 무료는 한도를 더 사거나 BYOK·내 엔드포인트를 붙일 수 없음 · 워크스페이스(회사) 계정은 별도 제한 · 2026-11-26 공개된 이슈(antigravity-cli #1890)에서 `agy` 1.5.17의 `--agent`(커스텀 에이전트)가 같은 토큰에 주간·5시간 쿼터를 정확히 4.00배 소모하는 것으로 측정됐고, 저장소 협력자가 \"의도된 동작\"이라고 답변 — 기본 에이전트(`agy acp`)는 예전과 같은 비율 · 2026-12-01 앱 2.37.0: 모델 선택기가 현재 플랜에 없는 모델을 업그레이드 안내 아래로 묶고 하단에 현재 플랜·업그레이드 버튼 표시, View Usage에서 남은 할당량이 20% 이하이면 강조 · 12-01 공식 모델 문서 기준 Gemini 4 Argon·3.8 Flash는 Gemini Enterprise에만 남고 소비자 플랜(Free·Plus·Pro·Ultra)에서는 빠졌으며, Claude는 Opus 5.5·Sonnet 5.5로 바뀌어 유료 Pro·Ultra 전용 · 12-01 구글 계정 Gemini 할당량이 다시 리셋됨(규모는 비공개, 5월 이후 18번째 예고 없는 리셋) · 2026-12-02~03 **CLI 1.5.22·1.5.23**: `agy acp`가 ACP `session/fork`를 지원해 대화를 기록 재생 없이 새 세션으로 분기, `agy usage`·`agy usage --json`로 대화를 열지 않고 계정 쿼터 확인, `edit_file`이 겹치지 않는 여러 편집을 한 번에 원자 적용, 터미널 배경에 맞춰 밝/어두 테마 자동 전환, `agy plugin validate`가 Agent Plugins 1.1.0 매니페스트 검사, `--remote-agent` 세션에서 `!` bash 모드 · 2026-12-04 **CLI 1.5.24**: `/theme`로 색 구성표를 즉시 바꾸거나 미리보기, `--remote-agent` 세션에 음성 받아쓰기(`/voice`·`/record`), Rex 터미널에 Kitty 인라인 이미지·24비트 트루컬러 지원(SSH·`/swarm board` 안에서도) · 원격 세션이 슬래시 명령·스킬을 모두 원격 에이전트로 라우팅하고 `/skills`를 원격 워크스페이스·개인·클라우드 플러그인·원격·내장으로 묶어 보여줌 · **보안 수정: default·accept-edits·auto 같은 비엄격 모드에서도 `.env`·`.git`·`.vscode`·`~/.gemini` 민감 경로 보호와 명시적 Ask 규칙·`force_ask` 훅이 우회되지 않게 막음** · 문맥 예산이 찰 때 전역(`~/.gemini`) 항목을 워크스페이스보다 먼저 밀어내고 같은 이름 커스터마이징을 범위별로 격리, 긴 대화를 열고 재개할 때 메모리·반응성 개선 · 2026-12-05 **CLI 1.5.25**: tmux(3.3+ `allow-passthrough on`) 안에서 Kitty 그래픽 passthrough(`AGY_CLI_GRAPHICS=kitty`)로 아티팩트 이미지·도형·수식·`/swarm board` 이미지를 로컬·SSH에서 인라인 표시, `/projects` 클라우드 프로젝트에 Setup Script 단계(미리보기·편집), `agy acp`에 autoReview 메타데이터(자동 승인과 에스컬레이션 구분), 그래픽 환경변수 `CLI_GRAPHICS`→`AGY_CLI_GRAPHICS` 변경, PreToolUse 훅이 실행 오류에서 fail-open(안전 게이트는 `exit 0`+`{\"decision\":\"deny\"}`), `/theme` 실시간 미리보기, SSH 24비트 트루컬러 감지 15종 터미널, 사내 프록시 407로 로그아웃되던 문제 수정 · 2026-12-08 **CLI 1.5.26**: `agy acp` 기본 단일 프로세스 모드에서도 HTTP MCP 서버(`mcpCapabilities.http`)를 붙이고, 이름이 같아도 URL·헤더가 다르면 세션별로 분리하며 `Authorization` 헤더는 공유 OAuth 토큰 저장소와 섞지 않음 · `--remote-agent` 세션에 `/credentials`(`/creds`) 명령과 마스킹 패널로 클라우드 자격증명 조회·추가·교체(`r`)·삭제(`d`), 비밀은 프롬프트 기록·트랜스크립트에 남기지 않음 · `/resume`에서 원격 대화 검색과 `@conversation:` 완성, 끊긴 원격 요약 스트림 자동 재연결 · `agy acp`가 MCP 도구 스키마를 기본으로 지연 로드(`call_mcp_tool`)해 큰 MCP 서버를 붙여도 토큰 예산을 넘지 않고, 원하면 `_meta.antigravity.eagerMcpServers`로 즉시 로드 · 원격 권한 프리셋을 `proceed-in-sandbox`·`always-proceed (turbo)` 두 가지로 정리 · 사내 프록시 뒤 6분 넘는 생성이 재시도 루프에 빠지던 문제(모델 스트림 유휴 시간 10분→5분), 디스크가 찬 상태에서 트랜스크립트가 깨지던 문제, `/logout` 뒤 이전 조직 권한이 남던 문제 등 수정",
+      "scope": "무료 플랜(개인 구글 계정)에 주간으로 다시 차는 기준 할당량 + 주간 한도, 할당량은 프롬프트 수가 아니라 에이전트가 한 일의 양으로 계산 · 2026-11-30부로 Free·AI Plus에서 Claude Sonnet/Opus 4.6 · GPT-OSS-120b · Gemini 4 Argon · Gemini 3.8 Flash 제거, 기본 모델 Gemini 4 Hydrogen만 남음(계획·실행 모두 Hydrogen) · 무료 플랜에도 CLI(`agy`)·예약 작업·서브에이전트·병렬 백그라운드 에이전트·브라우저 사용이 포함되고 탭 자동완성은 무제한 · 모델 선택기에서 주간·5시간 남은 한도를 보고, 무료는 한도를 더 사거나 BYOK·내 엔드포인트를 붙일 수 없음 · 워크스페이스(회사) 계정은 별도 제한 · 2026-11-26 공개된 이슈(antigravity-cli #1890)에서 `agy` 1.5.17의 `--agent`(커스텀 에이전트)가 같은 토큰에 주간·5시간 쿼터를 정확히 4.00배 소모하는 것으로 측정됐고, 저장소 협력자가 \"의도된 동작\"이라고 답변 — 기본 에이전트(`agy acp`)는 예전과 같은 비율 · 2026-12-01 앱 2.37.0: 모델 선택기가 현재 플랜에 없는 모델을 업그레이드 안내 아래로 묶고 하단에 현재 플랜·업그레이드 버튼 표시, View Usage에서 남은 할당량이 20% 이하이면 강조 · 12-01 공식 모델 문서 기준 Gemini 4 Argon·3.8 Flash는 Gemini Enterprise에만 남고 소비자 플랜(Free·Plus·Pro·Ultra)에서는 빠졌으며, Claude는 Opus 5.5·Sonnet 5.5로 바뀌어 유료 Pro·Ultra 전용 · 12-01 구글 계정 Gemini 할당량이 다시 리셋됨(규모는 비공개, 5월 이후 18번째 예고 없는 리셋) · 2026-12-02~03 **CLI 1.5.22·1.5.23**: `agy acp`가 ACP `session/fork`를 지원해 대화를 기록 재생 없이 새 세션으로 분기, `agy usage`·`agy usage --json`로 대화를 열지 않고 계정 쿼터 확인, `edit_file`이 겹치지 않는 여러 편집을 한 번에 원자 적용, 터미널 배경에 맞춰 밝/어두 테마 자동 전환, `agy plugin validate`가 Agent Plugins 1.1.0 매니페스트 검사, `--remote-agent` 세션에서 `!` bash 모드 · 2026-12-04 **CLI 1.5.24**: `/theme`로 색 구성표를 즉시 바꾸거나 미리보기, `--remote-agent` 세션에 음성 받아쓰기(`/voice`·`/record`), Rex 터미널에 Kitty 인라인 이미지·24비트 트루컬러 지원(SSH·`/swarm board` 안에서도) · 원격 세션이 슬래시 명령·스킬을 모두 원격 에이전트로 라우팅하고 `/skills`를 원격 워크스페이스·개인·클라우드 플러그인·원격·내장으로 묶어 보여줌 · **보안 수정: default·accept-edits·auto 같은 비엄격 모드에서도 `.env`·`.git`·`.vscode`·`~/.gemini` 민감 경로 보호와 명시적 Ask 규칙·`force_ask` 훅이 우회되지 않게 막음** · 문맥 예산이 찰 때 전역(`~/.gemini`) 항목을 워크스페이스보다 먼저 밀어내고 같은 이름 커스터마이징을 범위별로 격리, 긴 대화를 열고 재개할 때 메모리·반응성 개선 · 2026-12-05 **CLI 1.5.25**: tmux(3.3+ `allow-passthrough on`) 안에서 Kitty 그래픽 passthrough(`AGY_CLI_GRAPHICS=kitty`)로 아티팩트 이미지·도형·수식·`/swarm board` 이미지를 로컬·SSH에서 인라인 표시, `/projects` 클라우드 프로젝트에 Setup Script 단계(미리보기·편집), `agy acp`에 autoReview 메타데이터(자동 승인과 에스컬레이션 구분), 그래픽 환경변수 `CLI_GRAPHICS`→`AGY_CLI_GRAPHICS` 변경, PreToolUse 훅이 실행 오류에서 fail-open(안전 게이트는 `exit 0`+`{\"decision\":\"deny\"}`), `/theme` 실시간 미리보기, SSH 24비트 트루컬러 감지 15종 터미널, 사내 프록시 407로 로그아웃되던 문제 수정 · 2026-12-08 **CLI 1.5.26**: `agy acp` 기본 단일 프로세스 모드에서도 HTTP MCP 서버(`mcpCapabilities.http`)를 붙이고, 이름이 같아도 URL·헤더가 다르면 세션별로 분리하며 `Authorization` 헤더는 공유 OAuth 토큰 저장소와 섞지 않음 · `--remote-agent` 세션에 `/credentials`(`/creds`) 명령과 마스킹 패널로 클라우드 자격증명 조회·추가·교체(`r`)·삭제(`d`), 비밀은 프롬프트 기록·트랜스크립트에 남기지 않음 · `/resume`에서 원격 대화 검색과 `@conversation:` 완성, 끊긴 원격 요약 스트림 자동 재연결 · `agy acp`가 MCP 도구 스키마를 기본으로 지연 로드(`call_mcp_tool`)해 큰 MCP 서버를 붙여도 토큰 예산을 넘지 않고, 원하면 `_meta.antigravity.eagerMcpServers`로 즉시 로드 · 원격 권한 프리셋을 `proceed-in-sandbox`·`always-proceed (turbo)` 두 가지로 정리 · 사내 프록시 뒤 6분 넘는 생성이 재시도 루프에 빠지던 문제(모델 스트림 유휴 시간 10분→5분), 디스크가 찬 상태에서 트랜스크립트가 깨지던 문제, `/logout` 뒤 이전 조직 권한이 남던 문제 등 수정 · 2026-12-09 **CLI 1.5.27**: `agy acp`가 음성·영상·PDF를 프롬프트로 받고(`promptCapabilities.audio`, `audio`·`video/*`·`application/pdf`, 형식·크기 오류는 -32602로 즉시 거절), `/plugin`·`/resume`·`/diff`·Remote Control 응답성 개선 · 셸 명령과 플러그인 사이드카가 CLI 로컬 서버로 계정 로그인·플랜 선택·사용자 데이터 삭제를 하지 못하게 막고, `PreToolUse` 훅의 ask·deny가 도구에 정적 권한이 없을 때 헤드리스에서 fail-closed로 바뀜 · 2026-12-10 **CLI 1.5.28**: 셸에서 바로 `agy login`(`--no-browser`·`--status`)·`agy logout`(SSH·헤드리스는 붙여넣기 코드로 폴백), `/config`의 `Usage Indicators`로 문맥 사용량(`ctx 420k/1M`)·모델 쿼터 바·쿼터 리셋 시각 표시, `/swarm board`를 `--remote-agent`에서도, `agy acp` 턴 단위 세션 분기(`_meta.jetbrains.air.fork`), 엔터프라이즈·Vertex·ADC는 Orchestrator 계획·실행 모델 선택, `/codesearch` 제거",
       "mission": {
         "title": "Antigravity 주간 할당량으로 뉴스 검색 앱 개선",
         "goal": "1주 안에 뉴스 검색 앱에 필터 1개를 추가하고 주간 무료 할당량 안에서 테스트까지 끝낸다",
@@ -342,8 +342,8 @@ window.ACS_CATALOG = {
       "en": "OpenCode · MIT",
       "free": "free",
       "badge": "오픈소스 MIT",
-      "one": "터미널에서 돌리는 오픈소스 코딩 에이전트. v2.4.6은 오디오·영상 파일을 `read` 도구로 읽고, 첨부 과다·본문 초과를 스스로 복구한다.",
-      "scope": "MIT 오픈소스 무료 · 계정 없이 무료 모델, 로컬 모델·다른 구독 연동 · v2.4.0 내장 데스크톱 브라우저가 Chrome·Edge·Firefox·Safari의 로그인·히스토리를 가져와 내가 열어 둔 탭을 그대로 읽고 조작(프로필 유지, 크로미움 확장 설치) · /automation으로 타이머·크론·MCP 이벤트에 프롬프트·스크립트·셸 명령 실행 · 로그인·2FA·결제는 사용자에게 넘김 · 2026-11-26 공지로 Hy4 Flash 모델이 그 주말까지 OpenCode 전용 무료(하루 10T tokens 처리량)로 제공 · 2026-11-29 v2.4.3 Automations 화면(사이드바·Home)에서 서버별 예약·이벤트 자동화의 대상 세션을 보고 일시정지·재개·삭제, 테마 11종 추가와 기존 35종 WCAG 2.2 대비 보정, 코드블록·터미널 기본 폰트 OpenMono · 2026-12-03 **v2.4.4**: 플러그인의 `session.http.request` 훅이 `event.response`로 모델 HTTP 요청을 직접 응답(맞춤 게이트웨이·모의·요청 가로채기), 설정 창을 별도 창으로 분리해 창 사이를 실시간 동기, 5색 스와치·미리보기가 있는 테마 선택, 세션 ID를 명령 팔레트에 붙여 다른 서버의 세션으로 바로 이동·`opencode://session/` 딥링크 · 2026-12-04 **v2.4.5** 핫픽스(설정이 바뀌면 TUI 텍스트영역 키바인딩을 재시작 없이 즉시 반영) · v2.4.4 추가분: 모델 선택기에 **Free 섹션**과 OpenCode 계정 전환기·Go 사용량 미터·로그인 우선 연결 흐름, 관리 정책 `experimental.tool.auto`·`experimental.permission.save`(셸 거부 정책이 켜져 있으면 해석할 수 없는 명령은 확인 요구), `models.dev` 권장 API를 기본 사용(기존 `recommended_api` 플래그 제거), `opencode machine update`로 원격 워커 업데이트, 버전이 붙은 MCP 스킬은 기본으로 묻지 않고 실행 · 2026-12-04 **v2.4.5**: MCP 서버 연결이 끊겨도 도구 목록을 유지하고 다음 호출에 재연결, 첫 시작 실패는 백오프(2초~2,048초)로 재시도, 명령·URL이 사라진 서버(404·410)는 제거, `mcp_resilience` 플래그 제거 · 데스크톱 **질문 UI**(클릭·숫자키·직접 입력, 질문·답의 Markdown 검사) · 자동화 목록의 **Run now**로 일정을 옮기지 않고 한 번 실행 · 2026-12-08 **v2.4.6**: Gemini 네이티브 경로(`generate-content`·`interactions`)에서 `read` 도구로 오디오·영상 15개 형식을 직접 읽고, 롤링 미디어 예산(60MiB/4개→30MiB/2개)과 크기 기반 압축 추정 적용 · 제공자가 첨부 수·본문 크기로 거절하면 오래된 인라인 미디어를 줄이고 압축으로 넘어가 세션을 자동 복구, 비밀번호 걸린 PDF는 보내기 전에 걸러 냄 · 데스크톱 작성창에 이미지를 붙이면 `@파일명` 칩이 커서에 들어가고 `@`로 첨부 목록·섬네일, `Alt+Click`으로 멘션 삽입 · 관리 정책 `experimental.server.pair`(`*`) 차단으로 기업에서 페어링 링크·원격 터널을 끄고 로컬만 남김 · Code Mode에 `classify` 도구·`psychoscript` 0.11→0.15, 서브에이전트 프롬프트 자동화가 대상 모델을 지정하고 실행 중 상태 표시 · `/usage`에 OpenCode Go 5시간·주간·월간 잔량, 설정을 별도 창(`mod+shift+,`)으로 · 실험적 `/speed`·`/fast`·`model_speeds` 제거",
+      "one": "터미널에서 돌리는 오픈소스 코딩 에이전트. v2.5는 원격 MCP 연결을 하나로 모으고 플러그인 정책을 npm이 실제 설치한 기준으로 조이며, v2.5.1이 탭·세션 동작을 다듬었다.",
+      "scope": "MIT 오픈소스 무료 · 계정 없이 무료 모델, 로컬 모델·다른 구독 연동 · v2.4.0 내장 데스크톱 브라우저가 Chrome·Edge·Firefox·Safari의 로그인·히스토리를 가져와 내가 열어 둔 탭을 그대로 읽고 조작(프로필 유지, 크로미움 확장 설치) · /automation으로 타이머·크론·MCP 이벤트에 프롬프트·스크립트·셸 명령 실행 · 로그인·2FA·결제는 사용자에게 넘김 · 2026-11-26 공지로 Hy4 Flash 모델이 그 주말까지 OpenCode 전용 무료(하루 10T tokens 처리량)로 제공 · 2026-11-29 v2.4.3 Automations 화면(사이드바·Home)에서 서버별 예약·이벤트 자동화의 대상 세션을 보고 일시정지·재개·삭제, 테마 11종 추가와 기존 35종 WCAG 2.2 대비 보정, 코드블록·터미널 기본 폰트 OpenMono · 2026-12-03 **v2.4.4**: 플러그인의 `session.http.request` 훅이 `event.response`로 모델 HTTP 요청을 직접 응답(맞춤 게이트웨이·모의·요청 가로채기), 설정 창을 별도 창으로 분리해 창 사이를 실시간 동기, 5색 스와치·미리보기가 있는 테마 선택, 세션 ID를 명령 팔레트에 붙여 다른 서버의 세션으로 바로 이동·`opencode://session/` 딥링크 · 2026-12-04 **v2.4.5** 핫픽스(설정이 바뀌면 TUI 텍스트영역 키바인딩을 재시작 없이 즉시 반영) · v2.4.4 추가분: 모델 선택기에 **Free 섹션**과 OpenCode 계정 전환기·Go 사용량 미터·로그인 우선 연결 흐름, 관리 정책 `experimental.tool.auto`·`experimental.permission.save`(셸 거부 정책이 켜져 있으면 해석할 수 없는 명령은 확인 요구), `models.dev` 권장 API를 기본 사용(기존 `recommended_api` 플래그 제거), `opencode machine update`로 원격 워커 업데이트, 버전이 붙은 MCP 스킬은 기본으로 묻지 않고 실행 · 2026-12-04 **v2.4.5**: MCP 서버 연결이 끊겨도 도구 목록을 유지하고 다음 호출에 재연결, 첫 시작 실패는 백오프(2초~2,048초)로 재시도, 명령·URL이 사라진 서버(404·410)는 제거, `mcp_resilience` 플래그 제거 · 데스크톱 **질문 UI**(클릭·숫자키·직접 입력, 질문·답의 Markdown 검사) · 자동화 목록의 **Run now**로 일정을 옮기지 않고 한 번 실행 · 2026-12-08 **v2.4.6**: Gemini 네이티브 경로(`generate-content`·`interactions`)에서 `read` 도구로 오디오·영상 15개 형식을 직접 읽고, 롤링 미디어 예산(60MiB/4개→30MiB/2개)과 크기 기반 압축 추정 적용 · 제공자가 첨부 수·본문 크기로 거절하면 오래된 인라인 미디어를 줄이고 압축으로 넘어가 세션을 자동 복구, 비밀번호 걸린 PDF는 보내기 전에 걸러 냄 · 데스크톱 작성창에 이미지를 붙이면 `@파일명` 칩이 커서에 들어가고 `@`로 첨부 목록·섬네일, `Alt+Click`으로 멘션 삽입 · 관리 정책 `experimental.server.pair`(`*`) 차단으로 기업에서 페어링 링크·원격 터널을 끄고 로컬만 남김 · Code Mode에 `classify` 도구·`psychoscript` 0.11→0.15, 서브에이전트 프롬프트 자동화가 대상 모델을 지정하고 실행 중 상태 표시 · `/usage`에 OpenCode Go 5시간·주간·월간 잔량, 설정을 별도 창(`mod+shift+,`)으로 · 실험적 `/speed`·`/fast`·`model_speeds` 제거 · 2026-12-09 **v2.5.0**: 원격 MCP 서버를 디렉터리마다 따로 열지 않고 **하나의 연결로 공유**(`pool: false`로 해제) · `plugin.use` 정책이 npm이 실제 설치한 패키지를 기준으로 검사해 Git·URL 플러그인은 정확한 소스 허용 규칙이 필요(와일드카드 불가, 별칭은 실제 패키지명으로) · Copilot Auto에 Efficiency·Balance·Intelligence 등급 추가(`COPILOT_GITHUB_TOKEN` 연결도 모델 로드) · Desktop Home 검색이 서버 전체 세션 제목을 찾고, 닫은 프로젝트의 탭도 함께 닫힘 · 실험적 `experimental.mcp.app.resource`·`call`(mcp_apps)과 페어링 세션 유지(서버 비밀번호가 바뀔 때까지) · 2026-12-10 **v2.5.1**: 탭이 많은 데스크톱 창 응답성, 다른 클라이언트가 바꾼 세션을 모델·에이전트 선택기에 반영, 쿼터 오류·거절·중단된 Code Mode 호출·파일 마이그레이션 재시도·되돌린 뒤 프롬프트 동작 수정",
       "mission": {
         "title": "OpenCode + Browse로 버그 2건 고치고 화면 확인",
         "goal": "1주 안에 OpenCode로 저장소 버그 2건을 고치고 OpenCode Browse로 로그인된 화면을 직접 확인해 배포한다",
@@ -1904,7 +1904,7 @@ window.ACS_CATALOG = {
       "free": "free",
       "badge": "무료 한도 · 한국 출시",
       "one": "메타의 개인 AI 에이전트. 내 전용 클라우드 컴퓨터에서 브라우저를 열어 메일 정리·예약·쇼핑을 하고, 보내기·결제 전에는 나에게 승인을 받는다. 2026-12-10 한국 출시.",
-      "scope": "**2026-12-10 한국 정식 출시**(09:00, 아이폰·안드로이드·웹 muse.ai, 기본 서비스 무료) — 2026-09-08 미국 공개 뒤 캐나다·멕시코·영국·브라질·EU·뉴질랜드로 넓혀 온 메타의 개인 에이전트 · 앱·데스크톱·웹·왓츠앱에서 메시지나 음성 모드로 대화하고 한국어를 지원, 18세 이상 메타 계정(페이스북·인스타그램 또는 이메일·전화) 필요 · **무료는 사용 한도가 있고** 한도 크기는 공개하지 않으며 리셋되면 다시 씀(한도에 닿으면 기다리거나 추가 Muse 토큰 구매 — 추가분은 만료 없음), Power $20/월(주 500M 토큰+하루 전화 10회)·Maximum $100/월(주 3B+하루 20회) · 사람마다 **Muse Secure VM**(지속되는 격리 리눅스 컴퓨터+전체 브라우저)을 주고 그 안에서 작업하며, 앱을 닫아도 계속하고 진척·승인이 필요하면 알림 · 이메일·캘린더·인스타그램 등 연결할 앱과 권한을 내가 고르고, 없는 도구는 에이전트가 만들어 줌 · 이메일 발송·구매처럼 되돌릴 수 없는 행동은 실행 전 승인, 한 일과 할 일 전체를 감사 기록으로 보여 줌 · 별도 보안 에이전트 **Sentinel**이 권한 밖 행동을 감시 · 관심사·습관을 배워 먼저 제안(가격 변동·운동 계획 점검 등) · 실행 환경은 메타 클라우드라 내 PC를 켜 둘 필요가 없음",
+      "scope": "**2026-12-10 한국 정식 출시**(09:00, 아이폰·안드로이드·웹 muse.ai, 기본 서비스 무료) — 2026-09-08 미국 공개 뒤 캐나다·멕시코·영국·브라질·EU·뉴질랜드로 넓혀 온 메타의 개인 에이전트 · 앱·데스크톱·웹·왓츠앱에서 메시지나 음성 모드로 대화하고 한국어를 지원, 18세 이상 메타 계정(페이스북·인스타그램 또는 이메일·전화) 필요 · **무료는 사용 한도가 있고** 한도 크기는 공개하지 않으며 리셋되면 다시 씀(한도에 닿으면 기다리거나 추가 Muse 토큰 구매 — 추가분은 만료 없음), Power $20/월(주 500M 토큰+하루 전화 10회)·Maximum $100/월(주 3B+하루 20회) · 사람마다 **Muse Secure VM**(지속되는 격리 리눅스 컴퓨터+전체 브라우저)을 주고 그 안에서 작업하며, 앱을 닫아도 계속하고 진척·승인이 필요하면 알림 · 이메일·캘린더·인스타그램 등 연결할 앱과 권한을 내가 고르고, 없는 도구는 에이전트가 만들어 줌 · 이메일 발송·구매처럼 되돌릴 수 없는 행동은 실행 전 승인, 한 일과 할 일 전체를 감사 기록으로 보여 줌 · 별도 보안 에이전트 **Sentinel**이 권한 밖 행동을 감시 · 관심사·습관을 배워 먼저 제안(가격 변동·운동 계획 점검 등) · 실행 환경은 메타 클라우드라 내 PC를 켜 둘 필요가 없음 · 한국 출시 보도(뉴스1·전자신문, 2026-12-10)는 무료 한도를 **주당 1억 토큰**으로 전하고, 가입 48시간 안에 추천 코드를 넣으면 코드 주인과 넣은 사람 모두에게 10억 토큰을 준다고 함 — 다만 메타 고객센터는 무료 한도 숫자를 공개하지 않아 앱 설정 → 구독에서 내 잔량과 초기화 시점을 확인해야 함",
       "mission": {
         "title": "Muse로 아침 루틴 맡기기",
         "goal": "2주 안에 Muse를 깔아 아침 메일 브리핑과 장보기 목록 작성을 맡기고, 발송·결제 단계만 직접 승인한다",
@@ -1987,6 +1987,75 @@ window.ACS_CATALOG = {
       "limit": "Apache-2.0 · 모델 비용 별도",
       "role": "code",
       "source": "https://github.com/DomynAI/domyn-agents"
+    },
+    {
+      "id": "lumo",
+      "cat": "coding",
+      "name": "Lumo Code",
+      "en": "Lumo Code · GPL-3.0 프라이버시 코딩 에이전트",
+      "free": "free",
+      "badge": "오픈소스 GPL-3.0 · 내 키/로컬",
+      "one": "Proton이 내부에서 쓰던 터미널 코딩 에이전트를 오픈소스로 공개. 내 폴더 안에서만 읽고 고치고 명령·테스트를 돌리며, 되돌릴 수 없는 일은 먼저 묻는다.",
+      "scope": "**2026-12-10 공개** — Proton이 내부 팀용으로 만든 터미널 코딩 에이전트를 **GPL-3.0-or-later**로 오픈소스화(저장소 ProtonLumo/lumo-code, Rust, 0.6.2) · macOS(애플 실리콘·인텔)·Linux(x86_64·arm64 정적 빌드)·Windows(x64, Arm은 에뮬레이션) — `curl -fsSL https://lumo.protondownload.com/code/latest/install.sh | sh` 또는 PowerShell `install.ps1`, `brew install protonmail/lumo/lumo`도 있고 설치본은 SHA-256을 확인해 `~/.local/bin`에 넣으며 `lumo update`로 갱신 · 시작한 프로젝트 폴더(또는 `-C`) 밖은 읽지도 쓰지도 못하고, 첫 실행에서 모델 연결을 고름 — Proton 로그인(기본 **Lumo 2.0 Max**, 실제 모델은 GLM-5.3 기반, 스위스·EU 추론 서버에 요청 로그 없음), 내 Claude·OpenAI·OpenRouter 키, 또는 Ollama·LM Studio 로컬 모델(완전 오프라인) · 읽기 전용 계획 모드·변경마다 승인·편집 허용 3단 권한, `Ctrl+R`로 파일별 통합·나란히 diff와 줄 단위 코멘트 · 모든 세션에 서명된 활동 기록을 남겨 `lumo verify`로 기록과 파일이 Lumo가 남긴 그대로인지 확인 · `AGENTS.md`(있으면 `CLAUDE.md`)·프로젝트 메모리·Skills를 읽고 `lumo insights`가 최근 세션의 헛일을 찾아 기억에 저장, 훅과 MCP 서버(Slack·Atlassian·GitHub·Sentry·Proton Mail 등) · Zed와 ACP 편집기에서 코딩 에이전트로 동작하고 Lumo 계정에 저장된 세션은 앱에서 이어서, `lumo -p`로 스크립트·CI에서 텍스트·JSON 출력 · **Hunting 모드**가 오류 트래커·대시보드·로그·실패한 CI·티켓을 계속 보다가 같은 문제를 묶어 알리고, 수정을 켜면 별도 체크아웃에서 패치·테스트한 뒤 GitLab 초안 MR을 열되 스스로 병합하지 않음 · **개인정보 모드**가 이메일·전화·카드·API 키를 자리표시자로 바꿔 보내고 응답에서 복원 · 무료 플랜($0)에도 Lumo Code가 들어가지만 **Lumo API 키가 필요**해 Ultra($39.99/월, 연 약정 €39.99, 월 $50 크레딧)를 쓰거나 내 키·로컬 모델을 붙여야 하고 도구 자체는 계정 없이 설치·실행",
+      "mission": {
+        "title": "Lumo Code로 프라이버시 지키며 버그 고치기",
+        "goal": "일주일 안에 Lumo Code를 설치해 저장소 버그 하나와 실패한 테스트를 고치고, Ollama 로컬 모델로 한 번 더 돌려 오프라인 동작을 확인한다",
+        "context": "맥북, Ollama 로컬 모델과 OpenRouter 무료 키, 평일 저녁 40분, 예산 0원"
+      },
+      "agentId": "lumo",
+      "injectable": true,
+      "self": false,
+      "initial": "Lu",
+      "color": "#c4b5fd",
+      "limit": "GPL-3.0 · 내 키·로컬 모델 무료",
+      "role": "code",
+      "source": "https://github.com/ProtonLumo/lumo-code"
+    },
+    {
+      "id": "minimax-code",
+      "cat": "coding",
+      "name": "MiniMax Code",
+      "en": "MiniMax Code (mcode) · MIT 코딩 하네스",
+      "free": "partial",
+      "badge": "오픈소스 MIT · 일일 체크인",
+      "one": "터미널·CI·SDK·에디터를 한 런타임으로 묶은 MiniMax의 코딩 하네스. 토큰을 57% 덜 쓰고 Claude Code급 품질을 냈다고 자체 보고서로 주장한다.",
+      "scope": "**MIT**(1차 코드 기준, 파일·패키지별 라이선스는 유지 — 저장소 MiniMax-AI/minimax-code 2026-06-01 생성, **2,982★**) · **v0.8.5**(2026-12-07 릴리스)가 기술 보고서 **arXiv 2612.13801**(2026-12-08)과 함께 12-10 GitHub 트렌딩 · `mcode` 대화형 TUI, `mcode exec`·`mcode exec review` 헤드리스(CI·스크립트·`--output-schema` 구조화 출력), TypeScript SDK `@minimax-ai/code-sdk`, Python SDK `minimax-code-sdk`, `mcode acp`(Zed·JetBrains·Neovim) 다섯 표면이 같은 로컬 런타임과 세션 저장소(`~/.minimax`, `--profile`로 분리)를 씀 · **QuickJS WASM `run_code`**(기본 켜짐)로 read·grep·glob·web_fetch를 한 프로그램으로 묶어 돌리고 큰 출력은 로컬에서 걸러 토큰을 아낌, `store`·`load`·재사용 스크립트, `--no-ptc`로 끔 · 문맥이 차면 캐시 친화적으로 압축하며 쓸 만한 명령과 헛수고한 길은 남기고 `/context`·`/compact`·`/fork`·`/rewind`로 다룸 · explore·worker·verifier 내장 서브에이전트와 커스텀·플러그인 서브에이전트, 24시간까지 백그라운드 셸(`/tasks`), 긴 턴 중 `/btw` 곁질문 · Plan 모드(Shift+Tab)·`/review`·`/goal` 토큰 예산·`/advisor` 두 번째 모델 검토 · **Bunny 코디네이터(프리뷰)**: SQLite 작업 원장, `/space` 병렬 워크라인, Assignment 위임, `/library` 결과물 브라우저 · MCP OAuth·`tool_search`, Plugin V1·Hooks, OS 샌드박스 · 모델은 MiniMax M Plan 구독 또는 OpenAI·Anthropic·Gemini 4개 프로토콜 BYOK(자체·로컬 엔드포인트 포함) — **상시 무료 플랜은 없고** 앱에서 매일 체크인해 받는 포인트(하루 400, 4·7일째 1,000, 일주일 4,000, 30일 유효)가 무료분의 전부, M Plan은 $22/월부터 · 데스크톱 앱은 macOS·Windows, CLI는 macOS·Linux·Windows PowerShell · 57% 절감은 MiniMax 자체 측정이라 독립 검증은 아직 없음",
+      "mission": {
+        "title": "MiniMax Code로 토큰 아껴 버그 두 건 고치기",
+        "goal": "이번 주 안에 mcode를 설치해 버그 두 건을 고치고, `mcode exec review`로 변경 diff를 검토한 뒤 같은 작업을 다른 모델로 돌려 토큰 차이를 비교한다",
+        "context": "리눅스 노트북, 내 OpenRouter 키, 평일 저녁 1시간, 예산 0원"
+      },
+      "agentId": "minimax-code",
+      "injectable": true,
+      "self": false,
+      "initial": "Mc",
+      "color": "#c4b5fd",
+      "limit": "MIT · 모델 비용 별도",
+      "role": "code",
+      "source": "https://github.com/MiniMax-AI/minimax-code"
+    },
+    {
+      "id": "security-audit",
+      "cat": "coding",
+      "name": "Cloudflare security-audit",
+      "en": "security-audit-skill · MIT 보안 감사 하네스",
+      "free": "partial",
+      "badge": "오픈소스 MIT · 8.4만★",
+      "one": "코딩 에이전트를 보안 감사관으로 바꾸는 Cloudflare의 하네스. 저장소를 단위로 쪼개 읽기 전용 리뷰어 여럿을 돌리고, 발견마다 별도 검사관이 근거를 다시 확인한다.",
+      "scope": "**MIT**(저장소 cloudflare/security-audit-skill, 2026-06-18 공개, **84,208★** — 보안 스킬 중 최다) · **2026-12-09 새 버전**을 오픈소스로 공개: 예전에는 모델이 감사 전체를 진행했지만 이제 계획·분할·병합·보고를 스크립트가 맡고 모델은 리뷰·검사만 함 · 서브에이전트가 있는 코딩 에이전트(OpenCode·Claude Code·Codex·Pi/oh-my-pi)의 스킬 폴더(`~/.config/opencode/skills`·`~/.claude/skills`·`~/.codex/skills`·`~/.omp/agent/skills`)에 복사하면 되고 Node 18+·git만 필요, 특수 보안 모델은 쓰지 않음 · \"security audit this codebase\"처럼 요청하면 저장소를 작은 단위(약 12개 파일)로 나눠 단위마다 읽기 전용 리뷰어를 병렬로 돌리고, 각 리뷰어가 있는 코드를 따라가는 패스와 있어야 할 검사가 빠진 곳을 찾는 패스를 두 번 돎 · 단위 사이에서만 보이는 결함을 위한 교차 패스와 의존성(OSV)·수명주기·진입점·이력·변이·체인 패스 · 발견마다 별도 검사관이 '누가 입력을 통제하는가·무엇이 성립해야 하는가'를 원문에서 다시 확인하고 못 정하면 unclear로 남김(투표가 아님) · 위협 모델 파일을 주면 그 기준으로 보고하고, CI에서 변경 하나씩 리뷰하는 diff 모드도 있음 · 결과는 `FINAL-REPORT.md`·`final.json`·`findings.json`·SARIF·`baseline.json`, 작은 저장소 20~40분·중간 저장소 1~2.5시간, 공식 블로그는 감사당 $15~100·README는 effort medium에서 $17~51 · 기본 감사는 코드를 실행하지 않으므로 단서일 뿐이고, 중요한 코드는 두 번 돌려 두 결과를 합치라고 안내 · 내 코드는 내가 쓴 코딩 에이전트의 모델 제공자에게만 감",
+      "mission": {
+        "title": "Cloudflare 감사 스킬로 내 사이트 소스 점검",
+        "goal": "이번 주 안에 ACS 소스에 보안 감사를 한 번 돌려 상위 결함 3건을 확인하고, 확인된 것부터 고쳐 다시 배포한다",
+        "context": "Claude Code 또는 OpenCode, effort medium, 감사 1회 예산 $20, 주말 오후 2시간"
+      },
+      "agentId": "security-audit",
+      "injectable": true,
+      "self": false,
+      "initial": "Sa",
+      "color": "#c4b5fd",
+      "limit": "MIT · 감사당 모델 $15~100",
+      "role": "verify",
+      "source": "https://github.com/cloudflare/security-audit-skill"
     }
   ]
 };

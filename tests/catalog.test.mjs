@@ -1,9 +1,10 @@
-/* Agent Collab Studio v3.10.0 — 무료 에이전트 카탈로그 검증 (의존성 없음)
+/* Agent Collab Studio v3.11.0 — 무료 에이전트 카탈로그 검증 (의존성 없음)
  *
  *   실행: node --test tests/
  *
  *  검증 범위
- *   0) 버전·갱신일·도구 수(80)와 팀 투입 가능 수(76)
+ *   0) 버전·갱신일·도구 수(83)와 팀 투입 가능 수(79)
+ *   0-B) 12-11 신규 3종(Lumo Code·MiniMax Code·Cloudflare security-audit)과 갱신 2건(Antigravity 1.5.27·1.5.28·OpenCode 2.5.0·2.5.1)
  *   0-A) 12-10 신규 4종(Meta Muse·Freebuff Buffy·Hermes Agent·Domyn Agents)과 갱신 3건(Antigravity 1.5.26·OpenCode 2.4.6·OpenRouter Muse Ember 1.1)
  *   0-0) 12-09 신규 4종(Openpals·OpenBorg·Hotline·Vesper)
  *   0-1) 12-08 신규 2종(ScoutCode Scout·Dial)과 갱신 2건(Devin SWE-2.1 무료 종료·Copilot Fusion)
@@ -32,24 +33,24 @@ const byId = Object.fromEntries(catalog.tools.map((t) => [t.id, t]));
 const CATS = ["assistant", "coding", "browser", "local"];
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
 
-test("카탈로그 — v3.10.0 · 2026-12-10 · 80종(팀 투입 76종)", () => {
-  assert.equal(catalog.version, "3.10.0");
-  assert.equal(catalog.updated, "2026-12-10");
-  assert.equal(catalog.tools.length, 80);
-  assert.equal(catalog.tools.filter((t) => t.injectable).length, 76);
+test("카탈로그 — v3.11.0 · 2026-12-11 · 83종(팀 투입 79종)", () => {
+  assert.equal(catalog.version, "3.11.0");
+  assert.equal(catalog.updated, "2026-12-11");
+  assert.equal(catalog.tools.length, 83);
+  assert.equal(catalog.tools.filter((t) => t.injectable).length, 79);
   assert.equal(catalog.tools.filter((t) => !t.injectable).length, 4);
-  assert.match(catalog.note, /80개/);
+  assert.match(catalog.note, /83개/);
 });
 
-test("카탈로그 — 유형 분포 개인비서 16 · 코딩 26 · 브라우저 11 · 로컬·멀티 27", () => {
+test("카탈로그 — 유형 분포 개인비서 16 · 코딩 29 · 브라우저 11 · 로컬·멀티 27", () => {
   const count = (cat) => catalog.tools.filter((t) => t.cat === cat).length;
   assert.deepEqual({
     assistant: count("assistant"),
     coding: count("coding"),
     browser: count("browser"),
     local: count("local"),
-  }, { assistant: 16, coding: 26, browser: 11, local: 27 });
-  assert.equal(catalog.tools.filter((t) => t.free === "partial").length, 25, "무료 범위 제한 25개");
+  }, { assistant: 16, coding: 29, browser: 11, local: 27 });
+  assert.equal(catalog.tools.filter((t) => t.free === "partial").length, 27, "무료 범위 제한 27개");
 });
 
 test("카탈로그 — id 중복 없고 필수 필드·유형·역할이 맞는다", () => {
@@ -70,7 +71,7 @@ test("카탈로그 — id 중복 없고 필수 필드·유형·역할이 맞는�
     if (t.source) assert.match(t.source, /^https:\/\//, t.id + ": source");
     if (t.status) assert.ok(t.status.tone && t.status.label, t.id + ": status");
   }
-  const newIds = ["junie", "omi-cli", "aira", "qm", "gaia", "webbrain", "agentiloop", "aigo", "mingent", "janus", "symphony", "octop", "cubebot", "seira", "dr-tulu2", "molmoweb2", "freehand", "resident", "uniemployee", "rex", "cindy", "dulus", "strands-harness", "vercel-ai-gateway", "orca", "openworker", "soduwork", "otari", "qwen-code", "openclaw", "openhands", "ccode", "tradingagents", "vibe", "openagents-desktop", "friday", "opsh", "scoutcode", "dial", "openpals", "openborg", "hotline", "vesper", "muse", "freebuff", "hermes", "domyn"];
+  const newIds = ["lumo", "minimax-code", "security-audit", "junie", "omi-cli", "aira", "qm", "gaia", "webbrain", "agentiloop", "aigo", "mingent", "janus", "symphony", "octop", "cubebot", "seira", "dr-tulu2", "molmoweb2", "freehand", "resident", "uniemployee", "rex", "cindy", "dulus", "strands-harness", "vercel-ai-gateway", "orca", "openworker", "soduwork", "otari", "qwen-code", "openclaw", "openhands", "ccode", "tradingagents", "vibe", "openagents-desktop", "friday", "opsh", "scoutcode", "dial", "openpals", "openborg", "hotline", "vesper", "muse", "freebuff", "hermes", "domyn"];
   const newInitials = newIds.map((id) => byId[id].initial);
   assert.equal(new Set(newInitials).size, newInitials.length, "신규 종의 initial 은 서로 달라야 한다");
   const oldInitials = catalog.tools.filter((t) => !newIds.includes(t.id)).map((t) => t.initial);
@@ -1140,6 +1141,80 @@ test("카탈로그 — 12-09 신규 Vesper가 계획·테스트·되돌리기를
   assert.equal(t.source, "https://github.com/Kernel-Hunter/vesper", "vesper: 공식 출처");
 });
 
+test("카탈로그 — 12-11 신규 Lumo Code가 Proton의 GPL-3.0 프라이버시 코딩 에이전트로 들어갔다", () => {
+  const t = byId.lumo;
+  assert.ok(t, "lumo 항목이 없다");
+  assert.equal(t.cat, "coding", "lumo: cat");
+  assert.equal(t.role, "code", "lumo: role");
+  assert.equal(t.free, "free", "lumo: 내 키·로컬 모델 무료");
+  assert.equal(t.injectable, true, "lumo: 팀 투입 가능");
+  assert.equal(t.initial, "Lu", "lumo: 초기값");
+  assert.equal(t.source, "https://github.com/ProtonLumo/lumo-code", "lumo: 공식 출처");
+  assert.match(t.scope, /GPL-3\.0-or-later/, "lumo: 라이선스");
+  assert.match(t.scope, /2026-12-10 공개/, "lumo: 공개일");
+  assert.match(t.scope, /GLM-5\.3/, "lumo: 기본 모델 계보");
+  assert.match(t.scope, /lumo verify/, "lumo: 활동 기록 검증");
+  assert.match(t.scope, /Hunting 모드/, "lumo: 헌팅 모드");
+  assert.match(t.scope, /개인정보 모드/, "lumo: 개인정보 모드");
+  assert.match(t.scope, /Lumo API 키가 필요/, "lumo: 무료 플랜의 키 조건");
+});
+
+test("카탈로그 — 12-11 신규 MiniMax Code가 일일 체크인 포인트로 쓰는 MIT 하네스로 들어갔다", () => {
+  const t = byId["minimax-code"];
+  assert.ok(t, "minimax-code 항목이 없다");
+  assert.equal(t.cat, "coding", "minimax-code: cat");
+  assert.equal(t.role, "code", "minimax-code: role");
+  assert.equal(t.free, "partial", "minimax-code: 모델 비용 별도");
+  assert.equal(t.injectable, true, "minimax-code: 팀 투입 가능");
+  assert.equal(t.initial, "Mc", "minimax-code: 초기값");
+  assert.equal(t.source, "https://github.com/MiniMax-AI/minimax-code", "minimax-code: 공식 출처");
+  assert.match(t.scope, /MIT/, "minimax-code: 라이선스");
+  assert.match(t.scope, /v0\.8\.5/, "minimax-code: 릴리스");
+  assert.match(t.scope, /arXiv 2612\.13801/, "minimax-code: 기술 보고서");
+  assert.match(t.scope, /run_code/, "minimax-code: PTC");
+  assert.match(t.scope, /Bunny 코디네이터/, "minimax-code: 코디네이터");
+  assert.match(t.scope, /하루 400/, "minimax-code: 무료 체크인 포인트");
+  assert.match(t.scope, /상시 무료 플랜은 없고/, "minimax-code: 무료 플랜 없음");
+});
+
+test("카탈로그 — 12-11 신규 Cloudflare security-audit이 다중 에이전트 보안 감사 하네스로 들어갔다", () => {
+  const t = byId["security-audit"];
+  assert.ok(t, "security-audit 항목이 없다");
+  assert.equal(t.cat, "coding", "security-audit: cat");
+  assert.equal(t.role, "verify", "security-audit: role");
+  assert.equal(t.free, "partial", "security-audit: 모델 비용 별도");
+  assert.equal(t.injectable, true, "security-audit: 팀 투입 가능");
+  assert.equal(t.initial, "Sa", "security-audit: 초기값");
+  assert.equal(t.source, "https://github.com/cloudflare/security-audit-skill", "security-audit: 공식 출처");
+  assert.match(t.scope, /MIT/, "security-audit: 라이선스");
+  assert.match(t.scope, /84,208/, "security-audit: GitHub 스타");
+  assert.match(t.scope, /2026-12-09 새 버전/, "security-audit: 새 버전 공개일");
+  assert.match(t.scope, /읽기 전용 리뷰어/, "security-audit: 리뷰어 구조");
+  assert.match(t.scope, /unclear/, "security-audit: 불명확 처리");
+  assert.match(t.scope, /\$15~100/, "security-audit: 비용");
+});
+
+test("카탈로그 — 12-11 갱신 2건(Antigravity CLI 1.5.27·1.5.28, OpenCode 2.5.0·2.5.1)이 반영됐다", () => {
+  const ag = byId.antigravity;
+  assert.match(ag.scope, /1\.5\.27/, "antigravity: 1.5.27");
+  assert.match(ag.scope, /promptCapabilities\.audio/, "antigravity: 음성 프롬프트");
+  assert.match(ag.scope, /fail-closed/, "antigravity: 훅 fail-closed");
+  assert.match(ag.scope, /1\.5\.28/, "antigravity: 1.5.28");
+  assert.match(ag.scope, /agy login/, "antigravity: 셸 로그인");
+  assert.match(ag.scope, /Usage Indicators/, "antigravity: 사용탕 표시");
+
+  const oc = byId.opencode;
+  assert.match(oc.scope, /v2\.5\.0/, "opencode: 2.5.0");
+  assert.match(oc.scope, /하나의 연결로 공유/, "opencode: MCP 연결 풀");
+  assert.match(oc.scope, /plugin\.use/, "opencode: 플러그인 정책");
+  assert.match(oc.scope, /Efficiency·Balance·Intelligence/, "opencode: Copilot Auto 등급");
+  assert.match(oc.scope, /v2\.5\.1/, "opencode: 2.5.1");
+  assert.match(oc.one, /v2\.5/, "opencode: 한 줄 소개 갱신");
+
+  const mu = byId.muse;
+  assert.match(mu.scope, /주당 1억 토큰/, "muse: 보도된 무료 한도");
+});
+
 test("카탈로그 — 12-10 신규 Meta Muse가 한국에 출시된 무료 개인 에이전트로 들어갔다", () => {
   const t = byId.muse;
   assert.ok(t, "muse 항목이 없다");
@@ -1222,7 +1297,6 @@ test("카탈로그 — 12-10 갱신 3건(Antigravity 1.5.26·OpenCode 2.4.6·Ope
   assert.match(oc.scope, /오디오·영상 15개 형식/, "opencode: 미디어 읽기");
   assert.match(oc.scope, /experimental\.server\.pair/, "opencode: 원격 접속 차단 정책");
   assert.match(oc.scope, /psychoscript/, "opencode: Code Mode 엔진");
-  assert.match(oc.one, /v2\.4\.6/, "opencode: 한 줄 갱신");
 
   const or = byId.openrouter;
   assert.match(or.scope, /muse-ember-1\.1:free/, "openrouter: Muse Ember 무료 라우트");
@@ -1232,7 +1306,7 @@ test("카탈로그 — 12-10 갱신 3건(Antigravity 1.5.26·OpenCode 2.4.6·Ope
 
 test("카탈로그 — agents-catalog.js 사본이 JSON 과 같다", () => {
   const out = execFileSync(process.execPath, [join(root, "scripts", "catalog.mjs"), "--check"], { encoding: "utf8" });
-  assert.match(out, /catalog in sync: 80 tools \/ 11 roles/);
+  assert.match(out, /catalog in sync: 83 tools \/ 11 roles/);
 });
 
 test("카탈로그 — 갱신일은 ISO 날짜다", () => {
