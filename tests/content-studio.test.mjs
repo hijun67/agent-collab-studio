@@ -258,11 +258,13 @@ test("normalizeCards — 한자·일본어가 섞인 카드는 걸러낸다", ()
       { title: "정상 카드 하나", summary: "한국어 요약입니다.", format: "blog" },
       { title: "정상 카드 둘", summary: "한국어 요약입니다.", format: "sns" },
       { title: "중국어 카드", summary: "법적 Updates를介绍합니다.", format: "blog" },
+      { title: "러시아어 카드", summary: "초보자 위한 пошаг 가이드", format: "shorts" },
       { title: "정상 카드 셋", summary: "한국어 요약입니다.", format: "shorts" },
       { title: "정상 카드 넷", summary: "한국어 요약입니다.", format: "webapp" },
     ],
   }, "all");
   assert.equal(cards.length, 4);
+  assert.ok(!cards.some((c) => /пошаг/.test(c.summary)));
   assert.ok(!cards.some((c) => c.summary.includes("介绍")));
 });
 

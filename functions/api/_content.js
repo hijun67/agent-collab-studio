@@ -10,6 +10,14 @@ import { collectKeys, providerById, providerLabel } from "./_aiPool.js";
 import { hasForeignScript, hasHangul } from "./_collab.js";
 import { storedKeys } from "./_vault.js";
 
+/* 한국어 콘텐츠에 섞이면 안 되는 문자 — 한자·가나·베트남어(_collab) + 키릴·그리스·아랍·히브리·태국·인도계 문자.
+ * 2026-12-11 실측: Workers AI 가 "пошаг"(러시아어)을 섞어 내보내는 사례가 있어 범위를 넓혔다. */
+const NON_KOREAN_RANGES = /[\u0370-\u03FF\u0400-\u052F\u0530-\u058F\u0590-\u05FF\u0600-\u06FF\u0700-\u074F\u0900-\u0D7F\u0E00-\u0E7F\u10A0-\u10FF]/;
+export function hasNonKoreanScript(text) {
+  const body = String(text || "");
+  return NON_KOREAN_RANGES.test(body) || hasForeignScript(body);
+}
+
 export const FORMATS = {
   blog: { id: "blog", label: "블로그 글", emoji: "📝", note: "제목·소제목·본문 구조" },
   cardnews: { id: "cardnews", label: "카드뉴스", emoji: "🖼️", note: "5~8장 슬라이드" },
@@ -105,7 +113,7 @@ export function recommendMessages(input) {
       role: "system",
       content:
         "너는 한국어 콘텐츠 기획자다. 실제로 바로 제작할 수 있는 구체적인 기획만 낸다. " +
-        "설명·인사·머리말 없이 JSON 하나만 출력한다. 모든 문장은 한국어로 쓴다. 한자·중국어·일본어·베트남어 글자를 섞지 않는다.",
+        "설명·인사·머리말 없이 JSON 하나만 출력한다. 모든 문장은 한국어로 쓴다. 한자·중국어·일본어·베트남어·러시아어(키릴) 글자를 섞지 않는다.",
     },
     {
       role: "user",
@@ -134,7 +142,7 @@ export function normalizeCards(parsed, forcedFormat) {
     const title = cleanLine(item.title || item.name, 90);
     if (!title) continue;
     /* 한국어 콘텐츠 사이트 — 한자·가나·베트남어가 섞인 카드는 쓰지 않는다(수리 요청으로 다시 묻는다). */
-    if (!hasHangul(title) || hasForeignScript([title, item.summary, item.angle, item.audience].map((v) => String(v || "")).join(" "))) continue;
+    if (!hasHangul(title) || hasNonKoreanScript([title, item.summary, item.angle, item.audience].map((v) => String(v || "")).join(" "))) continue;
     const rawFormat = normalizeFormat(item.format);
     const format = normalizeFormat(forcedFormat) && normalizeFormat(forcedFormat) !== "all"
       ? normalizeFormat(forcedFormat)
@@ -254,7 +262,7 @@ export function normalizeProduction(parsed, format) {
     if (sections.length < 3) return { ok: false, reason: "본문 섹션 부족" };
     const title = cleanLine(data.title, 140) || "제목 없음";
     const joined = title + " " + sections.map((s) => s.heading + " " + s.body).join(" ") + " " + (data.conclusion || "");
-    if (hasForeignScript(joined)) return { ok: false, reason: "외국어 섞임" };
+    if (hasNonKoreanScript(joined)) return { ok: false, reason: "외국어 섞임" };
     return {
       ok: true,
       data: {
@@ -278,7 +286,7 @@ export function normalizeProduction(parsed, format) {
       .filter((s) => s.headline && s.body.length >= 10);
     if (slides.length < 4) return { ok: false, reason: "슬라이드 부족" };
     const joined = cleanLine(data.title, 120) + " " + slides.map((s) => s.headline + " " + s.body).join(" ") + " " + String(data.caption || "");
-    if (hasForeignScript(joined)) return { ok: false, reason: "외국어 섞임" };
+    if (hasNonKoreanScript(joined)) return { ok: false, reason: "외국어 섞임" };
     return {
       ok: true,
       data: {
@@ -301,7 +309,7 @@ export function normalizeProduction(parsed, format) {
       .filter((s) => (s.narration && s.narration.length >= 8) || (s.scene && s.caption));
     if (scenes.length < 4) return { ok: false, reason: "장면 부족" };
     const joined = cleanLine(data.title, 140) + " " + scenes.map((s) => s.scene + " " + s.narration + " " + s.caption).join(" ");
-    if (hasForeignScript(joined)) return { ok: false, reason: "외국어 섞임" };
+    if (hasNonKoreanScript(joined)) return { ok: false, reason: "외국어 섞임" };
     return {
       ok: true,
       data: {
@@ -317,7 +325,7 @@ export function normalizeProduction(parsed, format) {
   if (id === "sns") {
     const body = cleanText(data.body || data.text, 4000);
     if (body.length < 60) return { ok: false, reason: "본문 부족" };
-    if (hasForeignScript(body)) return { ok: false, reason: "외국어 섞임" };
+    if (hasNonKoreanScript(body)) return { ok: false, reason: "외국어 섞임" };
     const hashtags = (Array.isArray(data.hashtags) ? data.hashtags : String(data.hashtags || "").split(/[\s,]+/))
       .map((t) => cleanLine(t, 30))
       .map((t) => (t && t[0] !== "#" ? "#" + t.replace(/^#+/, "") : t))
@@ -337,7 +345,7 @@ export function normalizeProduction(parsed, format) {
   const features = (Array.isArray(data.features) ? data.features : []).map((f) => cleanLine(f, 80)).filter(Boolean).slice(0, 8);
   const title = cleanLine(data.title || data.name, 120);
   if (!title || features.length < 2) return { ok: false, reason: "앱 기획 부족" };
-  if (hasForeignScript([title, data.summary, data.goal, data.context, features.join(" ")].map((v) => String(v || "")).join(" "))) {
+  if (hasNonKoreanScript([title, data.summary, data.goal, data.context, features.join(" ")].map((v) => String(v || "")).join(" "))) {
     return { ok: false, reason: "외국어 섞임" };
   }
   return {

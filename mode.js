@@ -51,7 +51,7 @@
     if (sub) sub.textContent = studio ? TEXTS.studio.sub : base.sub;
     document.title = studio
       ? '4컷만화 · 카드뉴스 — Agent Collab Studio'
-      : 'Agent Collab Studio — 피클 · 제미나이 태스크 · 코덱스';
+      : 'Agent Collab Studio — AI 콘텐츠 스튜디오 · 추천 → 제작';
   }
 
   function setMode(next, options) {
