@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Agent Collab Studio — 피클 · 제미나이 태스크 · 코덱스</title>
-<meta name="description" content="피클이 이끄는 3자 에이전트 협업 스튜디오. 과제를 넣으면 제미나이 태스크가 실행 계획을, 코덱스가 리스크 검증을 맡고 피클이 최종 결과물을 종합합니다." />
+<title>Agent Collab Studio — AI 콘텐츠 스튜디오 · 추천 → 제작</title>
+<meta name="description" content="AI를 고르고 로그인·키를 연결하면 콘텐츠를 추천하고, 카드를 선택하면 블로그·카드뉴스·쇼츠·SNS·미니 웹앱을 실제 AI로 제작합니다. 83종 무료 AI 디렉토리와 4컷·카드뉴스·앱 빌드까지." />
 <meta name="theme-color" content="#060910" />
 <script>
   /* 저장된 테마를 CSS가 그려지기 전에 먼저 적용해 라이트 모드 깜빡임(FOUC)을 막는다. */
@@ -20,6 +20,7 @@
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a1220'/%3E%3Ccircle cx='22' cy='24' r='7' fill='%235eead4'/%3E%3Ccircle cx='44' cy='24' r='7' fill='%2360a5fa'/%3E%3Ccircle cx='33' cy='43' r='7' fill='%23c4b5fd'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="app.css" />
+<link rel="stylesheet" href="content-studio.css" />
 <link rel="stylesheet" href="studio/style-scoped.css" />
 </head>
 <body>
@@ -46,14 +47,18 @@
         <div class="brand-text">
           <div class="brand-line">
             <h1>Agent Collab Studio</h1>
-            <span class="brand-badge" id="brandBadge">3-에이전트 협업</span>
-            <span class="brand-ver" id="brandVer" title="Agent Collab Studio 버전">v3.11.0</span>
+            <span class="brand-badge" id="brandBadge">AI 콘텐츠 스튜디오</span>
+            <span class="brand-ver" id="brandVer" title="Agent Collab Studio 버전">v4.0.0</span>
           </div>
-          <p id="missionSub">피클이 이끄는 리드 · 서브 협업 콘솔</p>
+          <p id="missionSub">AI 추천 → 선택 → 실제 제작 · 결과물 뷰어</p>
         </div>
       </div>
 
       <div class="topbar-controls">
+        <button type="button" class="ctl ctl-auth" id="v4AuthBtn" aria-haspopup="true" aria-expanded="false" title="구글·네이버·카카오로 로그인하면 키·선호·제작 이력이 계정에 저장됩니다">
+          <span class="auth-ico" aria-hidden="true">👤</span><span id="v4AuthLabel">로그인 / 회원가입</span>
+        </button>
+        <span class="v4-user-pill" id="v4UserPill" hidden></span>
         <button type="button" class="ctl ctl-guide" id="btnGuide" title="에이전트 종류 · 무료 버전 가이드" aria-label="에이전트 종류 · 무료 버전 가이드 열기">
           <svg viewBox="0 0 24 24" class="ico"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M9.2 12.6h.01M14.8 12.6h.01"/><path d="M12 4.6v3.4M8.4 19v2M15.6 19v2"/><path d="M10.6 15.4h2.8"/></svg>
           <span class="ctl-txt">무료 에이전트 가이드</span>
@@ -102,15 +107,27 @@
     </div>
   </header>
 
-  <!-- ══════════ MODE BAR ══════════ -->
-  <nav class="modebar" id="modeBar" role="tablist" aria-label="스튜디오 모드">
-    <button type="button" class="modebar-btn is-active" id="modeAgent" role="tab" aria-selected="true" data-mode="agent">
-      <span class="modebar-emoji" aria-hidden="true">🤖</span><span>에이전트 협업</span>
-    </button>
-    <button type="button" class="modebar-btn" id="modeStudio" role="tab" aria-selected="false" data-mode="studio">
-      <span class="modebar-emoji" aria-hidden="true">🎨</span><span>4컷만화 · 카드뉴스</span>
-    </button>
+  <!-- ══════════ MAIN NAV (v4.0.0) ══════════ -->
+  <nav class="mainnav" id="mainNav" role="tablist" aria-label="사이트 섹션">
+    <button type="button" class="mainnav-btn is-active" role="tab" aria-selected="true" data-view="studio"><span aria-hidden="true">✨</span> AI 콘텐츠 스튜디오</button>
+    <button type="button" class="mainnav-btn" role="tab" aria-selected="false" data-view="ai"><span aria-hidden="true">🤖</span> AI 목록 &amp; 연동</button>
+    <button type="button" class="mainnav-btn" role="tab" aria-selected="false" data-view="archive"><span aria-hidden="true">📁</span> 내 제작함</button>
+    <button type="button" class="mainnav-btn" role="tab" aria-selected="false" data-view="build"><span aria-hidden="true">🛠️</span> 앱 빌드 · 협업</button>
+    <button type="button" class="mainnav-btn" role="tab" aria-selected="false" data-view="canvas"><span aria-hidden="true">🎨</span> 4컷 · 카드뉴스</button>
+    <button type="button" class="mainnav-btn" role="tab" aria-selected="false" data-view="free"><span aria-hidden="true">🎁</span> 무료 한도(28곳)</button>
   </nav>
+
+  <div class="v4-auth-pop" id="v4AuthPop" hidden>
+    <p class="v4-auth-note" id="v4AuthNote">구글·네이버·카카오로 로그인하면 연결한 AI 키·선호 분야·제작 이력이 계정 보관함(KV)에 저장됩니다.</p>
+    <div class="v4-auth-actions">
+      <button type="button" class="btn v4-auth-provider google" data-v4-login="google"><b>G</b> 구글로 계속하기</button>
+      <button type="button" class="btn v4-auth-provider naver" data-v4-login="naver"><b>N</b> 네이버로 계속하기</button>
+      <button type="button" class="btn v4-auth-provider kakao" data-v4-login="kakao"><b>K</b> 카카오로 계속하기</button>
+      <button type="button" class="btn" id="v4GuestBtn">게스트로 계속 (브라우저 저장)</button>
+      <button type="button" class="btn ghost" id="v4LogoutBtn" hidden>로그아웃</button>
+    </div>
+    <p class="v4-auth-status" id="v4AuthStatus"></p>
+  </div>
 
   <!-- ══════════ MOBILE TABS ══════════ -->
   <nav class="mtabs" role="tablist" aria-label="패널 전환">
@@ -129,8 +146,193 @@
     </button>
   </nav>
 
+  <!-- ══════════ VIEW: ✨ AI 콘텐츠 스튜디오 (추천 → 제작) ══════════ -->
+  <section id="viewStudio" class="v4view v4-studio" aria-label="AI 콘텐츠 스튜디오">
+    <div class="v4-scroll">
+
+      <header class="v4-hero">
+        <div class="v4-hero-main">
+          <span class="v4-eyebrow">AI CONTENT STUDIO · 추천 → 선택 → 제작</span>
+          <h2>AI를 고르고, 추천을 고르면, 바로 만들어집니다</h2>
+          <p>① AI 선택·로그인/키 연동 &nbsp;→&nbsp; ② 콘텐츠 추천 &nbsp;→&nbsp; ③ 카드 선택 &nbsp;→&nbsp; 실제 결과물(블로그·카드뉴스·쇼츠·SNS·미니 웹앱)</p>
+        </div>
+        <div class="v4-hero-side">
+          <span class="v4-pill is-checking" id="v4PoolState">AI 확인 중…</span>
+          <button type="button" class="btn btn-sm" id="v4KeyBtn" title="AI API 키를 연결하거나 저장된 키를 관리합니다">🔑 AI 키 · 연동</button>
+        </div>
+      </header>
+
+      <ol class="v4-flow" id="v4Flow" aria-label="진행 단계">
+        <li class="is-on" data-flow="1"><b>1</b><span>AI 선택<br /><i>로그인 · 키 연동</i></span></li>
+        <li data-flow="2"><b>2</b><span>콘텐츠 추천<br /><i>기획 카드 4~6개</i></span></li>
+        <li data-flow="3"><b>3</b><span>선택 → 제작<br /><i>결과물 뷰어</i></span></li>
+      </ol>
+
+      <!-- ── STEP 1 ── -->
+      <section class="v4-card v4-step" id="v4Step1" aria-labelledby="v4Step1Title">
+        <header class="v4-step-head">
+          <span class="v4-num" aria-hidden="true">1</span>
+          <div class="v4-step-title">
+            <h3 id="v4Step1Title">AI 선택 · 로그인/키 연동</h3>
+            <p>실행 엔진을 고르면 고른 AI가 실제로 추천하고 제작합니다. 키가 없어도 Workers AI·서버 무료 키로 시작합니다.</p>
+          </div>
+          <button type="button" class="v4-link" id="v4SeeAllAi">AI 목록 83종 전체 보기 →</button>
+        </header>
+        <div class="v4-engines" id="v4Engines" role="group" aria-label="실행 AI 엔진 선택"></div>
+        <p class="v4-engine-note" id="v4EngineNote"></p>
+      </section>
+
+      <!-- ── STEP 2 ── -->
+      <section class="v4-card v4-step" id="v4Step2" aria-labelledby="v4Step2Title">
+        <header class="v4-step-head">
+          <span class="v4-num" aria-hidden="true">2</span>
+          <div class="v4-step-title">
+            <h3 id="v4Step2Title">AI 콘텐츠 추천</h3>
+            <p>주제를 비워 두면 오늘 날짜 기준 계절 키워드로 추천합니다. 포맷을 고르면 그 포맷만 제안합니다.</p>
+          </div>
+        </header>
+        <form class="v4-form" id="v4Form" autocomplete="off">
+          <label class="v4-field v4-field-topic" for="v4Topic">
+            <span class="v4-label">주제 · 키워드 <i>선택</i></span>
+            <input id="v4Topic" type="text" maxlength="160" placeholder="예: 연말정산, 크리스마스 홈파티, 2027 새해 계획, 우리 동네 카페" />
+          </label>
+          <div class="v4-field">
+            <span class="v4-label">포맷</span>
+            <div class="v4-formats" id="v4Formats" role="group" aria-label="콘텐츠 포맷"></div>
+          </div>
+          <div class="v4-form-row">
+            <label class="v4-field v4-field-tone" for="v4Tone">
+              <span class="v4-label">톤 <i>선택</i></span>
+              <select id="v4Tone">
+                <option value="">기본 (AI가 주제에 맞게)</option>
+                <option value="친근하고 쉬운 말로">친근하게</option>
+                <option value="정보형·정리형">정보형</option>
+                <option value="전문가 톤으로 신뢰감 있게">전문가</option>
+                <option value="유머를 섞어 가볍게">유머</option>
+                <option value="감성적이고 따뜻하게">감성</option>
+              </select>
+            </label>
+            <button type="submit" class="btn btn-primary v4-submit" id="v4RecBtn">
+              <span class="v4-spin" hidden aria-hidden="true"></span><span id="v4RecBtnText">✨ 추천받기</span>
+            </button>
+          </div>
+          <p class="v4-status" id="v4RecStatus" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- ── STEP 3 ── -->
+      <section class="v4-card v4-step" id="v4Step3" aria-labelledby="v4Step3Title">
+        <header class="v4-step-head">
+          <span class="v4-num" aria-hidden="true">3</span>
+          <div class="v4-step-title">
+            <h3 id="v4Step3Title">카드 선택 → 실제 제작</h3>
+            <p>카드를 누르면 그 자리에서 제작이 시작됩니다. 실패하면 다음 무료 AI로 자동 전환하고, 실제 사용한 제공자·모델을 표시합니다.</p>
+          </div>
+        </header>
+        <div class="v4-cards" id="v4Cards" aria-live="polite"></div>
+        <p class="v4-empty" id="v4CardsEmpty">아직 추천 카드가 없습니다. 위에서 [✨ 추천받기]를 누르면 여기에 기획 카드 4~6개가 나타납니다.</p>
+        <div class="v4-produce" id="v4Produce" hidden>
+          <div class="v4-produce-head">
+            <span class="v4-spin is-on" aria-hidden="true"></span>
+            <b id="v4ProduceTitle">제작 중…</b>
+            <span class="v4-produce-meta" id="v4ProduceMeta"></span>
+          </div>
+          <p class="v4-status" id="v4ProduceStatus" role="status" aria-live="polite"></p>
+          <div class="v4-produce-actions" id="v4ProduceActions" hidden>
+            <button type="button" class="btn btn-sm" id="v4RetryOther">다른 AI로 다시 시도</button>
+            <button type="button" class="btn btn-sm" id="v4OpenKeys2">🔑 키 연결</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── RESULT VIEWER ── -->
+      <section class="v4-card v4-result" id="v4Result" hidden aria-labelledby="v4ResTitle">
+        <header class="v4-result-head">
+          <div class="v4-result-title">
+            <div class="v4-result-badges">
+              <span class="v4-badge" id="v4ResFormat">결과물</span>
+              <span class="v4-badge is-ai" id="v4ResAi" hidden></span>
+              <span class="v4-saved" id="v4Saved"></span>
+            </div>
+            <h3 id="v4ResTitle">제작 결과</h3>
+            <p class="v4-res-meta" id="v4ResMeta"></p>
+          </div>
+          <div class="v4-result-tools">
+            <button type="button" class="btn btn-sm" id="v4CopyBtn">📋 복사</button>
+            <button type="button" class="btn btn-sm" id="v4MdBtn">⬇ .md</button>
+            <button type="button" class="btn btn-sm ghost" id="v4AgainBtn">🔁 다시 추천</button>
+          </div>
+        </header>
+        <div class="v4-result-body" id="v4ResBody"></div>
+      </section>
+
+    </div>
+  </section>
+
+  <!-- ══════════ VIEW: 🤖 AI 목록 & 연동 ══════════ -->
+  <section id="viewAi" class="v4view" hidden aria-label="AI 목록과 연동">
+    <div class="v4-scroll">
+      <header class="v4-hero">
+        <div class="v4-hero-main">
+          <span class="v4-eyebrow">AI DIRECTORY · EXECUTION ENGINES + 83 TOOLS</span>
+          <h2>AI 목록 &amp; 연동</h2>
+          <p>① 실행 엔진은 이 사이트가 실제로 호출해 추천·제작까지 하는 AI입니다. ② 외부 AI 디렉토리는 공식 사이트에서 로그인·설치해 쓰는 도구이며, 여기서는 그 도구에 맞는 기획을 실행 엔진으로 만들어 드립니다.</p>
+        </div>
+        <div class="v4-hero-side">
+          <span class="v4-pill" id="v4PoolState2">AI 확인 중…</span>
+          <button type="button" class="btn btn-sm" id="v4KeyBtn2">🔑 AI 키 · 연동</button>
+        </div>
+      </header>
+
+      <section class="v4-card" aria-labelledby="v4EnginesAllTitle">
+        <header class="v4-step-head">
+          <span class="v4-num" aria-hidden="true">①</span>
+          <div class="v4-step-title">
+            <h3 id="v4EnginesAllTitle">바로 제작 가능 — 실행 엔진 7</h3>
+            <p>상태 배지가 <b class="v4-ok-txt">실행 가능</b>이면 지금 바로 추천·제작됩니다. <b class="v4-warn-txt">키 필요</b>는 키를 연결하면 쓸 수 있습니다.</p>
+          </div>
+        </header>
+        <div class="v4-engines is-wide" id="v4EnginesAll" role="group" aria-label="실행 엔진 목록"></div>
+      </section>
+
+      <section class="v4-card" aria-labelledby="v4ToolsTitle">
+        <header class="v4-step-head">
+          <span class="v4-num" aria-hidden="true">②</span>
+          <div class="v4-step-title">
+            <h3 id="v4ToolsTitle">외부 AI 디렉토리 — <span id="v4ToolCount">0</span>종</h3>
+            <p>공식 사이트 로그인·설치가 필요한 도구입니다. [이 도구로 추천받기]를 누르면 그 도구에 맞는 주제로 실행 엔진이 기획 카드를 만듭니다.</p>
+          </div>
+        </header>
+        <div class="v4-toolbar">
+          <div class="v4-catfilters" id="v4CatFilters" role="tablist" aria-label="AI 유형 필터"></div>
+          <label class="v4-search" for="v4ToolSearch"><span aria-hidden="true">🔎</span><input id="v4ToolSearch" type="search" placeholder="도구 이름 · 설명 검색" autocomplete="off" /></label>
+        </div>
+        <div class="v4-tools" id="v4ToolList"></div>
+        <p class="v4-empty" id="v4ToolEmpty" hidden>조건에 맞는 도구가 없습니다.</p>
+      </section>
+    </div>
+  </section>
+
+  <!-- ══════════ VIEW: 📁 내 제작함 ══════════ -->
+  <section id="viewArchive" class="v4view" hidden aria-label="내 제작함">
+    <div class="v4-scroll">
+      <header class="v4-hero">
+        <div class="v4-hero-main">
+          <span class="v4-eyebrow">MY ARCHIVE · KV</span>
+          <h2>내 제작함</h2>
+          <p>로그인한 계정의 KV 보관함입니다. 제작한 결과물이 자동 저장되고, 어느 기기에서든 다시 열어 복사·내려받을 수 있습니다.</p>
+        </div>
+        <div class="v4-hero-side">
+          <button type="button" class="btn btn-sm" id="v4ArchRefresh">↻ 새로고침</button>
+        </div>
+      </header>
+      <p class="v4-status" id="v4ArchNote" role="status"></p>
+      <div class="v4-archive" id="v4ArchList"></div>
+    </div>
+  </section>
+
   <!-- ══════════ WORKSPACE ══════════ -->
-  <main class="workspace">
+  <main class="workspace" id="workspaceMain">
 
     <!-- LEFT: agents + mission analysis -->
     <aside class="panel panel-left" id="panelAgents" aria-label="에이전트와 과제 분석">
@@ -1019,11 +1221,31 @@
 </dialog>
 </div>
 
+<!-- ══════════ v4 AI KEY · 연동 모달 ══════════ -->
+<div class="v4-overlay" id="v4KeyOverlay" hidden>
+  <section class="v4-modal" role="dialog" aria-modal="true" aria-labelledby="v4KeyTitle">
+    <header class="v4-modal-head">
+      <div>
+        <span class="v4-eyebrow">AI KEY · CONNECT</span>
+        <h2 id="v4KeyTitle">🔑 AI 키 · 연동</h2>
+      </div>
+      <button type="button" class="iconbtn" id="v4KeyClose" aria-label="닫기">✕</button>
+    </header>
+    <p class="v4-note" id="v4KeyNote">로그인하면 입력한 키를 계정 보관함(KV)에 AES-GCM 으로 암호화해 저장합니다. 로그인하지 않으면 이 브라우저에만 저장합니다.</p>
+    <div class="v4-key-list" id="v4KeyList"></div>
+    <p class="v4-key-help">키 발급: <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Groq</a> · <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Gemini</a> · <a href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer">OpenRouter</a> · <a href="https://cloud.cerebras.ai/" target="_blank" rel="noopener noreferrer">Cerebras</a> · <a href="https://console.mistral.ai/api-keys/" target="_blank" rel="noopener noreferrer">Mistral</a></p>
+    <footer class="v4-modal-foot">
+      <button type="button" class="btn btn-primary" id="v4KeyDone">완료</button>
+    </footer>
+  </section>
+</div>
+
 <script src="theme.js"></script>
 <script src="mode.js"></script>
 <script src="agents-catalog.js"></script>
 <script src="free-tier-catalog.js"></script>
 <script src="build.js"></script>
 <script src="app.js"></script>
+<script src="content-studio.js"></script>
 </body>
 </html>

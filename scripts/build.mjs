@@ -18,7 +18,7 @@ execFileSync(process.execPath, [join(root, 'scripts', 'scope-css.mjs')], { stdio
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 
-const files = ['index.html', 'app.css', 'app.js', 'build.js', 'mode.js', 'theme.js', 'agents-catalog.json', 'agents-catalog.js', 'free-tier-catalog.json', 'free-tier-catalog.js', 'README.md'];
+const files = ['index.html', 'app.css', 'content-studio.css', 'app.js', 'content-studio.js', 'build.js', 'mode.js', 'theme.js', 'agents-catalog.json', 'agents-catalog.js', 'free-tier-catalog.json', 'free-tier-catalog.js', 'README.md'];
 for (const f of files) {
   if (!existsSync(join(root, f))) throw new Error('missing ' + f);
   cpSync(join(root, f), join(out, f));
@@ -42,6 +42,12 @@ const headers = [
   '  Cache-Control: public, max-age=300',
   '',
   '/app.js',
+  '  Cache-Control: public, max-age=300',
+  '',
+  '/content-studio.js',
+  '  Cache-Control: public, max-age=300',
+  '',
+  '/content-studio.css',
   '  Cache-Control: public, max-age=300',
   '',
   '/build.js',

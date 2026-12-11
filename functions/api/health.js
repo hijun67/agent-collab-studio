@@ -10,10 +10,19 @@ export async function onRequest(context) {
   const data = {
     ok: true,
     service: "agent-collab-studio",
-    version: "3.11.0",
-    modes: ["agent", "studio"],
+    version: "4.0.0",
+    modes: ["content", "agent", "studio"],
     time: new Date().toISOString(),
     features: {
+      contentStudio: true,
+      contentFlow: ["engine", "recommend", "produce", "viewer", "archive"],
+      recommend: true,
+      produce: true,
+      contentFormats: ["blog", "cardnews", "shorts", "sns", "webapp"],
+      archive: true,
+      userKeys: true,
+      prefs: true,
+      deterministicContent: false,
       unifiedStudio: true,
       collabAi: true,
       collabModels: [

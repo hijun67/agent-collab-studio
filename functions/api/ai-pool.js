@@ -14,6 +14,8 @@ import {
   providerById,
   publicPool,
 } from "./_aiPool.js";
+import { currentSession } from "./auth/_session.js";
+import { listStoredKeys, storedKeys } from "./_vault.js";
 
 const MAX_BODY = 8 * 1024;
 
@@ -29,12 +31,20 @@ export async function onRequest(context) {
   const method = request.method.toUpperCase();
 
   if (method === "GET") {
-    const pool = publicPool(env);
+    /* v4.0.0 — 로그인 사용자가 KV 에 연결한 키도 '사용 가능'으로 표시한다(평문은 내려보내지 않는다). */
+    const session = await currentSession(request, env);
+    const stored = await storedKeys(env, session);
+    const pool = publicPool(env).map((p) => {
+      const userKey = Boolean(stored[p.id]);
+      return Object.assign({}, p, { userKey, available: p.available || userKey });
+    });
     return json({
       ok: true,
       endpoint: "ai-pool",
       workersAi: Boolean(env && env.AI && typeof env.AI.run === "function"),
       pool,
+      userKeys: await listStoredKeys(env, session),
+      loggedIn: Boolean(session),
       keyless: pool.filter((p) => p.keyless).length,
       byok: pool.filter((p) => !p.keyless).map((p) => p.id),
       order: AI_POOL.map((p) => p.id).concat(["ollama"]),
@@ -66,6 +76,10 @@ export async function onRequest(context) {
   }
 
   const keys = collectKeys(body, env);
+  const session = await currentSession(request, env);
+  const stored = await storedKeys(env, session);
+  const bodyKeys = collectKeys(body && body.keys ? { keys: body.keys } : {}, {});
+  if (!bodyKeys[id] && stored[id]) keys[id] = stored[id];
   const model = String(body.model || "").slice(0, 80);
   const attempts = buildAttempts({
     keys,
