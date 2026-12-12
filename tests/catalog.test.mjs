@@ -3,7 +3,8 @@
  *   실행: node --test tests/
  *
  *  검증 범위
- *   0) 버전·갱신일·도구 수(83)와 팀 투입 가능 수(79)
+ *   0) 버전·갱신일·도구 수(84)와 팀 투입 가능 수(80)
+ *   0-C) 12-12 신규 1종(Crush)과 갱신 2건(Hermes 1.0.1·1.0.2 · Copilot programmatic tool calling)
  *   0-B) 12-11 신규 3종(Lumo Code·MiniMax Code·Cloudflare security-audit)과 갱신 2건(Antigravity 1.5.27·1.5.28·OpenCode 2.5.0·2.5.1)
  *   0-A) 12-10 신규 4종(Meta Muse·Freebuff Buffy·Hermes Agent·Domyn Agents)과 갱신 3건(Antigravity 1.5.26·OpenCode 2.4.6·OpenRouter Muse Ember 1.1)
  *   0-0) 12-09 신규 4종(Openpals·OpenBorg·Hotline·Vesper)
@@ -33,23 +34,23 @@ const byId = Object.fromEntries(catalog.tools.map((t) => [t.id, t]));
 const CATS = ["assistant", "coding", "browser", "local"];
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
 
-test("카탈로그 — v3.11.0 · 2026-12-11 · 83종(팀 투입 79종)", () => {
-  assert.equal(catalog.version, "3.11.0");
-  assert.equal(catalog.updated, "2026-12-11");
-  assert.equal(catalog.tools.length, 83);
-  assert.equal(catalog.tools.filter((t) => t.injectable).length, 79);
+test("카탈로그 — v3.12.0 · 2026-12-12 · 84종(팀 투입 80종)", () => {
+  assert.equal(catalog.version, "3.12.0");
+  assert.equal(catalog.updated, "2026-12-12");
+  assert.equal(catalog.tools.length, 84);
+  assert.equal(catalog.tools.filter((t) => t.injectable).length, 80);
   assert.equal(catalog.tools.filter((t) => !t.injectable).length, 4);
-  assert.match(catalog.note, /83개/);
+  assert.match(catalog.note, /84개/);
 });
 
-test("카탈로그 — 유형 분포 개인비서 16 · 코딩 29 · 브라우저 11 · 로컬·멀티 27", () => {
+test("카탈로그 — 유형 분포 개인비서 16 · 코딩 30 · 브라우저 11 · 로컬·멀티 27", () => {
   const count = (cat) => catalog.tools.filter((t) => t.cat === cat).length;
   assert.deepEqual({
     assistant: count("assistant"),
     coding: count("coding"),
     browser: count("browser"),
     local: count("local"),
-  }, { assistant: 16, coding: 29, browser: 11, local: 27 });
+  }, { assistant: 16, coding: 30, browser: 11, local: 27 });
   assert.equal(catalog.tools.filter((t) => t.free === "partial").length, 27, "무료 범위 제한 27개");
 });
 
@@ -71,7 +72,7 @@ test("카탈로그 — id 중복 없고 필수 필드·유형·역할이 맞는�
     if (t.source) assert.match(t.source, /^https:\/\//, t.id + ": source");
     if (t.status) assert.ok(t.status.tone && t.status.label, t.id + ": status");
   }
-  const newIds = ["lumo", "minimax-code", "security-audit", "junie", "omi-cli", "aira", "qm", "gaia", "webbrain", "agentiloop", "aigo", "mingent", "janus", "symphony", "octop", "cubebot", "seira", "dr-tulu2", "molmoweb2", "freehand", "resident", "uniemployee", "rex", "cindy", "dulus", "strands-harness", "vercel-ai-gateway", "orca", "openworker", "soduwork", "otari", "qwen-code", "openclaw", "openhands", "ccode", "tradingagents", "vibe", "openagents-desktop", "friday", "opsh", "scoutcode", "dial", "openpals", "openborg", "hotline", "vesper", "muse", "freebuff", "hermes", "domyn"];
+  const newIds = ["crush", "lumo", "minimax-code", "security-audit", "junie", "omi-cli", "aira", "qm", "gaia", "webbrain", "agentiloop", "aigo", "mingent", "janus", "symphony", "octop", "cubebot", "seira", "dr-tulu2", "molmoweb2", "freehand", "resident", "uniemployee", "rex", "cindy", "dulus", "strands-harness", "vercel-ai-gateway", "orca", "openworker", "soduwork", "otari", "qwen-code", "openclaw", "openhands", "ccode", "tradingagents", "vibe", "openagents-desktop", "friday", "opsh", "scoutcode", "dial", "openpals", "openborg", "hotline", "vesper", "muse", "freebuff", "hermes", "domyn"];
   const newInitials = newIds.map((id) => byId[id].initial);
   assert.equal(new Set(newInitials).size, newInitials.length, "신규 종의 initial 은 서로 달라야 한다");
   const oldInitials = catalog.tools.filter((t) => !newIds.includes(t.id)).map((t) => t.initial);
@@ -1141,6 +1142,43 @@ test("카탈로그 — 12-09 신규 Vesper가 계획·테스트·되돌리기를
   assert.equal(t.source, "https://github.com/Kernel-Hunter/vesper", "vesper: 공식 출처");
 });
 
+test("카탈로그 — 12-12 신규 Crush가 Charm의 1.0 터미널 코딩 에이전트로 들어갔다", () => {
+  const t = byId.crush;
+  assert.ok(t, "crush 항목이 없다");
+  assert.equal(t.cat, "coding", "crush: cat");
+  assert.equal(t.role, "code", "crush: role");
+  assert.equal(t.free, "free", "crush: 도구 무료·모델 별도");
+  assert.equal(t.injectable, true, "crush: 팀 투입 가능");
+  assert.equal(t.initial, "Cr", "crush: 초기값");
+  assert.equal(t.source, "https://github.com/charmbracelet/crush", "crush: 공식 출처");
+  assert.match(t.scope, /FSL-1\.1-MIT/, "crush: 라이선스");
+  assert.match(t.scope, /29,494/, "crush: GitHub 스타");
+  assert.match(t.scope, /2026-12-10 v1\.0\.0/, "crush: 1.0 릴리스");
+  assert.match(t.scope, /진짜 인터랙티브 터미널/, "crush: 터미널 인계");
+  assert.match(t.scope, /2FA/, "crush: 키보드 넘김 시점");
+  assert.match(t.scope, /ctrl\+t/, "crush: 키보드 전환");
+  assert.match(t.scope, /auto-summarize-threshold/, "crush: 압축 설정");
+  assert.match(t.scope, /Claude Channels/, "crush: 채널 푸시");
+  assert.match(t.scope, /charms?bracelet\/tap\/crush|charmbracelet\/tap\/crush/, "crush: 설치 명령");
+});
+
+test("카탈로그 — 12-12 갱신 2건(Hermes 1.0.1·1.0.2, Copilot programmatic tool calling)이 반영됐다", () => {
+  const hm = byId.hermes;
+  assert.match(hm.scope, /v1\.0\.1·v1\.0\.2 정식/, "hermes: 정식 패치");
+  assert.match(hm.scope, /311개 PR/, "hermes: 통합 PR 수");
+  assert.match(hm.scope, /Microsoft Store/, "hermes: 스토어 앱");
+  assert.match(hm.scope, /업데이트 채널/, "hermes: 업데이트 채널");
+  assert.match(hm.scope, /v1\.0\.0 canary/, "hermes: 기존 canary 기록 유지");
+
+  const cp = byId.copilot;
+  assert.match(cp.scope, /2026-12-10 programmatic tool calling/, "copilot: 프리뷰 공지");
+  assert.match(cp.scope, /run_program/, "copilot: 실행 도구");
+  assert.match(cp.scope, /기본 꺼짐/, "copilot: 기본값");
+  assert.match(cp.scope, /programmaticToolCalling on/, "copilot: CLI 켜기");
+  assert.match(cp.scope, /2\.0\.11/, "copilot: SDK 최소 버전");
+  assert.match(cp.scope, /Fusion 정식 출시/, "copilot: 12-07 반영분 유지");
+});
+
 test("카탈로그 — 12-11 신규 Lumo Code가 Proton의 GPL-3.0 프라이버시 코딩 에이전트로 들어갔다", () => {
   const t = byId.lumo;
   assert.ok(t, "lumo 항목이 없다");
@@ -1306,7 +1344,7 @@ test("카탈로그 — 12-10 갱신 3건(Antigravity 1.5.26·OpenCode 2.4.6·Ope
 
 test("카탈로그 — agents-catalog.js 사본이 JSON 과 같다", () => {
   const out = execFileSync(process.execPath, [join(root, "scripts", "catalog.mjs"), "--check"], { encoding: "utf8" });
-  assert.match(out, /catalog in sync: 83 tools \/ 11 roles/);
+  assert.match(out, /catalog in sync: 84 tools \/ 11 roles/);
 });
 
 test("카탈로그 — 갱신일은 ISO 날짜다", () => {

@@ -1,7 +1,7 @@
 {
-  "version": "3.11.0",
-  "updated": "2026-12-11",
-  "note": "무료 에이전트 가이드(GUIDE) 83개 항목과 팀 투입 역할 정의. 일일 스캔은 tools 배열에 항목을 추가하고 injectable·role을 지정하면 된다. status(tone·label·note)가 있으면 카드에 상태 띠로 표시된다.",
+  "version": "3.12.0",
+  "updated": "2026-12-12",
+  "note": "무료 에이전트 가이드(GUIDE) 84개 항목과 팀 투입 역할 정의. 일일 스캔은 tools 배열에 항목을 추가하고 injectable·role을 지정하면 된다. status(tone·label·note)가 있으면 카드에 상태 띠로 표시된다.",
   "roles": [
     {
       "id": "lead",
@@ -273,7 +273,7 @@
       "free": "free",
       "badge": "무료 티어",
       "one": "편집기 자동완성과 제한된 에이전트에, 크롬 확장으로 내 브라우저까지 조종하는 무료 티어.",
-      "scope": "월 2,000회 자동완성 + 제한된 에이전트 사용 · 카드 등록 없이 시작 · 2026-11-17부터 Chrome 확장 연동 Browser Use(브라우저 제어) 퍼블릭 프리뷰 · 2026-11-30 JetBrains용 Copilot에 자동 작업을 만들어 정해진 일정으로 돌리는 Automation(미리보기)이 추가되고, Copilot 에이전트에서 Microsoft Foundry·Azure OpenAI 모델과 사고 강도(thinking effort)를 고를 수 있게 됨 · JetBrains 2025.2 지원은 끝나 2025.3 이상으로 올려야 계속 업데이트됨 · **2026-12-07 Copilot Fusion 정식 출시(모든 Copilot 플랜)** — 모델을 하나 고르는 대신 턴마다 모델·워크플로(Single·Cascade·Critique)·추론 강도를 고르는 라우터이고, 노력 단계는 Fusion Standard·High·Max, Artificial Analysis Coding Agent Index에서 17개 에이전트 중 1위(60점)·Terminal-Bench 4.1 71.2%, 유료 플랜은 12-31까지 모델 비용 30% 할인, MAI Code 1.1 Flash·Qwen3.8 Flash Next 로컬 모델 자동 라우팅은 퍼블릭 프리뷰",
+      "scope": "월 2,000회 자동완성 + 제한된 에이전트 사용 · 카드 등록 없이 시작 · 2026-11-17부터 Chrome 확장 연동 Browser Use(브라우저 제어) 퍼블릭 프리뷰 · 2026-11-30 JetBrains용 Copilot에 자동 작업을 만들어 정해진 일정으로 돌리는 Automation(미리보기)이 추가되고, Copilot 에이전트에서 Microsoft Foundry·Azure OpenAI 모델과 사고 강도(thinking effort)를 고를 수 있게 됨 · JetBrains 2025.2 지원은 끝나 2025.3 이상으로 올려야 계속 업데이트됨 · **2026-12-07 Copilot Fusion 정식 출시(모든 Copilot 플랜)** — 모델을 하나 고르는 대신 턴마다 모델·워크플로(Single·Cascade·Critique)·추론 강도를 고르는 라우터이고, 노력 단계는 Fusion Standard·High·Max, Artificial Analysis Coding Agent Index에서 17개 에이전트 중 1위(60점)·Terminal-Bench 4.1 71.2%, 유료 플랜은 12-31까지 모델 비용 30% 할인, MAI Code 1.1 Flash·Qwen3.8 Flash Next 로컬 모델 자동 라우팅은 퍼블릭 프리뷰 · **2026-12-10 programmatic tool calling 퍼블릭 프리뷰(모든 Copilot 플랜, 기본 꺼짐)** — 도구를 부를 때마다 모델로 돌아오는 대신 모델이 짧은 자바스크립트 프로그램을 써서 `run_program` 도구로 실행하고, 여러 도구 호출을 잇고 반복·필터링해 최종 결과만 돌려받음(왕복이 줄어 여러 단계 작업이 빨라지고 문맥이 덜 찬다고 GitHub는 설명, 정량 수치는 미공개). 프로그램은 Copilot 런타임에 내장된 제한된 자바스크립트 환경에서 로컬로 돌고 파일·네트워크·셸에 직접 닿지 못하며, 프로그램과 그 안의 모든 도구 호출이 기존 승인·훅·샌드박스 설정을 그대로 통과. 켜는 곳 — Copilot CLI 1.0.123+ `/settings programmaticToolCalling on`, Copilot 앱 1.7.0+ Settings → Experimental, VS Code 1.150.0+ `chat.copilot.programmaticToolCalling.enabled`, Copilot SDK 2.0.11+ `tools.programmaticToolCalling.enabled`. 저장소 설정 파일로는 켤 수 없음.",
       "mission": {
         "title": "Copilot 무료로 블로그 도구 리팩토링",
         "goal": "2주 안에 블로그 이전 도구의 중복 코드 3곳을 정리하고 자동완성 월 한도 안에서 마무리한다",
@@ -1949,7 +1949,7 @@
       "free": "free",
       "badge": "MIT · 무료 플랜",
       "one": "쓸수록 스킬을 스스로 만들어 붙이는 Nous Research의 에이전트. 텔레그램·슬랙에서 부르면 클라우드나 내 컴퓨터에서 계속 일한다.",
-      "scope": "**MIT** 오픈소스(NousResearch/hermes-agent, 26.9만★, 공식 사이트 hermesagent.com) · **2026-12-09 v1.0.0 canary**와 함께 **Hermes Web**(항상 켜진 클라우드)·**Hermes Desktop**(macOS 애플 실리콘 dmg, Windows x64·ARM MSIX)·**Hermes CLI**(`curl -fsSL https://hermesagent.com/install.sh | bash`) 공개 · **Nous Portal 무료 플랜 $0**(무료 모델만·표준 레이트리밋, 클라우드 머신 없음) 또는 내 모델 키로 직접 설치해 무료, Plus $20/월은 공유 사용량+4GB·25GB 클라우드 머신, Super $100·Ultra $200 · 폐쇄 학습 루프 — 복잡한 작업 뒤 스킬 초안을 스스로 쓰고 다음 실행에서 다듬으며, 스스로 사실을 기록하게 하고 FTS5+LLM 요약으로 지난 대화를 검색, Honcho로 사용자 모델을 쌓고 agentskills.io 표준 스킬을 씀 · 텔레그램·디스코드·슬랙·왓츠앱·시그널·이메일·CLI를 게이트웨이 하나로 묶어 음성 메모 전사·플랫폼 간 대화 연속 · 내장 도구 60여 종·MCP·격리 서브에이전트, 터미널 백엔드 5가지(local·Docker·SSH·Singularity·Modal)로 유휴일 때 거의 0원 · OpenClaw·Claude Code·Codex CLI·Cursor에서 설정·기억·스킬을 옮겨 오기(드라이런 미리보기) · 명령 승인·DM 페어링·컨테이너 격리는 문서로 안내하지만 벤치마크·학습 효과 수치는 자체 주장뿐",
+      "scope": "**MIT** 오픈소스(NousResearch/hermes-agent, 26.9만★, 공식 사이트 hermesagent.com) · **2026-12-09 v1.0.0 canary → 2026-12-10 v1.0.1·v1.0.2 정식**(v1.0.0 이후 311개 PR 통합: MCP 서버를 데스크톱·TUI·CLI에서 한 화면에서 설치·중지·삭제, Stable·Canary·Main 업데이트 채널 선택, 통합 Models 설정 화면, llama.cpp 엔진 필요할 때 설치. v1.0.2는 macOS dmg/zip·Windows x64/ARM64/유니버설 설치본·Linux AppImage·Microsoft Store·Docker·CLI를 모두 같은 버전으로 맞추고 데스크톱 앱 자체 업데이트 포함)와 함께 **Hermes Web**(항상 켜진 클라우드)·**Hermes Desktop**(macOS 애플 실리콘 dmg, Windows x64·ARM MSIX)·**Hermes CLI**(`curl -fsSL https://hermesagent.com/install.sh | bash`) 공개 · **Nous Portal 무료 플랜 $0**(무료 모델만·표준 레이트리밋, 클라우드 머신 없음) 또는 내 모델 키로 직접 설치해 무료, Plus $20/월은 공유 사용량+4GB·25GB 클라우드 머신, Super $100·Ultra $200 · 폐쇄 학습 루프 — 복잡한 작업 뒤 스킬 초안을 스스로 쓰고 다음 실행에서 다듬으며, 스스로 사실을 기록하게 하고 FTS5+LLM 요약으로 지난 대화를 검색, Honcho로 사용자 모델을 쌓고 agentskills.io 표준 스킬을 씀 · 텔레그램·디스코드·슬랙·왓츠앱·시그널·이메일·CLI를 게이트웨이 하나로 묶어 음성 메모 전사·플랫폼 간 대화 연속 · 내장 도구 60여 종·MCP·격리 서브에이전트, 터미널 백엔드 5가지(local·Docker·SSH·Singularity·Modal)로 유휴일 때 거의 0원 · OpenClaw·Claude Code·Codex CLI·Cursor에서 설정·기억·스킬을 옮겨 오기(드라이런 미리보기) · 명령 승인·DM 페어링·컨테이너 격리는 문서로 안내하지만 벤치마크·학습 효과 수치는 자체 주장뿐",
       "mission": {
         "title": "Hermes를 폰에서 부르는 비서로",
         "goal": "주말에 Hermes를 텔레그램에 붙여 아침 브리핑과 리서치 요약을 맡기고, 스스로 쌓는 스킬을 한 달 뒤 점검한다",
@@ -2055,6 +2055,29 @@
       "limit": "MIT · 감사당 모델 $15~100",
       "role": "verify",
       "source": "https://github.com/cloudflare/security-audit-skill"
+    },
+    {
+      "id": "crush",
+      "cat": "coding",
+      "name": "Crush",
+      "en": "crush · Charm의 터미널 코딩 에이전트",
+      "free": "free",
+      "badge": "FSL-1.1 · 2.9만★",
+      "one": "Charm이 1.0으로 올린 터미널 코딩 에이전트. 에이전트와 내가 같은 진짜 터미널을 나눠 쓰고, 세션 중간에 모델을 바꿔도 대화가 이어진다.",
+      "scope": "**FSL-1.1-MIT**(저장소 charmbracelet/crush, 2025-05-21 생성, **29,494★** — 소스는 공개이고 2년 뒤 MIT로 전환되는 Functional Source License) · **2026-12-10 v1.0.0**: 전용 문서 사이트(crush.charm.land)와 함께 1.0 도달 · Go 단일 정적 바이너리 하나로 macOS·Linux·Windows(PowerShell·WSL)·Android·FreeBSD·OpenBSD·NetBSD에서 동작, 기본은 TUI이고 헤드리스 실행·클라이언트/서버 HTTP API도 있음 · **진짜 인터랙티브 터미널**을 에디터 위에 띄워 에이전트가 `git commit`(내 편집기)·파이썬 REPL·전체 화면 TUI를 직접 몰 수 있고, 비밀번호 입력·2FA처럼 사람만 할 수 있는 순간에만 키보드를 넘겨받음(ctrl+t로 서로 전환, 에이전트가 쓰는 동안 패널은 읽기 전용) · **압축(compaction) 개선** — 최근 대화는 그대로 두고 그 이전만 요약하며 오래된 도구 출력은 잘라내고, `auto-summarize-threshold`·`tail-tokens`·`observe-memory`·`prune-tool-results`로 조절, 압축 카드에 교체된 메시지 수와 전체 기록 파일 · 모델은 Hyper(Charm 공식, 구독·선불, ZDR) 또는 Anthropic·OpenAI·Gemini·OpenRouter·Bedrock·로컬 모델·OpenAI/Anthropic 호환 API, 세션 중간 모델 교체해도 문맥 유지 · LSP 문맥·MCP(http·stdio·sse)·**Claude Channels**(MCP 서버가 CI 실패·웹훅을 세션에 밀어 넣어 지시 없이 반응)·스킬·훅·플러그인(Bash 스크립트로 제공자·도구 추가, OAuth 기기 흐름·남은 쿼터 표시), 모드 선택 메뉴(plan·yolo 등), 설정용 스킬 내장, 모든 플랫폼 기본 코어유틸리티 Turtle · 설치 `brew install charmbracelet/tap/crush`·`npm i -g @charmland/crush`·winget·`go install github.com/charmbracelet/crush@latest`.",
+      "mission": {
+        "title": "Crush로 4컷 스튜디오 코드 점검",
+        "goal": "주말에 Crush 1.0을 붙여 ACS 4컷 스튜디오의 실패 테스트 3건을 고치고, 터미널 키보드 인계로 gh 로그인까지 마친다",
+        "context": "무료 모델(OpenRouter :free 또는 Gemini 무료 키), 터미널 사용, 예산 0원"
+      },
+      "agentId": "crush",
+      "injectable": true,
+      "self": false,
+      "initial": "Cr",
+      "color": "#c4b5fd",
+      "limit": "FSL-1.1 · 모델 비용 별도(BYOK)",
+      "role": "code",
+      "source": "https://github.com/charmbracelet/crush"
     }
   ]
 }

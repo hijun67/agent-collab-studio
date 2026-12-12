@@ -4,6 +4,7 @@
  *
  *  검증 범위
  *   1) free-tier-catalog.json 구조 — 서비스 ID·분류·필수 필드·무료 한도·공식 링크
+ *   1-1) 12-12 추가(packet.ai Token Factory·ScaleDown)와 OpenRouter 무료 목록 정정(11종·12-12)
  *   2) free-tier-catalog.json → free-tier-catalog.js / functions/api/_freeTiers.js 사본 동기화
  *   3) /api/signup-requests — 접수·중복 방지·내 목록·요약·취소·삭제·권한·KV 미연결
  *   4) 화면 — 헤더 메뉴·드로어·신청 버튼·신청 현황·API 연결이 실제로 붙어 있다
@@ -63,15 +64,15 @@ async function read(res) {
   return JSON.parse(await res.text());
 }
 
-test("무료 한도 카탈로그 — v1.6.0 · 2026-12-11 · 28곳(API 15 · 앱 13)", () => {
-  assert.equal(catalog.version, "1.6.0");
-  assert.equal(catalog.updated, "2026-12-11");
-  assert.equal(catalog.services.length, 28);
+test("무료 한도 카탈로그 — v1.7.0 · 2026-12-12 · 30곳(API 17 · 앱 13)", () => {
+  assert.equal(catalog.version, "1.7.0");
+  assert.equal(catalog.updated, "2026-12-12");
+  assert.equal(catalog.services.length, 30);
   assert.deepEqual(catalog.categories.map((c) => c.id), ["api", "app"]);
   const count = (cat) => catalog.services.filter((s) => s.cat === cat).length;
-  assert.equal(count("api"), 15);
+  assert.equal(count("api"), 17);
   assert.equal(count("app"), 13);
-  for (const id of ["gemini-api", "groq", "openrouter", "cloudflare-workers-ai", "vercel-ai-gateway", "cerebras", "zai-glm", "cohere", "nvidia-nim", "alibaba-qwen", "nous-portal", "fortytwo", "dl-new", "subq", "requesty"]) {
+  for (const id of ["gemini-api", "groq", "openrouter", "cloudflare-workers-ai", "vercel-ai-gateway", "cerebras", "zai-glm", "cohere", "nvidia-nim", "alibaba-qwen", "nous-portal", "fortytwo", "dl-new", "subq", "requesty", "packet-ai", "scaledown"]) {
     assert.ok(byId[id], id + " 항목이 없다");
   }
   for (const id of ["gemini-app", "chatgpt", "claude", "perplexity", "kimi", "mistral", "qwen-chat", "ccode", "scoutcode", "muse", "freebuff", "hermes"]) {
@@ -121,7 +122,7 @@ test("무료 한도 카탈로그 — 12-10 추가(Requesty·Meta Muse·Freebuff�
 
   assert.match(byId.openrouter.limit, /meta\/muse-ember-1\.1:free/, "openrouter: Muse Ember 무료 라우트");
   assert.match(byId.openrouter.limit, /2026-12-15/, "openrouter: 무료 종료일");
-  assert.equal(byId.openrouter.checked, "2026-12-10", "openrouter: 확인일");
+  assert.equal(byId.openrouter.checked, "2026-12-12", "openrouter: 확인일(12-12 갱신)");
 
   assert.match(byId["vercel-ai-gateway"].limit, /meta\/muse-ember-1\.1/, "vercel: Muse Ember 무료");
   assert.match(byId["vercel-ai-gateway"].limit, /2026-12-15/, "vercel: 무료 종료일");
@@ -174,9 +175,9 @@ test("무료 한도 카탈로그 — 12-07 추가(Fortytwo·dl.new)와 갱신(Mi
   assert.equal(ms.url, "https://mistral.ai/products/vibe", "mistral: Vibe 공식 링크");
   assert.equal(ms.checked, "2026-12-07", "mistral: 확인일");
 
-  assert.match(byId.openrouter.limit, /tinsel-alpha/, "openrouter: Tinsel Alpha");
+  assert.match(byId.openrouter.limit, /scaledown\/toolcall:free/, "openrouter: 무료 모델 목록(12-12 기준)");
   assert.match(byId.openrouter.limit, /flint-v1\.1:free/, "openrouter: Flint 1.1");
-  assert.equal(byId.openrouter.checked, "2026-12-10", "openrouter: 확인일(12-10 갱신)");
+  assert.equal(byId.openrouter.checked, "2026-12-12", "openrouter: 확인일(12-12 갱신)");
 });
 
 test("무료 한도 카탈로그 — 12-06 추가·갱신(Nous Portal·CCode·Gemini API·OpenRouter)", () => {
@@ -200,8 +201,8 @@ test("무료 한도 카탈로그 — 12-06 추가·갱신(Nous Portal·CCode·Ge
   assert.match(byId["gemini-api"].limit, /2026-12-01/, "gemini-api: 자동 라우팅");
   assert.equal(byId["gemini-api"].checked, "2026-12-09", "gemini-api: 확인일(12-09 갱신)");
 
-  assert.match(byId.openrouter.limit, /tinsel-alpha/, "openrouter: Tinsel Alpha");
-  assert.equal(byId.openrouter.checked, "2026-12-10", "openrouter: 확인일(12-10 갱신)");
+  assert.match(byId.openrouter.limit, /google\/gemma-4-31b-it:free/, "openrouter: Gemma 4 무료");
+  assert.equal(byId.openrouter.checked, "2026-12-12", "openrouter: 확인일(12-12 갱신)");
 });
 
 test("무료 한도 카탈로그 — 필수 필드·고유 ID·https 링크·무료 한도 문장", () => {
@@ -256,9 +257,43 @@ test("무료 한도 카탈로그 — 12-11 Meta Muse 무료 한도 보강(보도
   assert.match(m.note, /10억 토큰/, "muse: 추천 코드 보너스");
 });
 
+test("무료 한도 카탈로그 — 12-12 추가(packet.ai Token Factory·ScaleDown)와 OpenRouter 11종 정정", () => {
+  const pk = byId["packet-ai"];
+  assert.ok(pk, "packet-ai 항목이 없다");
+  assert.equal(pk.cat, "api", "packet-ai: 분류");
+  assert.equal(pk.tone, "trial", "packet-ai: 기간 한정 무료");
+  assert.equal(pk.card, false, "packet-ai: 카드 불필요");
+  assert.equal(pk.phone, true, "packet-ai: 문자 인증 필요");
+  assert.equal(pk.checked, "2026-12-12", "packet-ai: 확인일");
+  assert.equal(pk.url, "https://packet.ai/token-factory-free", "packet-ai: 공식 링크");
+  assert.match(pk.limit, /2026-12-16까지/, "packet-ai: 무료 종료일");
+  assert.match(pk.limit, /DeepSeek-V4\.1-Flash-NVFP4/, "packet-ai: 무료 모델");
+  assert.match(pk.limit, /MiniMax-M3\.1-Flash/, "packet-ai: 무료 모델 2");
+  assert.match(pk.limit, /api\.packet\.ai\/v1/, "packet-ai: OpenAI 호환 주소");
+  assert.match(pk.limit, /\$0\.23/, "packet-ai: 이후 단가");
+  assert.match(pk.note, /요청 한도/, "packet-ai: 한도 비공개 명시");
+
+  const sd = byId.scaledown;
+  assert.ok(sd, "scaledown 항목이 없다");
+  assert.equal(sd.cat, "api", "scaledown: 분류");
+  assert.equal(sd.tone, "trial", "scaledown: 기간 한정 무료");
+  assert.equal(sd.card, false, "scaledown: 카드 불필요");
+  assert.equal(sd.checked, "2026-12-12", "scaledown: 확인일");
+  assert.equal(sd.url, "https://www.scaledown.ai/pricing/", "scaledown: 공식 링크");
+  assert.match(sd.limit, /12월 한 달 무제한 무료/, "scaledown: 무료 기간");
+  assert.match(sd.limit, /레이트리밋 없음/, "scaledown: 한도");
+  assert.match(sd.limit, /압축\(Compress\)/, "scaledown: 특화 모델");
+  assert.match(sd.note, /종료 시점/, "scaledown: 종료 시점 미공개 명시");
+
+  const or = byId.openrouter;
+  assert.match(or.limit, /11종/, "openrouter: 무료 모델 수 정정");
+  assert.match(or.limit, /particle-ai\/particle-1:free/, "openrouter: 12-11 제외 모델");
+  assert.match(or.badge, /11종/, "openrouter: 배지 정정");
+});
+
 test("무료 한도 카탈로그 — 사본 2개(브라우저·Functions)가 원본과 같다", () => {
   const out = execFileSync(process.execPath, [join(root, "scripts", "free-tiers.mjs"), "--check"], { encoding: "utf8" });
-  assert.match(out, /free-tier in sync: 28 services/);
+  assert.match(out, /free-tier in sync: 30 services/);
   const browser = readFileSync(join(root, "free-tier-catalog.js"), "utf8");
   assert.match(browser, /window\.ACS_FREE_TIERS = \{/);
   const fn = readFileSync(join(root, "functions/api/_freeTiers.js"), "utf8");
